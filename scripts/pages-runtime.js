@@ -1,11 +1,11 @@
 // Web platform primitives supplied by JavaScriptCore's native host. This file
-// is independently written; it contains no code from Nashi.app.
-if (typeof globalThis.atob !== "function") globalThis.atob = value => _nashiBase64Decode(String(value));
-if (typeof globalThis.btoa !== "function") globalThis.btoa = value => _nashiBase64Encode(String(value));
+// is independently written; it contains no code from Kumqo.app.
+if (typeof globalThis.atob !== "function") globalThis.atob = value => _kumqoBase64Decode(String(value));
+if (typeof globalThis.btoa !== "function") globalThis.btoa = value => _kumqoBase64Encode(String(value));
 if (typeof globalThis.TextEncoder !== "function") {
   globalThis.TextEncoder = class {
     encode(value = "") {
-      const bytes = atob(_nashiUTF8Encode(String(value)));
+      const bytes = atob(_kumqoUTF8Encode(String(value)));
       return Uint8Array.from(bytes, character => character.charCodeAt(0));
     }
   };
@@ -29,14 +29,14 @@ if (typeof globalThis.TextDecoder !== "function") {
         return binary.replace(/[\x80-\x9F]/g, character => high[character.charCodeAt(0) - 0x80]);
       }
       for (let i = 0; i < view.length; i += 8192) binary += String.fromCharCode(...view.subarray(i, i + 8192));
-      return _nashiUTF8Decode(btoa(binary));
+      return _kumqoUTF8Decode(btoa(binary));
     }
   };
 }
 if (typeof globalThis.crypto === "undefined") globalThis.crypto = {};
 if (typeof globalThis.crypto.getRandomValues !== "function") {
   globalThis.crypto.getRandomValues = array => {
-    const binary = atob(_nashiRandom(array.byteLength));
+    const binary = atob(_kumqoRandom(array.byteLength));
     const bytes = new Uint8Array(array.buffer, array.byteOffset, array.byteLength);
     for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i);
     return array;

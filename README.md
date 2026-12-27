@@ -1,4 +1,4 @@
-<p align="center"><img src="Resources/Brand/NashiIcon.png" width="128" alt="Kumqo"></p>
+<p align="center"><img src="Resources/Brand/KumqoIcon.png" width="128" alt="Kumqo"></p>
 <h1 align="center">Kumqo</h1>
 
 [Türkçe](README.tr.md)
@@ -31,9 +31,8 @@ WebP output and media files need FFmpeg, and removing image metadata needs ExifT
 
 ## Notes for contributors
 
-- Internal module names (`NashiCore`, `NashiApp`, …) are unchanged so that fixes from Nashi stay easy to merge.
 - Automatic updates are off: Kumqo has no release feed of its own yet.
-- The Windows app in `windows/` and the pages in `docs/` are still Nashi's.
+- `windows/` holds the inherited Windows app. It carries the Kumqo name but has not been built or tested since the rename.
 
 ## License
 

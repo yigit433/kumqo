@@ -44,5 +44,5 @@
     "sha256": "719de14a978a9bd69886b1f067791d145ceed7999d6515e765a6ce245003e463"
   },
   "runtime": "macOS JavaScriptCore; no Node process, network or Apple Pages automation",
-  "brandMigration": "Nashi: adapter/global callback identifiers renamed; upstream pinned packages, donor source and licenses are unchanged."
+  "brandMigration": "Kumqo: adapter/global callback identifiers renamed; upstream pinned packages, donor source and licenses are unchanged."
 }

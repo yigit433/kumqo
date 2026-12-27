@@ -28,7 +28,7 @@
 	<key>CFBundleExecutable</key>
 	<string>Kumqo</string>
 	<key>CFBundleIconFile</key>
-	<string>NashiIcon</string>
+	<string>KumqoIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.kumqo.app</string>
 	<key>CFBundleName</key>

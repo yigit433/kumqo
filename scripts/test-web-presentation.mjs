@@ -25,7 +25,7 @@ for(let count=1;count<=9;count++)for(let index=0;index<count;index++){
 assert.equal(containsRect({x:1,y:1,width:2,height:2},(x,y)=>x>=0&&y>=0&&x<=4&&y<=4,0),true);
 assert.equal(containsRect({x:1,y:1,width:2,height:2},(x,y)=>x>=0&&y>=0&&x<=4&&y<=4),false,'Padding must protect labels from edges');
 if(process.platform==='darwin'){
- const dir=mkdtempSync(join(tmpdir(),'nashi-web-geometry-'));
+ const dir=mkdtempSync(join(tmpdir(),'kumqo-web-geometry-'));
  try{
   const harness=join(dir,'main.swift'),binary=join(dir,'geometry');
   writeFileSync(harness,`import AppKit
@@ -40,7 +40,7 @@ for count in 1...9 { for index in 0..<count {
 let data=try JSONSerialization.data(withJSONObject:rows)
 print(String(data:data,encoding:.utf8)!)
 `);
-  const build=spawnSync('swiftc',[join(root,'Sources/NashiApp/WheelGeometry.swift'),harness,'-o',binary],{encoding:'utf8'});assert.equal(build.status,0,build.stderr);
+  const build=spawnSync('swiftc',[join(root,'Sources/KumqoApp/WheelGeometry.swift'),harness,'-o',binary],{encoding:'utf8'});assert.equal(build.status,0,build.stderr);
   const run=spawnSync(binary,[],{encoding:'utf8'});assert.equal(run.status,0,run.stderr);
   const oracle=JSON.parse(run.stdout);
   for(const row of oracle){

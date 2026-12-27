@@ -13,7 +13,7 @@ def apply_configuration(info_path, configuration_path, environ=None):
     environ = os.environ if environ is None else environ
     with open(info_path, "rb") as stream:
         info = plistlib.load(stream)
-    for name, key in [("NASHI_APP_VERSION", "CFBundleShortVersionString"), ("NASHI_BUILD_NUMBER", "CFBundleVersion")]:
+    for name, key in [("KUMQO_APP_VERSION", "CFBundleShortVersionString"), ("KUMQO_BUILD_NUMBER", "CFBundleVersion")]:
         if value := environ.get(name):
             if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", value):
                 raise ValueError(f"{name} must contain one to three numeric components")
@@ -43,34 +43,34 @@ def apply_configuration(info_path, configuration_path, environ=None):
                 raise ValueError("GitHubOnly requires the repository's HTTPS latest appcast asset URL")
             # No unauthenticated checks before the user saves a connection.
             info.pop("SUFeedURL", None)
-            info["NashiSuggestedGitHubRepository"] = "/".join(match.groups())
+            info["KumqoSuggestedGitHubRepository"] = "/".join(match.groups())
         else:
-            info.pop("NashiSuggestedGitHubRepository", None)
+            info.pop("KumqoSuggestedGitHubRepository", None)
         public_repository=configuration.get("PublicRepository")
         if public_repository:
             if configuration.get("GitHubOnly",False) or feed != "https://github.com/"+public_repository+"/releases/latest/download/appcast.xml":
                 raise ValueError("PublicRepository must match the anonymous HTTPS feed")
             if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}",public_repository) or public_repository.split("/")[1] in (".", ".."):
                 raise ValueError("Invalid PublicRepository")
-            info["NashiPublicUpdateRepository"]=public_repository
+            info["KumqoPublicUpdateRepository"]=public_repository
         else:
-            info.pop("NashiPublicUpdateRepository",None)
+            info.pop("KumqoPublicUpdateRepository",None)
         if local:
             if not loopback:
                 raise ValueError("LocalDevelopment feeds must use a loopback address")
-            info["NashiLocalUpdateFeed"] = True
+            info["KumqoLocalUpdateFeed"] = True
             info["NSAppTransportSecurity"] = {"NSAllowsLocalNetworking": True}
         else:
-            info.pop("NashiLocalUpdateFeed", None)
+            info.pop("KumqoLocalUpdateFeed", None)
             # The private GitHub adapter binds only 127.0.0.1. Remote requests
             # still require HTTPS; arbitrary insecure loads remain disallowed.
             info["NSAppTransportSecurity"] = {"NSAllowsLocalNetworking": True}
         print(f"Update feed: {feed}")
     else:
-        if environ.get("NASHI_UPDATE_CONFIG"):
+        if environ.get("KUMQO_UPDATE_CONFIG"):
             raise FileNotFoundError(f"Update configuration does not exist: {path}")
         info.pop("SUFeedURL", None)
-        info.pop("NashiSuggestedGitHubRepository", None)
+        info.pop("KumqoSuggestedGitHubRepository", None)
         key = info.get("SUPublicEDKey", "")
         if key:
             if len(base64.b64decode(key, validate=True)) != 32:

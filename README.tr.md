@@ -1,4 +1,4 @@
-<p align="center"><img src="Resources/Brand/NashiIcon.png" width="128" alt="Kumqo"></p>
+<p align="center"><img src="Resources/Brand/KumqoIcon.png" width="128" alt="Kumqo"></p>
 <h1 align="center">Kumqo</h1>
 
 [English](README.md)
@@ -31,9 +31,8 @@ WebP çıktısı ve medya dosyaları FFmpeg, görsel meta verilerini silmek Exif
 
 ## Geliştiriciler için
 
-- İç modül adları (`NashiCore`, `NashiApp`, …) değişmedi; böylece Nashi'deki düzeltmeler kolayca alınabilir.
 - Otomatik güncelleme kapalı: Kumqo'nun henüz kendi sürüm kanalı yok.
-- `windows/` klasöründeki Windows uygulaması ve `docs/` sayfaları hâlâ Nashi'ye ait.
+- `windows/` klasöründe devralınan Windows uygulaması var. Kumqo adını taşıyor, ama ad değişikliğinden sonra derlenip denenmedi.
 
 ## Lisans
 

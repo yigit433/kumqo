@@ -4,7 +4,7 @@ Automatic detection remains the default. For a legacy subtitle received from a
 Turkish Windows system, choose its known encoding explicitly:
 
 ```sh
-nashi-cli convert vtt Captions.srt --options '{"textEncoding":"windows-1254"}'
+kumqo-cli convert vtt Captions.srt --options '{"textEncoding":"windows-1254"}'
 ```
 
 `textEncoding` accepts `auto`, `utf-8`, `windows-1252`, `windows-1254`, or

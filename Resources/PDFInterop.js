@@ -1,10 +1,10 @@
-/* Independent Nashi PDF object-graph adapter over the MIT pdf-lib 1.17.1.
+/* Independent Kumqo PDF object-graph adapter over the MIT pdf-lib 1.17.1.
    No PDF JavaScript, remote references, subprocesses or original-app code run here. */
 (function (global) {
 "use strict";
 const {PDFDocument,PDFName,PDFDict,PDFArray,PDFRef,PDFStream,PDFPage,PDFObjectCopier,PDFString,PDFHexString,PDFBool,degrees}=PDFLib;
 const name=PDFName.of;
-function check() { if (typeof _nashiPDFCancelled==="function" && _nashiPDFCancelled()) throw new Error("The operation was cancelled."); }
+function check() { if (typeof _kumqoPDFCancelled==="function" && _kumqoPDFCancelled()) throw new Error("The operation was cancelled."); }
 function unsupported(feature) { throw new Error("This PDF contains "+feature+". This page operation cannot safely preserve that feature. No copy was exported."); }
 function fieldTree(doc) {
  const form=doc.catalog.lookupMaybe(name("AcroForm"),PDFDict),all=new Set(),refs=new Set(),visiting=new Set();
@@ -277,6 +277,6 @@ async function transform(request) {
  if(reopened.getPageCount()!==total)throw new Error("The PDF page count changed unexpectedly. No copy was exported.");
  return bytes;
 }
-global.NashiPDF={transform,run:function(json){transform(JSON.parse(json)).then(_nashiPDFComplete).catch(error=>_nashiPDFFailed(String(error.message||error)));}};
+global.KumqoPDF={transform,run:function(json){transform(JSON.parse(json)).then(_kumqoPDFComplete).catch(error=>_kumqoPDFFailed(String(error.message||error)));}};
 })(this);
 

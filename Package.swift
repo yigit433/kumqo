@@ -2,25 +2,25 @@
 import PackageDescription
 
 let package = Package(
-    name: "Nashi",
+    name: "Kumqo",
     platforms: [.macOS(.v13)],
     products: [
-        .library(name: "NashiCore", targets: ["NashiCore"]),
-        .executable(name: "Kumqo", targets: ["NashiApp"]),
-        .executable(name: "nashi-cli", targets: ["NashiCLI"])
+        .library(name: "KumqoCore", targets: ["KumqoCore"]),
+        .executable(name: "Kumqo", targets: ["KumqoApp"]),
+        .executable(name: "kumqo-cli", targets: ["KumqoCLI"])
     ],
     dependencies: [
         .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.0")
     ],
     targets: [
-        .target(name: "NashiCore", resources: [.copy("Resources")]),
+        .target(name: "KumqoCore", resources: [.copy("Resources")]),
         // The frozen XPC wire protocol stays at its sealed source path. It is compiled
         // into the renamed module without changing its Objective-C identity.
-        .target(name: "NashiUpdates", dependencies: [.product(name: "Sparkle", package: "Sparkle")], path: "Sources", exclude: ["NashiApp", "NashiCore", "NashiCLI", "UpdateCredentialBroker"], sources: ["NashiUpdates", "TangerineUpdates/UpdateCredentialBrokerProtocol.swift"]),
-        .executableTarget(name: "NashiApp", dependencies: ["NashiCore", "NashiUpdates"], linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
-        .executableTarget(name: "NashiCLI", dependencies: ["NashiCore"]),
-        .testTarget(name: "NashiCoreTests", dependencies: ["NashiCore"], resources: [.copy("Fixtures")]),
-        .testTarget(name: "NashiUpdatesTests", dependencies: ["NashiUpdates"])
+        .target(name: "KumqoUpdates", dependencies: [.product(name: "Sparkle", package: "Sparkle")], path: "Sources", exclude: ["KumqoApp", "KumqoCore", "KumqoCLI", "UpdateCredentialBroker"], sources: ["KumqoUpdates", "TangerineUpdates/UpdateCredentialBrokerProtocol.swift"]),
+        .executableTarget(name: "KumqoApp", dependencies: ["KumqoCore", "KumqoUpdates"], linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
+        .executableTarget(name: "KumqoCLI", dependencies: ["KumqoCore"]),
+        .testTarget(name: "KumqoCoreTests", dependencies: ["KumqoCore"], resources: [.copy("Fixtures")]),
+        .testTarget(name: "KumqoUpdatesTests", dependencies: ["KumqoUpdates"])
     ],
     swiftLanguageModes: [.v5]
 )

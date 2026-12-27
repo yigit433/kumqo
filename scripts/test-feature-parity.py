@@ -7,9 +7,9 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SWIFT = "Sources/NashiCore/FeatureCatalog.swift"
-INPUTS = [SWIFT, "Sources/NashiCore/Models.swift", "Resources/FeatureCatalog.json",
-          "windows/Nashi.Core/FeatureCatalog.cs", "scripts/check-feature-parity.py"]
+SWIFT = "Sources/KumqoCore/FeatureCatalog.swift"
+INPUTS = [SWIFT, "Sources/KumqoCore/Models.swift", "Resources/FeatureCatalog.json",
+          "windows/Kumqo.Core/FeatureCatalog.cs", "scripts/check-feature-parity.py"]
 JPG = '        "jpg": ["png", "webp", "heic", "tiff", "avif", "bmp", "pdf"],\n'
 COMPRESS = '        .compress: "Compress",\n'
 UNPARSED = "a Swift catalog entry could not be parsed"

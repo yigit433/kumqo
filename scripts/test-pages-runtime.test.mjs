@@ -5,11 +5,11 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const source=readFileSync(new URL('./pages-runtime.js',import.meta.url),'utf8');
 const context=vm.createContext({
-  _nashiBase64Decode:value=>Buffer.from(value,'base64').toString('latin1'),
-  _nashiBase64Encode:value=>Buffer.from(value,'latin1').toString('base64'),
-  _nashiUTF8Encode:value=>Buffer.from(value,'utf8').toString('base64'),
-  _nashiUTF8Decode:value=>Buffer.from(value,'base64').toString('utf8'),
-  _nashiRandom:size=>Buffer.alloc(size,7).toString('base64')
+  _kumqoBase64Decode:value=>Buffer.from(value,'base64').toString('latin1'),
+  _kumqoBase64Encode:value=>Buffer.from(value,'latin1').toString('base64'),
+  _kumqoUTF8Encode:value=>Buffer.from(value,'utf8').toString('base64'),
+  _kumqoUTF8Decode:value=>Buffer.from(value,'base64').toString('utf8'),
+  _kumqoRandom:size=>Buffer.alloc(size,7).toString('base64')
 });
 vm.runInContext(source,context);
 
@@ -33,7 +33,7 @@ test('shipped PagesInterop bundle handles TextDecoder buffer and view inputs',()
   assert.ok(start>=0 && end>start,'the shipped bundle must contain the fallback TextDecoder');
   const runtime=vm.createContext({
     btoa:value=>Buffer.from(value,'latin1').toString('base64'),
-    _nashiUTF8Decode:value=>Buffer.from(value,'base64').toString('utf8')
+    _kumqoUTF8Decode:value=>Buffer.from(value,'base64').toString('utf8')
   });
   vm.runInContext(bundle.slice(start,end),runtime);
   assert.equal(vm.runInContext("new TextDecoder().decode(new Uint8Array([65,195,169]).buffer)",runtime),'Aé');
@@ -59,20 +59,20 @@ test('Pages fallback TextDecoder decodes the latin1 label family as windows-1252
   assert.throws(()=>vm.runInContext("new TextDecoder('utf-16')",context),/Only UTF-8/);
 });
 
-// The shipped bundle under a JavaScriptCore-like host: only the _nashi hooks,
+// The shipped bundle under a JavaScriptCore-like host: only the _kumqo hooks,
 // none of Node's web platform globals.
 function shippedPages(cancelAfter=Infinity){
   let checks=0;
   const host=vm.createContext({
-    _nashiBase64Decode:value=>Buffer.from(value,'base64').toString('latin1'),
-    _nashiBase64Encode:value=>Buffer.from(value,'latin1').toString('base64'),
-    _nashiUTF8Encode:value=>Buffer.from(value,'utf8').toString('base64'),
-    _nashiUTF8Decode:value=>Buffer.from(value,'base64').toString('utf8'),
-    _nashiRandom:size=>Buffer.alloc(size,7).toString('base64'),
-    _nashiCheckCancelled:()=>++checks>cancelAfter
+    _kumqoBase64Decode:value=>Buffer.from(value,'base64').toString('latin1'),
+    _kumqoBase64Encode:value=>Buffer.from(value,'latin1').toString('base64'),
+    _kumqoUTF8Encode:value=>Buffer.from(value,'utf8').toString('base64'),
+    _kumqoUTF8Decode:value=>Buffer.from(value,'base64').toString('utf8'),
+    _kumqoRandom:size=>Buffer.alloc(size,7).toString('base64'),
+    _kumqoCheckCancelled:()=>++checks>cancelAfter
   });
-  vm.runInContext(bundle+'\n;globalThis.NashiPages=NashiPages;',host);
-  return {pages:host.NashiPages,checks:()=>checks};
+  vm.runInContext(bundle+'\n;globalThis.KumqoPages=KumqoPages;',host);
+  return {pages:host.KumqoPages,checks:()=>checks};
 }
 const roundTrip=model=>{const {pages}=shippedPages();return JSON.parse(pages.read(pages.write(JSON.stringify(model))));};
 const grid=(rows,columns)=>Array.from({length:rows},(_,row)=>Array.from({length:columns},(_,column)=>`r${row}c${column}`));

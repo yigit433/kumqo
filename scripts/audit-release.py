@@ -8,9 +8,9 @@ def require(condition,message):
     if not condition:sys.exit('Release audit failed: '+message)
 info=plistlib.loads((root/'Contents/Info.plist').read_bytes())
 public=plistlib.loads((Path(__file__).resolve().parents[1]/'Configuration/Updates.public.plist').read_bytes())
-require(info.get('NashiPublicUpdateRepository')=='orkunisitmak/nashi-app','unexpected NashiPublicUpdateRepository')
+require(info.get('KumqoPublicUpdateRepository')=='orkunisitmak/nashi-app','unexpected KumqoPublicUpdateRepository')
 require(info.get('SUFeedURL')=='https://github.com/orkunisitmak/nashi-app/releases/latest/download/appcast.xml','unexpected SUFeedURL')
-require(info.get('NashiExternalTools') is True,'NashiExternalTools must be true')
+require(info.get('KumqoExternalTools') is True,'KumqoExternalTools must be true')
 require(info.get('SUPublicEDKey')==public['PublicEDKey'],'SUPublicEDKey must match Configuration/Updates.public.plist')
 require(not (root/'Contents/XPCServices').exists(),'Public archive must not include a private credential broker')
 tools=root/'Contents/Resources/Tools'

@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const base=process.argv[2]||'http://127.0.0.1:8771';
-const output=process.env.NASHI_WEB_TEST_OUTPUT||'build/web-demo-proof';
+const output=process.env.KUMQO_WEB_TEST_OUTPUT||'build/web-demo-proof';
 const catalog=require('../docs/assets/catalog.json');
 // The wheel pages nine options at a time, so a wide input such as MP4 with 11
 // targets needs the "More options" button before every target is visible.
