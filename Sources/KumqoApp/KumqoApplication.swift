@@ -62,6 +62,10 @@ enum KumqoApplication {
             let runner=DesktopParitySmoke(output:URL(fileURLWithPath:CommandLine.arguments[index+1],isDirectory:true));app.delegate=runner;app.setActivationPolicy(.accessory)
             withExtendedLifetime(runner){app.run()};return
         }
+        if CommandLine.arguments.contains("--menu-bar-smoke") {
+            let runner=MenuBarSmoke();app.delegate=runner;app.setActivationPolicy(.accessory)
+            withExtendedLifetime(runner){app.run()};return
+        }
         let delegate=AppDelegate()
         app.delegate=delegate
         app.setActivationPolicy(.accessory)
@@ -110,6 +114,7 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
 @MainActor final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let state=AppState()
     let updater=AppUpdater()
+    private var menuBarPresence:MenuBarPresence?
     private var updateObservations=Set<AnyCancellable>()
     var statusItem:NSStatusItem!
     var home:NSWindow?
@@ -154,7 +159,7 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
     }
 
     func applicationDidFinishLaunching(_ notification:Notification) {
-        KumqoAppearance.apply()
+        KumqoAppearance.apply();menuBarPresence=MenuBarPresence()
         UserDefaults.standard.register(defaults:["enabled":true,"reveal":true,"sound":true,"convertKey":"shift","toolsKey":"command","actionsKey":"control","recipesKey":"option","wheelScale":1.0,"windowManagementEnabled":true,"shakeForFloat":true])
         let mainMenu=NSMenu();let appMenu=NSMenu()
         appMenu.addItem(withTitle:"Home",action:#selector(showHome),keyEquivalent:"1")
@@ -375,7 +380,10 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
         // Never terminate a conversion before it has committed its results.
         (state.working || toolSetupWorking) ? .terminateCancel:.terminateNow
     }
-    func applicationShouldHandleReopen(_ sender:NSApplication,hasVisibleWindows flag:Bool)->Bool { showHome();return true }
+    func applicationShouldHandleReopen(_ sender:NSApplication,hasVisibleWindows flag:Bool)->Bool {
+        // A Dock click returns to the open windows; without any it opens Home.
+        if !MenuBarPresence.hasOpenWindow { showHome() };return true
+    }
     func makeWindow<V:View>(title:String,size:NSSize,view:V)->NSWindow {
         let window=NSWindow(contentRect:NSRect(origin:.zero,size:size),styleMask:[.titled,.closable,.miniaturizable,.resizable,.fullSizeContentView],backing:.buffered,defer:false)
         L10n.windowTitle(window,source:title);window.titleVisibility = .hidden;window.titlebarAppearsTransparent=true;window.isReleasedWhenClosed=false;window.contentView=NSHostingView(rootView:view.tint(Color.kumqo).kumqoLanguage());window.center();fitToScreen(window);return window
