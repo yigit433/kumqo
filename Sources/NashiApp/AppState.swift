@@ -28,6 +28,7 @@ struct JobRecord:Codable,Identifiable {
     @Published var selectedHistoryID:UUID?
     @Published var libraryFocusRequest=0
     let filePreview=FilePreview()
+    let recipes:RecipeBook
     var filteredHistory:[JobRecord] {history.filter{libraryQuery.isEmpty || AppLocalization.matches(([$0.title,AppLocalization.text($0.title,language:historyDefaults.string(forKey:"appLanguage") ?? "en")]+$0.outputs.map{URL(fileURLWithPath:$0).lastPathComponent}).joined(separator:" "),query:libraryQuery,language:historyDefaults.string(forKey:"appLanguage") ?? "en")}}
     func preview(_ job:JobRecord) {filePreview.show(job.outputs.map{URL(fileURLWithPath:$0)}.filter{FileManager.default.fileExists(atPath:$0.path)})}
     func navigateLibrary(_ direction:Int) {let rows=filteredHistory;guard !rows.isEmpty else{return};let old=rows.firstIndex{$0.id==selectedHistoryID};selectedHistoryID=rows[min(rows.count-1,max(0,(old ?? (direction>0 ? -1:1))+direction))].id}
@@ -42,11 +43,12 @@ struct JobRecord:Codable,Identifiable {
         }catch{self.error=error.localizedDescription}
     }
     var token=CancellationToken()
-    /// Pending once SIGTERM asked Nashi to quit; no job starts after that.
+    /// Pending once SIGTERM asked Kumqo to quit; no job starts after that.
     var termination=TerminationRequest()
     var onOpenWheel:(()->Void)?
     var onChooseFiles:(()->Void)?
     var onSettings:(()->Void)?
+    var onRecipeSettings:(()->Void)?
     var onWebDownload:((URL?,WebDownloadMode)->Void)?
     var onWebDrop:(([URL])->Void)?
     @Published var webShortcutAvailable=false
@@ -61,7 +63,7 @@ struct JobRecord:Codable,Identifiable {
 
     private let historyDefaults:UserDefaults
     init(defaults:UserDefaults = .standard) {
-        historyDefaults=defaults;super.init()
+        historyDefaults=defaults;recipes=RecipeBook.book(for:defaults);super.init()
         // Decode records one by one so a single unreadable entry cannot erase the whole Library.
         if let data=historyDefaults.data(forKey:"history"),let items=try? JSONDecoder().decode([StoredJobRecord].self,from:data) { history=items.compactMap(\.record) }
     }
@@ -97,29 +99,40 @@ struct JobRecord:Codable,Identifiable {
     func execute(_ operation:NashiCore.Operation,options:NashiCore.OperationOptions = .init(),inputs:[URL]?=nil) {
         guard !working,termination.allowsNewWork else { return }
         let selected=inputs ?? self.inputs
-        beginJob(operation.title)
-        let cancel=token
-        activeInputs=selected;if case .tool(let tool)=operation { activeTool=tool } else { activeTool=nil }
-        var options=options;options.revealInFinder=UserDefaults.standard.bool(forKey:"reveal")
         let request=ConversionRequest(inputs:selected,operation:operation,options:options)
+        var tool:ToolKind?;if case .tool(let kind)=operation { tool=kind }
+        runJob(operation.title,tool:tool,inputs:selected,outputDirectory:options.outputDirectory) { token,progress in try ConversionEngine.run(request,token:token,progress:progress) }
+    }
+    func run(_ recipe:Recipe) {
+        guard !working,termination.allowsNewWork else { return }
+        let selected=inputs,label=recipe.displayName
+        // A recipe converts with the same saved format preferences as the convert wheel.
+        let formats=Dictionary(recipe.steps.compactMap { step -> (String,OperationOptions)? in if case .convert(let format)=step { return (format,FormatPreferences.shared.options(for:format)) };return nil },uniquingKeysWith:{first,_ in first})
+        let runner:RecipeRunning=RecipeRunner(factory:RecipeActionFactory(formatOptions:formats))
+        runJob(recipe.name,tool:nil,inputs:selected,outputDirectory:nil) { token,progress in try runner.run(recipe,inputs:selected,label:label,outputDirectory:nil,token:token,progress:progress) }
+    }
+    private func runJob(_ title:String,tool:ToolKind?,inputs selected:[URL],outputDirectory:URL?,work:@escaping (CancellationToken,@escaping ProgressHandler) throws -> [URL]) {
+        beginJob(title)
+        let cancel=token,reveal=UserDefaults.standard.bool(forKey:"reveal")
+        activeInputs=selected;activeTool=tool
         Task { [self] in
             // A deferred update may restart the app as soon as working becomes false.
             // Keep the job active until its outputs and recent history are committed.
             defer { finishJob() }
             do {
                 let result=try await Task.detached(priority:.userInitiated) {
-                    try withGrantedFolderAccess(request.inputs + [request.options.outputDirectory].compactMap{$0}) {
-                        try ConversionEngine.run(request,token:cancel) { [weak self] value,label in
+                    try withGrantedFolderAccess(selected + [outputDirectory].compactMap{$0}) {
+                        try work(cancel) { [weak self] value,label in
                             Task { @MainActor in self?.receiveProgress(value,label:label,token:cancel) }
                         }
                     }
                 }.value
                 stopProgressUpdates();outputs=result;progress=1
-                let record=JobRecord(title:operation.title,inputs:selected.map(\.path),outputs:result.map(\.path))
+                let record=JobRecord(title:title,inputs:selected.map(\.path),outputs:result.map(\.path))
                 history.insert(record,at:0);history=Array(history.prefix(50))
                 if let data=try? JSONEncoder().encode(history) { historyDefaults.set(data,forKey:"history") }
                 onSuccess?(.filesReady(result))
-                if options.revealInFinder { NSWorkspace.shared.activateFileViewerSelecting(result) }
+                if reveal { NSWorkspace.shared.activateFileViewerSelecting(result) }
             } catch { stopProgressUpdates();if !cancel.isCancelled { self.error=error.localizedDescription } }
         }
     }
@@ -168,7 +181,7 @@ struct JobRecord:Codable,Identifiable {
                 // Point the selection at the moved files first: changing it clears the previous result, not this one.
                 inputs=inputs.map{moved[$0] ?? $0}
                 if let failure { self.error=failure.localizedDescription } else { reportSuccess(.action("Files moved.",files:urls.map{moved[$0] ?? $0})) }
-                // Keep Library records pointing at files Nashi itself moved.
+                // Keep Library records pointing at files Kumqo itself moved.
                 let movedPaths=Dictionary(moved.map{($0.key.path,$0.value.path)},uniquingKeysWith:{first,_ in first})
                 if !movedPaths.isEmpty {
                     history=history.map{var record=$0;record.outputs=record.outputs.map{OutputFiles.relocated($0,moved:movedPaths)};return record}

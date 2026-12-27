@@ -63,7 +63,7 @@ public enum AppLocalization {
     }
     // A placeholder at the very start or end of a key that touches a word ("{0} files", "Convert to {0}")
     // stands for one token such as a count, format or version, so it may not capture text with spaces.
-    // Mirrors windows/Nashi.Core/AppLocalization.cs.
+    // Mirrors windows/Kumqo.Core/AppLocalization.cs.
     private static func wordBound(_ key: String, token: String) -> Bool {
         if key.hasPrefix(token), key.dropFirst(token.count).range(of:#"^ \p{L}"#, options:.regularExpression) != nil { return true }
         if key.hasSuffix(token), key.dropLast(token.count).range(of:#"\p{L} $"#, options:.regularExpression) != nil { return true }
@@ -95,8 +95,8 @@ public enum AppLocalization {
         guard let table = tables[normalizedLanguage(language)] else { return source }
         if let value = table.entries[source] ?? table.uppercase[source] { return value }
         guard source.count<16_384 else { return source }
-        // Window titles: translate the title, keep the app suffix ("Convert to JPG · Nashi").
-        let suffix = " · Nashi"
+        // Window titles: translate the title, keep the app suffix ("Convert to JPG · Kumqo").
+        let suffix = " · Kumqo"
         if source.count > suffix.count, source.hasSuffix(suffix) { return text(String(source.dropLast(suffix.count)), language: language) + suffix }
         // Batch status lines: "File 2 of 5 · <status>" (ConversionEngine.run). A template capture is never translated,
         // so translate the prefix and the status separately.

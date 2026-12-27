@@ -15,7 +15,7 @@ import NashiCore
     private var task: Task<Void, Never>?
     private var token = CancellationToken()
     var onWorkingChange: (Bool) -> Void = { _ in }
-    /// False once Nashi was asked to quit: a download started then would keep it running.
+    /// False once Kumqo was asked to quit: a download started then would keep it running.
     var canStart: () -> Bool = { true }
     init(probe: @escaping () -> ToolSetupStatus = { ExternalToolSetup.status }, install: @escaping Install = { group, token, report in
         if group == .media { try await ExternalToolSetup.installMedia(token: token, progress: report) }

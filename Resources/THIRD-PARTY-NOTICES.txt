@@ -1,11 +1,11 @@
 Nashi for Mac. Independent implementation; not affiliated with LEAP STUDIO or its Tangerine product.
 
-FFmpeg 9.1 and ffprobe 9.1, Copyright FFmpeg contributors, GPL v2 or later.
-Public packages download the Apple Silicon tools directly from OSXExperts during setup: https://www.osxexperts.net/
+FFmpeg 9.1 and ffprobe 9.1, Copyright FFmpeg contributors, GPL v3 or later as built (--enable-gpl --enable-version3).
+Public packages download the Apple Silicon tools directly from Martin Riedl's FFmpeg Build Server during setup: https://ffmpeg.martin-riedl.de/
 Build configuration is available with ffmpeg -version. Source repository:
-https://github.com/FFmpeg/FFmpeg ; build recipes https://www.osxexperts.net/
-ffmpeg SHA256 f3cc9de031a39020b7285a62667b951949a0377483b7cbf708c7126234fda34f
-ffprobe SHA256 a663dbfafcd144f441834bc4af50077ccb969b635775612e5eddb6574f2caed0
+https://github.com/FFmpeg/FFmpeg ; build recipes https://git.martin-riedl.de/ffmpeg/build-script
+ffmpeg SHA256 bc18dd239c4e699e080f0d92d3707004a160da54e12f8d4946e4145080143d40
+ffprobe SHA256 9f0f5582b5d59c26279309b71fa8d7e2cec23910a2dfb0212e6724f2e18a521d
 
 LibreOffice 26.8.1, The Document Foundation and contributors.
 MPL 2.0. This upstream runtime is downloaded separately; it is not in the public app archive.

@@ -12,7 +12,7 @@ public struct TargetSizeOutcome: Equatable, Sendable {
 /// Finds the highest-quality encode that fits a byte limit by measuring real outputs.
 /// Encoded size is not linear and not always monotonic in quality, so every probe is
 /// measured and the best valid candidate seen is kept instead of trusting the bisection end.
-/// The Windows twin is windows/Nashi.Core/TargetSizeSearch.cs; keep both in step.
+/// The Windows twin is windows/Kumqo.Core/TargetSizeSearch.cs; keep both in step.
 public enum TargetSizeSearch {
     /// Below this JPEG/WebP/HEIC quality block artifacts dominate; resizing preserves more detail.
     public static let qualityFloor=30

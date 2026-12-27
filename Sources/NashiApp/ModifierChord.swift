@@ -28,12 +28,12 @@ struct ModifierChord: RawRepresentable, Hashable, Identifiable, Sendable {
 }
 
 enum WheelShortcut: String, CaseIterable, Identifiable {
-    case conversions, tools, actions
+    case conversions, tools, actions, recipes
     var id: String { rawValue }
-    var title: String { switch self { case .conversions:return "Conversion wheel";case .tools:return "File tools wheel";case .actions:return "File actions wheel" } }
-    var storageKey: String { switch self { case .conversions:return "conversionWheelDragModifierMask";case .tools:return "toolsWheelDragModifierMask";case .actions:return "actionsWheelDragModifierMask" } }
-    var legacyKey: String { switch self { case .conversions:return "convertKey";case .tools:return "toolsKey";case .actions:return "actionsKey" } }
-    var defaultChord: ModifierChord { switch self { case .conversions:return .init(.shift);case .tools:return .init(.command);case .actions:return .init(.control) } }
+    var title: String { switch self { case .conversions:return "Conversion wheel";case .tools:return "File tools wheel";case .actions:return "File actions wheel";case .recipes:return "Recipes wheel" } }
+    var storageKey: String { switch self { case .conversions:return "conversionWheelDragModifierMask";case .tools:return "toolsWheelDragModifierMask";case .actions:return "actionsWheelDragModifierMask";case .recipes:return "recipesWheelDragModifierMask" } }
+    var legacyKey: String { switch self { case .conversions:return "convertKey";case .tools:return "toolsKey";case .actions:return "actionsKey";case .recipes:return "recipesKey" } }
+    var defaultChord: ModifierChord { switch self { case .conversions:return .init(.shift);case .tools:return .init(.command);case .actions:return .init(.control);case .recipes:return .init(.option) } }
 }
 
 enum ModifierPreferences {

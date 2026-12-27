@@ -32,9 +32,9 @@ struct SettingsView:View {
     @AppStorage("windowManagementEnabled") private var windowManagementEnabled=true
     @State private var windowAccessibility=AXIsProcessTrusted()
     @Environment(\.accessibilityReduceMotion) private var systemReducedMotion
-    init(updater:AppUpdater,showingUpdates:Bool=false,initialSection:SettingsSection = .general,defaults:UserDefaults = .standard) {
+    init(updater:AppUpdater,initialSection:SettingsSection = .general,defaults:UserDefaults = .standard) {
         self.updater=updater;self.defaults=defaults
-        _section=State(initialValue:showingUpdates ? .updates:initialSection)
+        _section=State(initialValue:initialSection)
     }
     private var terminalApplications:[(String,String)] {
         var apps=[("com.apple.Terminal","Terminal")]
@@ -50,6 +50,7 @@ struct SettingsView:View {
                 switch section {
                 case .general:general
                 case .wheels:WheelSettingsView(defaults:defaults)
+                case .recipes:RecipeSettingsView(book:RecipeBook.book(for:defaults))
                 case .formats:formats
                 case .compatibility:CompatibilitySettingsView { format in selectedFormat=format;section = .formats }
                 case .folders:FolderSettingsView()
@@ -61,7 +62,7 @@ struct SettingsView:View {
         }.frame(minWidth:790,minHeight:590).background(NashiPalette.canvas).tint(.nashi)
         .buttonStyle(NashiButtonStyle()).toggleStyle(.switch).groupBoxStyle(NashiGroupBoxStyle()).nashiAnimation(value:section)
         .onAppear(perform:readLaunchStatus)
-        .onReceive(NotificationCenter.default.publisher(for:.showUpdateSettings)) { _ in section = .updates }
+        .onReceive(NotificationCenter.default.publisher(for:.showSettingsSection)) { note in if let target=note.object as? SettingsSection { section=target } }
         .onChange(of:feedback) { UserDefaults.standard.set($0,forKey:"sound") }
         .onChange(of:appAppearance) { NashiAppearance.apply($0) }
         .onChange(of:appLanguage) { _ in NotificationCenter.default.post(name:.nashiLanguageChanged,object:nil) }
@@ -71,7 +72,7 @@ struct SettingsView:View {
             VStack(alignment:.leading,spacing:24) {
                 HStack(spacing:9) { NashiMark(size:32);Text("Make it yours").font(.system(size:14,weight:.bold,design:.rounded)) }.padding(.top,20)
                 VStack(spacing:5) {
-                    ForEach(SettingsSection.allCases) { item in
+                    ForEach(SettingsSection.shown) { item in
                         Button { section=item } label:{
                             HStack(spacing:10) { Image(systemName:item.symbol).frame(width:19);LText(item.rawValue).lineLimit(1).layoutPriority(1);Spacer() }
                                 .font(.system(size:12,weight:section==item ? .semibold:.medium,design:.rounded))
@@ -96,7 +97,7 @@ struct SettingsView:View {
                     HStack { Text("Wheel finish");Spacer();Picker("Wheel finish",selection:$fanTheme) { Text("Glass").tag("glass");Text("Solid").tag("metallic") }.labelsHidden().pickerStyle(.segmented).frame(width:230) }
                     Divider()
                     Toggle("Launch at login",isOn:Binding(get:{launch},set:updateLaunch)).disabled(launchUnavailable)
-                    if launchNeedsApproval { HStack { Text("Allow Nashi in macOS Login Items.").font(.caption).foregroundStyle(.secondary);Spacer();Button("Open Login Items") { SMAppService.openSystemSettingsLoginItems() } } }
+                    if launchNeedsApproval { HStack { Text("Allow Kumqo in macOS Login Items.").font(.caption).foregroundStyle(.secondary);Spacer();Button("Open Login Items") { SMAppService.openSystemSettingsLoginItems() } } }
                     if launchUnavailable { Text("Launch at login is unavailable for this copy.").font(.caption).foregroundStyle(.secondary) }
                     if let launchError { Text(launchError).font(.caption).foregroundStyle(.secondary) }
                     HStack {
@@ -107,7 +108,7 @@ struct SettingsView:View {
                     Text("Sound follows your Mac’s volume. Haptics need a compatible Force Touch trackpad.")
                         .font(.caption).foregroundStyle(.secondary).frame(maxWidth:.infinity,alignment:.leading)
                     Toggle("Subtle animations",isOn:Binding(get:{!reduceAnimations},set:{reduceAnimations = !$0}))
-                    if systemReducedMotion { Text("macOS Reduce Motion is on. Nashi keeps motion off.").font(.caption).foregroundStyle(.secondary) }
+                    if systemReducedMotion { Text("macOS Reduce Motion is on. Kumqo keeps motion off.").font(.caption).foregroundStyle(.secondary) }
                 }.padding(10)
             }
             GroupBox("Drag shortcuts") {
@@ -132,17 +133,13 @@ struct SettingsView:View {
                             Spacer()
                             Button("Open permission settings…") { WindowManagementController.requestAccess() }
                         }
-                        if Bundle.main.bundleIdentifier == "local.tangerine.replica" {
-                            Text("Upgraded from Tangerine? macOS may still show the previous name. Choose this Nashi app when adding it to \(WindowManagementController.permissionName).").font(.caption).foregroundStyle(.secondary)
-                            Button("Show Nashi in Finder") { NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL]) }
-                        }
                     } else { Label("\(WindowManagementController.permissionName) is enabled",systemImage:"checkmark.circle").font(.caption).foregroundStyle(.secondary) }
                 }.padding(10)
             }
             .onReceive(Timer.publish(every:2,on:.main,in:.common).autoconnect()) { _ in windowAccessibility=AXIsProcessTrusted() }
             GroupBox("Menu bar") {
                 VStack(alignment:.leading,spacing:10) {
-                    Text("Choose what appears when you click the Nashi icon in the menu bar. Settings and Quit are always shown.").font(.caption).foregroundStyle(.secondary)
+                    Text("Choose what appears when you click the Kumqo icon in the menu bar. Settings and Quit are always shown.").font(.caption).foregroundStyle(.secondary)
                     ForEach(StatusMenuItem.allCases) { row in Toggle(LocalizedStringKey(row.label),isOn:statusMenuBinding(row)) }
                 }.frame(maxWidth:.infinity,alignment:.leading).padding(10)
             }
@@ -153,7 +150,7 @@ struct SettingsView:View {
                 }.padding(10)
             }
             DisclosureGroup("Additional options") { VStack(alignment:.leading,spacing:13) {
-                Toggle("Enable Nashi",isOn:$enabled)
+                Toggle("Enable Kumqo",isOn:$enabled)
                 Toggle("Reveal finished files in Finder",isOn:$reveal)
                 HStack { Text("Wheel size");Slider(value:$wheelScale,in:0.85...1.4).frame(width:230);Text(Int(wheelScale*100),format:.percent).monospacedDigit().frame(width:40) }
             }.padding(.top,12) }
@@ -195,9 +192,11 @@ struct SettingsView:View {
 }
 
 enum SettingsSection:String,CaseIterable,Identifiable {
-    case general="General",wheels="Wheels",formats="Formats",compatibility="Compatibility",folders="Folders",updates="Updates",about="About"
+    case general="General",wheels="Wheels",recipes="Recipes",formats="Formats",compatibility="Compatibility",folders="Folders",updates="Updates",about="About"
+    /// Updates stays out of the sidebar until Kumqo has its own release channel.
+    static let shown=allCases.filter{$0 != .updates}
     var id:String { rawValue }
-    var symbol:String { switch self { case .general:return "gearshape";case .wheels:return "dial.medium";case .formats:return "doc.on.doc";case .compatibility:return "square.grid.3x3";case .folders:return "folder";case .updates:return "arrow.triangle.2.circlepath";case .about:return "info.circle" } }
+    var symbol:String { switch self { case .general:return "gearshape";case .wheels:return "dial.medium";case .recipes:return "wand.and.stars";case .formats:return "doc.on.doc";case .compatibility:return "square.grid.3x3";case .folders:return "folder";case .updates:return "arrow.triangle.2.circlepath";case .about:return "info.circle" } }
 }
 
 private struct FormatSettingsDetail:View {
@@ -268,7 +267,7 @@ private struct FolderSettingsView:View {
     var body:some View {
         VStack(alignment:.leading,spacing:18) {
             Text("Folders").font(.title2.weight(.semibold))
-            Text("Nashi saves results beside the originals. Allow a folder once to include every folder inside it.").foregroundStyle(.secondary)
+            Text("Kumqo saves results beside the originals. Allow a folder once to include every folder inside it.").foregroundStyle(.secondary)
             if folders.isEmpty { VStack(spacing:9) { Image(systemName:"folder.badge.questionmark").font(.system(size:40)).foregroundStyle(.secondary);Text("No folders allowed yet.").foregroundStyle(.secondary) }.frame(maxWidth:.infinity,maxHeight:.infinity) }
             else { List { ForEach(folders) { grant in HStack {
                 Image(systemName:"folder").foregroundStyle(Color.nashi)
@@ -282,7 +281,7 @@ private struct FolderSettingsView:View {
     private func refresh() { folders=FolderAccessPreferences.grants() }
     private func choose(home:Bool) {
         let panel=NSOpenPanel();panel.title=L10n.text("Allow Folder Access");panel.prompt=L10n.text("Allow Access");panel.canChooseFiles=false;panel.canChooseDirectories=true;panel.allowsMultipleSelection=true
-        panel.message=L10n.text("Choose a folder where Nashi may save results. Every folder inside it is included.")
+        panel.message=L10n.text("Choose a folder where Kumqo may save results. Every folder inside it is included.")
         if home { panel.directoryURL=FileManager.default.homeDirectoryForCurrentUser }
         if panel.runModal() == .OK { do { try FolderAccessPreferences.add(panel.urls);error=nil;refresh() } catch { self.error=error.localizedDescription } }
     }
@@ -312,7 +311,7 @@ private struct AboutSettingsView:View {
         VStack(spacing:17) {
             Spacer()
             NashiMark(size:96,happy:true)
-            Text("Nashi").font(.system(size:32,weight:.bold,design:.rounded))
+            Text("Kumqo").font(.system(size:32,weight:.bold,design:.rounded))
             Text("Your files, a little sweeter.").font(.headline)
             Text("Version \(version)").foregroundStyle(.secondary)
             Text("A little less file fuss. A little more flow.\nConvert, edit, and organize — right on your Mac.").multilineTextAlignment(.center).foregroundStyle(.secondary)

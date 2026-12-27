@@ -1,7 +1,7 @@
 import AppKit
 import NashiCore
 
-enum WheelMode:String,CaseIterable { case convert,tools,actions }
+enum WheelMode:String,CaseIterable { case convert,tools,actions,recipes }
 final class WheelPanel:NSPanel { override var canBecomeKey:Bool { true } }
 enum WebWheelAction { case download,thumbnail,audio,copy,open }
 struct WheelItem {
@@ -9,24 +9,27 @@ struct WheelItem {
     var symbol:String? = nil
     var operation:NashiCore.Operation? = nil
     var action:FileAction? = nil
+    var recipe:Recipe? = nil
     var webAction:WebWheelAction? = nil
     var windowPlacement:WindowPlacement? = nil
 }
 
 /// Items people hid in Settings › Wheels, stored per wheel as ids (see WheelCustomization).
 enum WheelVisibility {
-    static func key(_ mode:WheelMode)->String { switch mode { case .convert:return "hiddenWheelFormats";case .tools:return "hiddenWheelTools";case .actions:return "hiddenWheelActions" } }
+    static func key(_ mode:WheelMode)->String { switch mode { case .convert:return "hiddenWheelFormats";case .tools:return "hiddenWheelTools";case .actions:return "hiddenWheelActions";case .recipes:return "hiddenWheelRecipes" } }
     static func hidden(_ mode:WheelMode,defaults:UserDefaults = .standard)->Set<String> { Set(defaults.stringArray(forKey:key(mode)) ?? []) }
     static func setHidden(_ ids:Set<String>,for mode:WheelMode,defaults:UserDefaults = .standard) { defaults.set(ids.sorted(),forKey:key(mode)) }
 }
 
 extension WheelItem {
     /// The file wheel for these inputs, without the items hidden in Settings. Actions never come back empty.
-    static func fileItems(mode:WheelMode,inputs:[URL],hidden:Set<String>)->[WheelItem] {
+    static func fileItems(mode:WheelMode,inputs:[URL],hidden:Set<String>,recipes:[Recipe]=[])->[WheelItem] {
         switch mode {
         case .convert: return WheelCustomization.visible(FeatureCatalog.formats(for:inputs),hidden:hidden,id:{$0}).map{WheelItem(title:$0 == "gz" ? "GZIP":$0.uppercased(),operation:.convert($0))}
         case .tools: return WheelCustomization.visible(FeatureCatalog.tools(for:inputs),hidden:hidden,id:\.rawValue).map{WheelItem(title:FeatureCatalog.toolNames[$0] ?? $0.title,symbol:FeatureCatalog.toolSymbols[$0],operation:.tool($0))}
         case .actions: return WheelCustomization.visible(FileAction.allCases,hidden:hidden,id:\.rawValue,keepOne:true).map{WheelItem(title:$0.title,symbol:$0.symbol,action:$0)}
+        // More petals than this no longer hold a readable label.
+        case .recipes: return WheelCustomization.visible(recipes,hidden:hidden,id:\.id).prefix(12).map{WheelItem(title:$0.name,symbol:$0.symbol,recipe:$0)}
         }
     }
 }
@@ -64,7 +67,7 @@ extension WheelItem {
             // A /p/ post may mix photos and videos, so audio is chosen after inspection, where a reel offers it.
             if !photos,(video || media?.imageURL == nil) { items.append(WheelItem(title:"Audio MP3…",symbol:"waveform",webAction:.audio)) }
             items += [WheelItem(title:"Copy link",symbol:"link",webAction:.copy),WheelItem(title:"Open link",symbol:"safari",webAction:.open)]
-        } else { items=WheelItem.fileItems(mode:mode,inputs:inputs,hidden:WheelVisibility.hidden(mode)) }
+        } else { items=WheelItem.fileItems(mode:mode,inputs:inputs,hidden:WheelVisibility.hidden(mode),recipes:mode == .recipes ? state.recipes.recipes(for:inputs):[]) }
         let exists=panel?.isVisible ?? false
         let desiredSize=CGFloat(320*UserDefaults.standard.double(forKey:"wheelScale"))
         if let panel,!exists,abs(panel.frame.width-desiredSize)>0.5 { panel.setContentSize(NSSize(width:desiredSize,height:desiredSize));panel.contentView?.layer?.cornerRadius=desiredSize/2 }
@@ -116,7 +119,7 @@ extension WheelItem {
         }
         // A job may have started while the wheel was open; keep its selection.
         guard !state.working else { return }
-        state.inputs=inputs;if let action=item.action { state.perform(action) };if let op=item.operation { state.select(op) }
+        state.inputs=inputs;if let action=item.action { state.perform(action) };if let recipe=item.recipe { state.run(recipe) };if let op=item.operation { state.select(op) }
     }
     func hide() { keyboardMode=false;panel?.orderOut(nil);if let monitor=keyMonitor { NSEvent.removeMonitor(monitor);keyMonitor=nil } }
     func endDrag() { if !keyboardMode { hide() } }
@@ -142,7 +145,7 @@ final class WheelView:NSView {
     var onDragInputs:(([URL])->Void)?
     private var tracking:NSTrackingArea?
     override var acceptsFirstResponder:Bool { true }
-    override init(frame:NSRect) { super.init(frame:frame);registerForDraggedTypes(WebLinkPayload.pasteboardTypes);setAccessibilityRole(.group);setAccessibilityLabel("Nashi \(mode.rawValue) wheel") }
+    override init(frame:NSRect) { super.init(frame:frame);registerForDraggedTypes(WebLinkPayload.pasteboardTypes);setAccessibilityRole(.group);setAccessibilityLabel("Kumqo \(mode.rawValue) wheel") }
     required init?(coder:NSCoder) { fatalError() }
     override func updateTrackingAreas() { if let tracking { removeTrackingArea(tracking) };tracking=NSTrackingArea(rect:bounds,options:[.activeAlways,.mouseMoved,.mouseEnteredAndExited,.inVisibleRect],owner:self);addTrackingArea(tracking!);super.updateTrackingAreas() }
     var geometry:WheelGeometry { WheelGeometry(bounds:bounds,count:items.count) }
@@ -188,7 +191,7 @@ final class WheelView:NSView {
         }
         let disc=geometry.disc;NSColor.controlBackgroundColor.setFill();disc.fill()
         func key(_ setting:String,_ fallback:String)->String { let name=UserDefaults.standard.string(forKey:setting) ?? fallback;return ModifierChord.legacy(name)?.symbols ?? name }
-        let emptyTitle=mode == .tools ? "No file tools\n\(key("convertKey","shift")) Convert\n\(key("actionsKey","control")) Actions":"No formats\n\(key("toolsKey","command")) Tools\n\(key("actionsKey","control")) Actions"
+        let emptyTitle=mode == .recipes ? "No recipes for this\n\(key("convertKey","shift")) Convert\n\(key("toolsKey","command")) Tools":mode == .tools ? "No file tools\n\(key("convertKey","shift")) Convert\n\(key("actionsKey","control")) Actions":"No formats\n\(key("toolsKey","command")) Tools\n\(key("actionsKey","control")) Actions"
         let title=selected.flatMap{items.indices.contains($0) ? items[$0].title:nil} ?? (items.isEmpty ? emptyTitle:(centerTitle ?? mode.rawValue.capitalized))
         let layout=WheelLabelLayout.fitted(L10n.text(title),font:NSFont.systemFont(ofSize:(items.isEmpty ? 10:11)*geometry.scale,weight:.semibold),
                                            color:.labelColor,inside:disc,centers:[center],
@@ -205,7 +208,7 @@ final class WheelView:NSView {
     }
     func updateSelection(_ point:NSPoint) { selected=items.indices.first{petal($0).contains(point)} }
     func updateAccessibility() {
-        setAccessibilityLabel(L10n.text(inputs.first?.isFileURL == false ? "Nashi web media wheel":"Nashi \(mode.rawValue) wheel"))
+        setAccessibilityLabel(L10n.text(inputs.first?.isFileURL == false ? "Kumqo web media wheel":"Kumqo \(mode.rawValue) wheel"))
         let children=items.enumerated().map { index,item -> WheelAccessibilityItem in
             let child=WheelAccessibilityItem();child.setAccessibilityRole(.button);child.setAccessibilityEnabled(true);child.setAccessibilityLabel(L10n.text(item.operation?.title ?? item.title));child.setAccessibilityParent(self)
             if let window { child.setAccessibilityFrame(window.convertToScreen(convert(petal(index).bounds,to:nil))) }
@@ -270,6 +273,7 @@ final class WheelAccessibilityItem:NSAccessibilityElement {
         case .conversions:return .convert
         case .tools:return .tools
         case .actions:return .actions
+        case .recipes:return .recipes
         case nil:return nil
         }
     }
@@ -282,7 +286,7 @@ final class WheelAccessibilityItem:NSAccessibilityElement {
         #if DEBUG
         let trace="drag down=\(down) flags=\(flags.rawValue) pasteboard=\(board.changeCount) shown=\(shown)"
         if trace != traceState {
-            traceState=trace;NSLog("Nashi %@",trace)
+            traceState=trace;NSLog("Kumqo %@",trace)
             let url=FileManager.default.temporaryDirectory.appendingPathComponent("nashi-drag-\(ProcessInfo.processInfo.processIdentifier).log")
             if !FileManager.default.fileExists(atPath:url.path) { FileManager.default.createFile(atPath:url.path,contents:nil,attributes:[.posixPermissions:0o600]) }
             if let handle=try? FileHandle(forWritingTo:url) { _ = try? handle.seekToEnd();try? handle.write(contentsOf:Data((trace+"\n").utf8));try? handle.close() }

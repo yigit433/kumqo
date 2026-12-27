@@ -4,7 +4,7 @@ import ApplicationServices
 import NashiCore
 import NashiUpdates
 
-/// Opt-in QA uses an isolated preference suite and only its own Nashi window.
+/// Opt-in QA uses an isolated preference suite and only its own Kumqo window.
 @MainActor final class LocalizationSmoke:NSObject,NSApplicationDelegate {
     private let output:URL
     private var window:NSWindow?
@@ -14,13 +14,13 @@ import NashiUpdates
         Task {
             var failure:String?
             do { try await run() } catch { failure=String(describing:error) }
-            let report:[String:Any]=["passed":failure == nil,"checks":checks,"error":failure as Any? ?? NSNull(),"scope":"Isolated Nashi settings, real language picker, open-view refresh, draft preservation and native wheel render."]
+            let report:[String:Any]=["passed":failure == nil,"checks":checks,"error":failure as Any? ?? NSNull(),"scope":"Isolated Kumqo settings, real language picker, open-view refresh, draft preservation and native wheel render."]
             try? FileManager.default.createDirectory(at:output,withIntermediateDirectories:true)
             if let data=try? JSONSerialization.data(withJSONObject:report,options:[.prettyPrinted,.sortedKeys]) { try? data.write(to:output.appendingPathComponent("mac-localization.json")) }
             window?.close();exit(failure == nil ? 0:1)
         }
     }
-    private func check(_ value:Bool,_ label:String)throws { if !value { throw NSError(domain:"Nashi Language QA",code:1,userInfo:[NSLocalizedDescriptionKey:label]) };checks.append(label) }
+    private func check(_ value:Bool,_ label:String)throws { if !value { throw NSError(domain:"Kumqo Language QA",code:1,userInfo:[NSLocalizedDescriptionKey:label]) };checks.append(label) }
     private func pause()async { try? await Task.sleep(nanoseconds:350_000_000) }
     private func attribute(_ element:AXUIElement,_ key:String)->Any? { var value:CFTypeRef?;return AXUIElementCopyAttributeValue(element,key as CFString,&value) == .success ? value:nil }
     private func descendants(_ element:AXUIElement,depth:Int=0)->[AXUIElement] {
@@ -34,22 +34,22 @@ import NashiUpdates
         view.cacheDisplay(in:view.bounds,to:rep);if let data=rep.representation(using:.png,properties:[:]) { try data.write(to:output.appendingPathComponent(name)) }
     }
     private func run()async throws {
-        try check(AXIsProcessTrusted()&&CGPreflightPostEventAccess(),"Existing Nashi Accessibility permission is available")
+        try check(AXIsProcessTrusted()&&CGPreflightPostEventAccess(),"Existing Kumqo Accessibility permission is available")
         try FileManager.default.createDirectory(at:output,withIntermediateDirectories:true)
-        let suite="Nashi.LanguageQA."+UUID().uuidString,defaults=UserDefaults(suiteName:suite)!
+        let suite="Kumqo.LanguageQA."+UUID().uuidString,defaults=UserDefaults(suiteName:suite)!
         defer { defaults.removePersistentDomain(forName:suite) }
         defaults.set("en",forKey:"appLanguage")
         let view=LanguageFixture(updater:AppUpdater()).nashiLanguage().defaultAppStorage(defaults)
         let w=NSWindow(contentRect:NSRect(x:100,y:80,width:860,height:750),styleMask:[.titled,.closable,.resizable],backing:.buffered,defer:false)
-        w.title="Nashi Language QA";w.isReleasedWhenClosed=false;w.contentView=NSHostingView(rootView:view);window=w
+        w.title="Kumqo Language QA";w.isReleasedWhenClosed=false;w.contentView=NSHostingView(rootView:view);window=w
         w.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true);await pause()
         let app=AXUIElementCreateApplication(getpid());AXUIElementSetMessagingTimeout(app,0.3)
-        guard let root=(attribute(app,kAXWindowsAttribute) as? [AXUIElement])?.first(where:{attribute($0,kAXTitleAttribute) as? String=="Nashi Language QA"}) else { throw NSError(domain:"Nashi Language QA",code:2,userInfo:[NSLocalizedDescriptionKey:"Own fixture window is not accessible"]) }
+        guard let root=(attribute(app,kAXWindowsAttribute) as? [AXUIElement])?.first(where:{attribute($0,kAXTitleAttribute) as? String=="Kumqo Language QA"}) else { throw NSError(domain:"Kumqo Language QA",code:2,userInfo:[NSLocalizedDescriptionKey:"Own fixture window is not accessible"]) }
         let elements=descendants(root)
         guard let picker=elements.first(where:{attribute($0,kAXIdentifierAttribute) as? String=="AppLanguage"}),
               let draft=elements.first(where:{attribute($0,kAXIdentifierAttribute) as? String=="LanguageDraft"}) else {
             try texts(root).joined(separator:"\n").write(to:output.appendingPathComponent("accessibility.txt"),atomically:true,encoding:.utf8)
-            throw NSError(domain:"Nashi Language QA",code:3,userInfo:[NSLocalizedDescriptionKey:"Language picker or draft field not accessible"])
+            throw NSError(domain:"Kumqo Language QA",code:3,userInfo:[NSLocalizedDescriptionKey:"Language picker or draft field not accessible"])
         }
         let raw="Home Library · Türkçe ıİşğü 🍐 {0}"
         try check(AXUIElementSetAttributeValue(draft,kAXValueAttribute as CFString,raw as CFString) == .success,"Draft edited through Accessibility")
@@ -76,14 +76,14 @@ import NashiUpdates
     /// VoiceOver reads the menu bar icon's image description, so it must follow the language without a relaunch.
     private func menuIconChecks(_ base:[String:Any])throws {
         func use(_ language:String) { var domain=base;domain["appLanguage"]=language;UserDefaults.standard.setVolatileDomain(domain,forName:UserDefaults.argumentDomain) }
-        use("tr");try check(NashiArtwork.menuIcon(updateAvailable:true).accessibilityDescription=="Nashi güncellemesi hazır","Menu bar update icon is described in Turkish")
-        use("fr");try check(NashiArtwork.menuIcon(updateAvailable:true).accessibilityDescription=="Mise à jour de Nashi disponible","Menu bar update icon is described in French")
+        use("tr");try check(NashiArtwork.menuIcon(updateAvailable:true).accessibilityDescription=="Kumqo güncellemesi hazır","Menu bar update icon is described in Turkish")
+        use("fr");try check(NashiArtwork.menuIcon(updateAvailable:true).accessibilityDescription=="Mise à jour de Kumqo disponible","Menu bar update icon is described in French")
         use("en");let button=NSButton(frame:NSRect(x:0,y:0,width:22,height:22));button.image=NashiArtwork.menuIcon(updateAvailable:true)
         let redraw=NashiArtwork.keepMenuIconTranslated(button){true};defer { redraw.cancel() }
         use("tr");NotificationCenter.default.post(name:.nashiLanguageChanged,object:nil)
-        try check(button.image?.accessibilityDescription=="Nashi güncellemesi hazır","Menu bar icon is redrawn in the new language after a switch")
+        try check(button.image?.accessibilityDescription=="Kumqo güncellemesi hazır","Menu bar icon is redrawn in the new language after a switch")
         use("en");NotificationCenter.default.post(name:.nashiLanguageChanged,object:nil)
-        try check(button.image?.accessibilityDescription=="Nashi update available","Menu bar icon switches back to English")
+        try check(button.image?.accessibilityDescription=="Kumqo update available","Menu bar icon switches back to English")
     }
 }
 private struct LanguageFixture:View {

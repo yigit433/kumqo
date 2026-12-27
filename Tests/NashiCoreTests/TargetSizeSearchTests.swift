@@ -2,7 +2,7 @@ import XCTest
 import CoreGraphics
 @testable import NashiCore
 
-/// Mirrors windows/Nashi.Verify/TargetSizeChecks.cs so both platforms share the same expectations.
+/// Mirrors windows/Kumqo.Verify/TargetSizeChecks.cs so both platforms share the same expectations.
 final class TargetSizeSearchTests: XCTestCase {
     private func smooth(_ quality:Int,_ scale:Double)->Int64 { Int64(1000+Double(quality*quality)*10*scale*scale) }
 

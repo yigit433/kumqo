@@ -42,7 +42,7 @@ enum HTMLPDFRenderer {
         let deadline = Date().addingTimeInterval(2)
         while job.stall.page == nil && Date() < deadline { turn(job) }
         let stall = job.stall
-        NSLog("Nashi HTML render timed out while %@; page: %@", stall.step, stall.page ?? "no answer")
+        NSLog("Kumqo HTML render timed out while %@; page: %@", stall.step, stall.page ?? "no answer")
     }
 
     /// WebKit reads an undeclared page as Windows-1252, but such files are nearly always UTF-8.
@@ -70,7 +70,7 @@ enum HTMLPDFRenderer {
         private let input: URL, output: URL, folder: URL, page: URL
         private var view: WKWebView?, window: NSWindow?, navigation: WKNavigation?, rules: URL?, started = false, printing = false
         // AppKit saves into this file of the job's own, which a cancelled caller cannot remove while printing runs.
-        private let draft = FileManager.default.temporaryDirectory.appendingPathComponent("Nashi-\(UUID().uuidString).pdf")
+        private let draft = FileManager.default.temporaryDirectory.appendingPathComponent("Kumqo-\(UUID().uuidString).pdf")
         private lazy var info = Job.printInfo(draft)
         // Points available for content once the margins are taken from the paper.
         private var printable: NSSize { NSSize(width: info.paperSize.width - info.leftMargin - info.rightMargin, height: info.paperSize.height - info.topMargin - info.bottomMargin) }
@@ -120,7 +120,7 @@ enum HTMLPDFRenderer {
             configuration.preferences.isFraudulentWebsiteWarningEnabled = false
             if #available(macOS 13.3, *) { configuration.preferences.shouldPrintBackgrounds = true }
             configuration.userContentController.add(list)
-            // Nashi serves the page and its files itself, so WebKit gets no read access to the disk.
+            // Kumqo serves the page and its files itself, so WebKit gets no read access to the disk.
             configuration.setURLSchemeHandler(self, forURLScheme: HTMLPDFRenderer.scheme)
             let view = WKWebView(frame: NSRect(origin: .zero, size: printable), configuration: configuration)
             // A dark app appearance must not switch the page to its dark color scheme.
@@ -202,7 +202,7 @@ enum HTMLPDFRenderer {
             guard outcome == nil, !started, let view, let window else { return }
             started = true
             enter("printing")
-            if let late { NSLog("Nashi HTML render stopped waiting for images and fonts; page: %@", late) }
+            if let late { NSLog("Kumqo HTML render stopped waiting for images and fonts; page: %@", late) }
             // CSS pixels print at three quarters of a point.
             guard contentHeight * 0.75 / printable.height <= 1000 else { return finish(.failure(HTMLPDFRenderer.tooManyPages)) }
             let operation = view.printOperation(with: info)

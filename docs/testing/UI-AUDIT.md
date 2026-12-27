@@ -45,9 +45,11 @@ Unknown scenes/options, empty selections, repeated scenes and invalid themes/lan
 | library | Image, text, PDF and missing-file entries |
 | settings.general | General preferences |
 | settings.wheels | Wheel item visibility with the live wheel preview |
+| settings.recipes | Recipe list and step editor |
 | settings.formats | Format preferences |
 | settings.updates | Update preferences, without checking for an update |
 | wheel.pdf-multiple | Tools offered for two generated PDFs |
+| wheel.recipes | Recipes offered for one generated image |
 | editor.crop-image | Image crop at minimum supported editor size |
 | editor.annotate-image | Annotation editor at minimum size |
 | editor.frame-image | Frame editor after its asynchronous preview is ready |

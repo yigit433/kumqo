@@ -39,10 +39,10 @@ final class AppLocalizationTests:XCTestCase {
         XCTAssertNotEqual(AppLocalization.text("Add or change files",language:"tr"),"Add or change dosya")
         XCTAssertEqual(AppLocalization.text("3 files",language:"tr"),"3 dosya")
         XCTAssertEqual(AppLocalization.text("Convert to JPG",language:"tr"),"JPG biçimine dönüştür")
-        XCTAssertEqual(AppLocalization.text("Convert to JPG · Nashi",language:"tr"),"JPG biçimine dönüştür · Nashi")
+        XCTAssertEqual(AppLocalization.text("Convert to JPG · Kumqo",language:"tr"),"JPG biçimine dönüştür · Kumqo")
     }
     func testTurkishUppercaseKeepsLatinProductAndKeyNames() {
-        XCTAssertEqual(AppLocalization.text("SHOW NASHI IN FINDER",language:"tr"),"NASHI'Yİ FINDER'DA GÖSTER")
+        XCTAssertEqual(AppLocalization.text("SHOW KUMQO IN FINDER",language:"tr"),"KUMQO'YU FINDER'DA GÖSTER")
         XCTAssertEqual(AppLocalization.uppercased("Shift'e bas",language:"tr"),"SHIFT'E BAS")
         XCTAssertEqual(AppLocalization.uppercased("Görseli seç",language:"tr"),"GÖRSELİ SEÇ")
         XCTAssertEqual(AppLocalization.uppercased("Shift",language:"en"),"SHIFT")
@@ -176,10 +176,10 @@ final class AppLocalizationTests:XCTestCase {
     /// VoiceOver reads the menu bar icon's NSImage.accessibilityDescription, a plain String that NashiArtwork.menuIcon
     /// looks up through L10n.text while an update is waiting.
     func testMenuBarUpdateIconDescriptionIsTranslated() {
-        XCTAssertEqual(AppLocalization.text("Nashi update available",language:"tr"),"Nashi güncellemesi hazır")
-        XCTAssertEqual(AppLocalization.text("Nashi update available",language:"fr"),"Mise à jour de Nashi disponible")
-        XCTAssertEqual(AppLocalization.text("Nashi update available",language:"en"),"Nashi update available")
-        XCTAssertEqual(AppLocalization.text("Nashi",language:"tr"),"Nashi")
+        XCTAssertEqual(AppLocalization.text("Kumqo update available",language:"tr"),"Kumqo güncellemesi hazır")
+        XCTAssertEqual(AppLocalization.text("Kumqo update available",language:"fr"),"Mise à jour de Kumqo disponible")
+        XCTAssertEqual(AppLocalization.text("Kumqo update available",language:"en"),"Kumqo update available")
+        XCTAssertEqual(AppLocalization.text("Kumqo",language:"tr"),"Kumqo")
     }
     /// Annotate Image: the Highlight tool name (ToolEditor's tool picker) and the parts of the canvas's VoiceOver value
     /// (ImageEditPreview.annotationCanvasValue), which is a String and is looked up part by part.

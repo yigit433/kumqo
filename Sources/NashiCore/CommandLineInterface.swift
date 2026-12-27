@@ -17,7 +17,7 @@ do {
     }
     if args.count>=2,args[1]=="capabilities" {
         guard args.count==3 || (args.count==4 && args[3]=="--multiple") else { throw UsageError("Usage: nashi-cli capabilities FORMAT [--multiple]") }
-        guard let summary=capabilities(format:args[2],multiple:args.count==4) else { throw NashiError.invalidInput("Unknown format. Run nashi-cli catalog for the formats Nashi reads.") }
+        guard let summary=capabilities(format:args[2],multiple:args.count==4) else { throw NashiError.invalidInput("Unknown format. Run nashi-cli catalog for the formats Kumqo reads.") }
         print(String(decoding:try JSONSerialization.data(withJSONObject:summary,options:[.prettyPrinted,.sortedKeys]),as:UTF8.self));return flushResults()
     }
     if args.count==3,args[1]=="inspect" {
@@ -170,7 +170,7 @@ do {
             "tools":FeatureCatalog.tools(forExtensions:selection).map(\.rawValue),
         ]
     }
-    /// The external tools Nashi runs, including the ones its setup downloads.
+    /// The external tools Kumqo runs, including the ones its setup downloads.
     static let dependencyNames=["deno","exiftool","ffmpeg","ffprobe","soffice","yt-dlp"]
     /// Maps each tool to its path, or to null when it cannot be found.
     static func dependencyReport(resolve:(String)->URL?)->(json:[String:Any],missing:[String]) {

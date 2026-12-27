@@ -5,13 +5,13 @@ configuration=${1:-release}
 source scripts/signing-configuration.sh
 nashi_load_signing_configuration
 nashi_selected_update_config=${NASHI_UPDATE_CONFIG:-Configuration/Updates.plist}
-nashi_public_build=false
-if [[ -f "$nashi_selected_update_config" ]] && plutil -type PublicRepository "$nashi_selected_update_config" >/dev/null 2>&1; then nashi_public_build=true; fi
+# Kumqo ships no media or Office runtimes; its setup screen installs them.
+nashi_public_build=${KUMQO_EXTERNAL_TOOLS:-true}
 if [[ "$nashi_signing_mode" != ad-hoc && "$nashi_public_build" == false ]]; then python3 scripts/build-credential-broker.py; fi
 # Release binaries do not embed the builder's home-directory/source paths.
-swift build -c "$configuration" --product Nashi -Xswiftc -file-prefix-map -Xswiftc "$PWD=/nashi" -Xswiftc -file-compilation-dir -Xswiftc /nashi
+swift build -c "$configuration" --product Kumqo -Xswiftc -file-prefix-map -Xswiftc "$PWD=/nashi" -Xswiftc -file-compilation-dir -Xswiftc /nashi
 binary_dir=$(swift build -c "$configuration" --show-bin-path)
-application=${NASHI_APP_OUTPUT:-"$PWD/build/Nashi.app"}
+application=${NASHI_APP_OUTPUT:-"$PWD/build/Kumqo.app"}
 sparkle_root="$PWD/.build/artifacts/sparkle/Sparkle"
 sparkle_framework="$sparkle_root/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework"
 if [[ ! -d "$sparkle_framework" ]]; then print -u2 "Missing Sparkle framework; run swift package resolve"; exit 1; fi
@@ -21,8 +21,8 @@ if [[ -f "$application/Contents/Info.plist" ]]; then
   if [[ "$existing_identifier" != "$expected_identifier" ]]; then print -u2 "Refusing to overwrite a different application at $application"; exit 1; fi
 fi
 mkdir -p "$application/Contents/MacOS" "$application/Contents/Resources/Tools"
-cp "$binary_dir/Nashi" "$application/Contents/MacOS/Nashi"
-if [[ "$configuration" == release ]]; then /usr/bin/strip -S "$application/Contents/MacOS/Nashi"; fi
+cp "$binary_dir/Kumqo" "$application/Contents/MacOS/Kumqo"
+if [[ "$configuration" == release ]]; then /usr/bin/strip -S "$application/Contents/MacOS/Kumqo"; fi
 cp Resources/Info.plist "$application/Contents/Info.plist"
 python3 scripts/generate-localizations.py
 ditto Resources/Localizations "$application/Contents/Resources"
@@ -48,8 +48,8 @@ for component in ffmpeg ffprobe yt-dlp deno; do
   # Same pins as scripts/setup-tools.sh and scripts/setup-web-download-tools.py. Deno is
   # pinned there only by its release archive digest, so its binary cannot be rechecked here.
   case "$component" in
-    ffmpeg) expected=f3cc9de031a39020b7285a62667b951949a0377483b7cbf708c7126234fda34f ;;
-    ffprobe) expected=a663dbfafcd144f441834bc4af50077ccb969b635775612e5eddb6574f2caed0 ;;
+    ffmpeg) expected=bc18dd239c4e699e080f0d92d3707004a160da54e12f8d4946e4145080143d40 ;;
+    ffprobe) expected=9f0f5582b5d59c26279309b71fa8d7e2cec23910a2dfb0212e6724f2e18a521d ;;
     yt-dlp) expected=0f922c15ccc0b83eefa1c8bc9104e434318c4bf16e408e1ee93b7745a6efe0aa ;;
     *) expected="" ;;
   esac

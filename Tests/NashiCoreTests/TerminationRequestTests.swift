@@ -4,7 +4,7 @@ import XCTest
 final class TerminationRequestTests:XCTestCase {
     func testRequestWhileIdleTerminatesAtOnce() {
         var request=TerminationRequest();let token=CancellationToken()
-        XCTAssertFalse(request.canTerminate(working:false),"Nothing asked Nashi to quit yet")
+        XCTAssertFalse(request.canTerminate(working:false),"Nothing asked Kumqo to quit yet")
         XCTAssertTrue(request.request(working:false) { token.cancel() })
         XCTAssertFalse(token.isCancelled,"There is no job to cancel while idle")
         XCTAssertTrue(request.canTerminate(working:false))
@@ -20,7 +20,7 @@ final class TerminationRequestTests:XCTestCase {
         var request=TerminationRequest()
         XCTAssertTrue(request.allowsNewWork)
         _=request.request(working:true) {}
-        XCTAssertFalse(request.allowsNewWork,"A job started now would keep Nashi running after SIGTERM")
+        XCTAssertFalse(request.allowsNewWork,"A job started now would keep Kumqo running after SIGTERM")
         XCTAssertFalse(request.canTerminate(working:true))
         // The request is still pending after the work stopped: a job slipping in here would have been refused.
         XCTAssertTrue(request.canTerminate(working:false));XCTAssertFalse(request.allowsNewWork)

@@ -6,7 +6,7 @@ import CryptoKit
 /// then publishes a complete tool directory. No credential store is involved.
 public enum ExternalToolSetup {
     public static var root: URL {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Nashi/Tools", isDirectory:true)
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Kumqo/Tools", isDirectory:true)
     }
     public static func executable(_ name:String)->URL? {
         let relative:String
@@ -44,10 +44,10 @@ public enum ExternalToolSetup {
             let stage=root.appendingPathComponent(".media-\(UUID().uuidString)",isDirectory:true)
             try fm.createDirectory(at:stage,withIntermediateDirectories:false)
             defer { try? fm.removeItem(at:stage) }
-            let packages:[(String,String,String,String)] = [
-                ("ffmpeg","https://www.osxexperts.net/ffmpeg91arm.zip","f3cc9de031a39020b7285a62667b951949a0377483b7cbf708c7126234fda34f","binary"),
-                ("ffprobe","https://www.osxexperts.net/ffprobe91arm.zip","a663dbfafcd144f441834bc4af50077ccb969b635775612e5eddb6574f2caed0","binary"),
-                ("deno","https://github.com/denoland/deno/releases/download/v2.9.7/deno-aarch64-apple-darwin.zip","5cd46d6268f6f78f5d88bdc7159d20bd44cdaa4b3303474839f87ec6fe7ae25c","archive")
+            let packages:[(String,String,String)] = [
+                ("ffmpeg","https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffmpeg.zip","1f66e9a690a7f1c9e60b012379f8869c11818d1797f45b21dbb2f2564ba61ae1"),
+                ("ffprobe","https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffprobe.zip","6ef2df5f575042923a28537ab37adf936f28bf3e7b85de23a1447ed447ec1dbd"),
+                ("deno","https://github.com/denoland/deno/releases/download/v2.9.7/deno-aarch64-apple-darwin.zip","5cd46d6268f6f78f5d88bdc7159d20bd44cdaa4b3303474839f87ec6fe7ae25c")
             ]
             for (index,package) in packages.enumerated() {
                 try token.check();try Task.checkCancellation()
@@ -55,14 +55,13 @@ public enum ExternalToolSetup {
                 try await CheckedToolDownload.fetch(URL(string:package.1)!,to:archive,maximum:400*1024*1024,token:token) { fraction in
                     progress(fraction.map{(Double(index)+$0)/steps},"Downloading \(package.0)…")
                 }
-                if package.3 != "binary" { try verify(archive,digest:package.2) }
+                try verify(archive,digest:package.2)
                 let output=stage.appendingPathComponent(package.0)
                 let unpack=stage.appendingPathComponent("unpack-\(index)",isDirectory:true)
                 try ArchiveCodec.extract(archive,into:unpack,token:token)
                 let candidate=unpack.appendingPathComponent(package.0)
                 let values=try candidate.resourceValues(forKeys:[.isRegularFileKey,.isSymbolicLinkKey])
                 guard values.isRegularFile == true,values.isSymbolicLink != true else { throw NashiError.failed("Upstream package has no regular \(package.0) executable.") }
-                if package.3 == "binary" { try verify(candidate,digest:package.2) }
                 try fm.moveItem(at:candidate,to:output);try fm.removeItem(at:unpack)
                 try fm.setAttributes([.posixPermissions:0o755],ofItemAtPath:output.path)
                 if fm.fileExists(atPath:archive.path) { try fm.removeItem(at:archive) }

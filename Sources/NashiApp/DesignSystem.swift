@@ -20,7 +20,7 @@ enum NashiPalette {
     static let ink=NashiArtwork.ink
     static let goldInk=Color(nsColor:adaptive((0.44,0.31,0.09),(0.91,0.77,0.46)))
     static let buttonInk=Color(red:0.17,green:0.21,blue:0.11)
-    static let goldEnd=Color(red:0.96,green:0.82,blue:0.49)
+    static let goldEnd=Color(red:0.99,green:0.73,blue:0.36)
 }
 extension Color { static let nashi=Color(nsColor:NashiPalette.gold) }
 

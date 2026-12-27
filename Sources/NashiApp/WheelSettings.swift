@@ -5,6 +5,7 @@ import NashiCore
 /// The UI audit passes its per-cell suite as `defaults`, so a capture never reads or writes the user's choices.
 struct WheelSettingsView:View {
     let defaults:UserDefaults
+    @ObservedObject private var book:RecipeBook
     @State private var mode=WheelMode.convert
     @State private var hidden:[WheelMode:Set<String>]
     @State private var convertSample=WheelCustomization.convertSamples[0]
@@ -12,7 +13,7 @@ struct WheelSettingsView:View {
     @AppStorage("conversionFanTheme") private var fanTheme="glass"
     @AppStorage("appLanguage") private var language="en"
     init(defaults:UserDefaults = .standard) {
-        self.defaults=defaults
+        self.defaults=defaults;book=RecipeBook.book(for:defaults)
         _hidden=State(initialValue:Dictionary(uniqueKeysWithValues:WheelMode.allCases.map{($0,WheelVisibility.hidden($0,defaults:defaults))}))
     }
     private struct Entry:Identifiable { let id:String;let title:String }
@@ -21,6 +22,7 @@ struct WheelSettingsView:View {
         case .convert: return WheelCustomization.formatGroups.map{($0.0,$0.1.map{Entry(id:$0,title:$0 == "gz" ? "GZIP":$0.uppercased())})}
         case .tools: return WheelCustomization.toolGroups.map{($0.0,$0.1.map{Entry(id:$0.rawValue,title:FeatureCatalog.toolNames[$0] ?? $0.title)})}
         case .actions: return [("",FileAction.allCases.map{Entry(id:$0.rawValue,title:$0.title)})]
+        case .recipes: return [("",book.all.map{Entry(id:$0.id,title:$0.displayName)})]
         }
     }
     private var sample:WheelSample? { mode == .convert ? convertSample:mode == .tools ? toolSample:nil }
@@ -29,7 +31,7 @@ struct WheelSettingsView:View {
     private var total:Int { groups.reduce(0){$0+$1.1.count} }
     private var visibleCount:Int { groups.flatMap(\.1).filter{!hiddenHere.contains($0.id)}.count }
     private var lastAction:Bool { mode == .actions && visibleCount == 1 }
-    private func chord(_ mode:WheelMode)->ModifierChord { ModifierPreferences.chord(for:mode == .convert ? .conversions:mode == .tools ? .tools:.actions,defaults:defaults) }
+    private func chord(_ mode:WheelMode)->ModifierChord { ModifierPreferences.chord(for:mode == .convert ? .conversions:mode == .tools ? .tools:mode == .recipes ? .recipes:.actions,defaults:defaults) }
     var body:some View {
         ScrollView { VStack(alignment:.leading,spacing:18) {
             NashiPageHeading(eyebrow:"Wheels",title:"Only what you need.",subtitle:"Hide what you never use. The wheels share the space among the rest.").padding(.bottom,4)
@@ -47,7 +49,7 @@ struct WheelSettingsView:View {
                 VStack(spacing:10) {
                     if mode == .convert { samplePicker(WheelCustomization.convertSamples,$convertSample) }
                     if mode == .tools { samplePicker(WheelCustomization.toolSamples,$toolSample) }
-                    WheelPreview(mode:mode,items:WheelItem.fileItems(mode:mode,inputs:sample?.inputs ?? [],hidden:hiddenHere),backdrop:true)
+                    WheelPreview(mode:mode,items:WheelItem.fileItems(mode:mode,inputs:sample?.inputs ?? [],hidden:hiddenHere,recipes:book.all),backdrop:true)
                         .id(fanTheme).frame(width:260,height:260).clipShape(Circle()).allowsHitTesting(false).accessibilityHidden(true)
                     LText("\(visibleCount) of \(total) visible").font(.caption).monospacedDigit().foregroundStyle(.secondary)
                     Button { save([]) } label:{ LText("Show all") }.disabled(hiddenHere.isEmpty)

@@ -76,7 +76,7 @@ final class WebDownloadTests:XCTestCase {
     }
     func testSelectedMetadataFieldsReadTheSameAsTheFullDump() throws {
         let url=URL(string:"https://www.youtube.com/watch?v=abc")!
-        // A full dump of a short YouTube video: the caption list dwarfs everything Nashi reads.
+        // A full dump of a short YouTube video: the caption list dwarfs everything Kumqo reads.
         let captions=Dictionary(uniqueKeysWithValues:(0..<300).map{("l\($0)",[["ext":"vtt","url":"https://example.org/\($0)"]])})
         let item:[String:Any]=["title":"Ants","duration":55.0,"live_status":"not_live","extractor_key":"Youtube","vcodec":"avc1","automatic_captions":captions,"subtitles":[:],
                                "formats":[["height":1080,"vcodec":"avc1","ext":"mp4"],["height":360,"vcodec":"vp9","ext":"webm"],["vcodec":"none","ext":"m4a"]]]
@@ -133,12 +133,12 @@ final class WebDownloadTests:XCTestCase {
         WARNING: [youtube] Falling back to https://www.youtube.com/watch?v=abc&token=secret
         NASHI_PROGRESS: 12.0%
         [download]  12.0% of 10MiB
-        ERROR: [Errno 30] Read-only file system: '/Volumes/Home/tester/Downloads/.Nashi-1/tmpz7.tmp'
+        ERROR: [Errno 30] Read-only file system: '/Volumes/Home/tester/Downloads/.Kumqo-1/tmpz7.tmp'
 
         """
         let details=try XCTUnwrap(WebDownloadEngine.diagnosticDetails(stderr,home:"/Volumes/Home/tester"))
         let lines=details.components(separatedBy:"\n")
-        XCTAssertEqual(lines.first,"ERROR: [Errno 30] Read-only file system: '~/Downloads/.Nashi-1/tmpz7.tmp'")
+        XCTAssertEqual(lines.first,"ERROR: [Errno 30] Read-only file system: '~/Downloads/.Kumqo-1/tmpz7.tmp'")
         XCTAssertEqual(lines.dropFirst(),["[youtube] abc: Downloading webpage","WARNING: [youtube] Falling back to <link>"])
         XCTAssertFalse(details.contains("secret"));XCTAssertFalse(details.contains("NASHI_"));XCTAssertFalse(details.contains("[download]"))
         XCTAssertNil(WebDownloadEngine.diagnosticDetails("\n  \nNASHI_STAGE:Preparing media…\n"))

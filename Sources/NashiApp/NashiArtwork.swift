@@ -2,22 +2,18 @@ import AppKit
 import Combine
 
 /// Shared vector artwork: the app, menu bar, installer icon and brand exports
-/// all draw the same round Asian pear, stem and leaf.
+/// all draw the same oval kumquat, stem and leaves.
 enum NashiArtwork {
-    static let gold=NSColor(srgbRed:0.89,green:0.72,blue:0.35,alpha:1)
+    static let gold=NSColor(srgbRed:0.95,green:0.58,blue:0.18,alpha:1)
     static let ink=NSColor(srgbRed:0.20,green:0.25,blue:0.14,alpha:1)
-    static func bodyPath()->CGPath {
-        let p=CGMutablePath();p.move(to:CGPoint(x:0.50,y:0.235))
-        p.addCurve(to:CGPoint(x:0.865,y:0.36),control1:CGPoint(x:0.60,y:0.17),control2:CGPoint(x:0.79,y:0.23))
-        p.addCurve(to:CGPoint(x:0.66,y:0.905),control1:CGPoint(x:0.99,y:0.56),control2:CGPoint(x:0.85,y:0.85))
-        p.addCurve(to:CGPoint(x:0.13,y:0.64),control1:CGPoint(x:0.43,y:0.99),control2:CGPoint(x:0.16,y:0.88))
-        p.addCurve(to:CGPoint(x:0.43,y:0.228),control1:CGPoint(x:0.08,y:0.39),control2:CGPoint(x:0.26,y:0.18))
-        p.addQuadCurve(to:CGPoint(x:0.50,y:0.235),control:CGPoint(x:0.468,y:0.25));p.closeSubpath();return p
-    }
+    static func bodyPath()->CGPath { CGPath(ellipseIn:CGRect(x:0.19,y:0.205,width:0.62,height:0.745),transform:nil) }
     static func leafPath()->CGPath {
         let p=CGMutablePath();p.move(to:CGPoint(x:0.49,y:0.17))
         p.addCurve(to:CGPoint(x:0.74,y:0.115),control1:CGPoint(x:0.53,y:0.03),control2:CGPoint(x:0.73,y:0.065))
-        p.addCurve(to:CGPoint(x:0.49,y:0.17),control1:CGPoint(x:0.66,y:0.24),control2:CGPoint(x:0.56,y:0.23));p.closeSubpath();return p
+        p.addCurve(to:CGPoint(x:0.49,y:0.17),control1:CGPoint(x:0.66,y:0.24),control2:CGPoint(x:0.56,y:0.23));p.closeSubpath()
+        p.move(to:CGPoint(x:0.46,y:0.18))
+        p.addCurve(to:CGPoint(x:0.23,y:0.16),control1:CGPoint(x:0.41,y:0.06),control2:CGPoint(x:0.26,y:0.09))
+        p.addCurve(to:CGPoint(x:0.46,y:0.18),control1:CGPoint(x:0.30,y:0.26),control2:CGPoint(x:0.40,y:0.24));p.closeSubpath();return p
     }
     static func draw(in rect:NSRect,happy:Bool=false,monochrome:Bool=false) {
         guard let c=NSGraphicsContext.current?.cgContext else { return }
@@ -27,7 +23,7 @@ enum NashiArtwork {
             c.setFillColor(NSColor.black.cgColor);c.addPath(bodyPath());c.fillPath();c.addPath(leafPath());c.fillPath()
         } else {
             c.saveGState();c.addPath(bodyPath());c.clip()
-            let colors=[NSColor(srgbRed:0.98,green:0.86,blue:0.58,alpha:1).cgColor,gold.cgColor] as CFArray
+            let colors=[NSColor(srgbRed:1.0,green:0.76,blue:0.36,alpha:1).cgColor,gold.cgColor] as CFArray
             let gradient=CGGradient(colorsSpace:CGColorSpace(name:CGColorSpace.sRGB),colors:colors,locations:[0,1])!
             c.drawLinearGradient(gradient,start:CGPoint(x:0.2,y:0.25),end:CGPoint(x:0.85,y:0.95),options:[.drawsBeforeStartLocation,.drawsAfterEndLocation]);c.restoreGState()
             c.setFillColor(NSColor(srgbRed:0.49,green:0.62,blue:0.36,alpha:1).cgColor);c.addPath(leafPath());c.fillPath()
@@ -44,7 +40,7 @@ enum NashiArtwork {
     static func mark(size:CGFloat,happy:Bool=false)->NSImage {
         NSImage(size:NSSize(width:size,height:size),flipped:false) { rect in draw(in:rect,happy:happy);return true }
     }
-    /// The menu bar pear is a template image that follows the menu bar's colour; when an update is waiting
+    /// The menu bar kumquat is a template image that follows the menu bar's colour; when an update is waiting
     /// it is drawn in system blue instead, so the update stands out without opening the menu.
     static func menuIcon(updateAvailable:Bool=false)->NSImage {
         let image=NSImage(size:NSSize(width:20,height:20),flipped:false) { rect in
@@ -52,7 +48,7 @@ enum NashiArtwork {
             if updateAvailable { NSColor.systemBlue.setFill();rect.fill(using:.sourceAtop) }
             return true
         }
-        image.isTemplate = !updateAvailable;image.accessibilityDescription=updateAvailable ? L10n.text("Nashi update available"):"Nashi";return image
+        image.isTemplate = !updateAvailable;image.accessibilityDescription=updateAvailable ? L10n.text("Kumqo update available"):"Kumqo";return image
     }
     /// VoiceOver reads the description baked into the image, so redraw the icon in the new language.
     static func keepMenuIconTranslated(_ button:NSButton?,updateAvailable:@escaping ()->Bool)->AnyCancellable {

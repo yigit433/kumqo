@@ -56,7 +56,7 @@ final class InstagramPhotosTests:XCTestCase {
     }
     func testEmptyAndUnknownSelectionLeaveNoPartialAlbum() async throws {
         let info=try parse(["entries":[photo("first"),photo("second")]])
-        let destination=FileManager.default.temporaryDirectory.appendingPathComponent("Nashi-Gallery-\(UUID().uuidString)")
+        let destination=FileManager.default.temporaryDirectory.appendingPathComponent("Kumqo-Gallery-\(UUID().uuidString)")
         defer{try? FileManager.default.removeItem(at:destination)}
         for selection:Set<Int> in [[],[999]] {
             do {
@@ -72,7 +72,7 @@ final class InstagramPhotosTests:XCTestCase {
         let info=try await WebDownloadEngine.inspect(try WebDownloadEngine.link(text))
         XCTAssertTrue(info.photos.isEmpty);XCTAssertEqual(info.kind,.video);XCTAssertEqual(info.modes,[.video,.audioMP3])
         for mode:WebDownloadMode in [.video,.audioMP3] {
-            let destination=FileManager.default.temporaryDirectory.appendingPathComponent("Nashi-Instagram-Reel-\(UUID().uuidString)")
+            let destination=FileManager.default.temporaryDirectory.appendingPathComponent("Kumqo-Instagram-Reel-\(UUID().uuidString)")
             defer{try? FileManager.default.removeItem(at:destination)}
             let files=try await WebDownloadEngine.download(info,mode:mode,maximumHeight:nil,destination:destination,progress:{_,_ in})
             XCTAssertFalse(files.isEmpty)
@@ -83,7 +83,7 @@ final class InstagramPhotosTests:XCTestCase {
         guard let text=ProcessInfo.processInfo.environment["NASHI_TEST_INSTAGRAM_PHOTOS"] else { throw XCTSkip("Live public Instagram check is opt-in") }
         let info=try await WebDownloadEngine.inspect(try WebDownloadEngine.link(text))
         XCTAssertGreaterThan(info.photos.count,1);XCTAssertEqual(info.modes,[.original])
-        let destination=FileManager.default.temporaryDirectory.appendingPathComponent("Nashi-Instagram-Live-\(UUID().uuidString)")
+        let destination=FileManager.default.temporaryDirectory.appendingPathComponent("Kumqo-Instagram-Live-\(UUID().uuidString)")
         defer{try? FileManager.default.removeItem(at:destination)}
         let files=try await WebDownloadEngine.download(info,mode:.original,maximumHeight:nil,destination:destination,progress:{_,_ in})
         XCTAssertEqual(files.count,info.photos.count)

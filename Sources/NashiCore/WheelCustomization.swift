@@ -5,7 +5,7 @@ public struct WheelSample:Identifiable,Hashable,Sendable {
     public let id:String
     public let extensions:[String]
     public var title:String { let name=extensions[0]=="gz" ? "GZIP":extensions[0].uppercased();return extensions.count>1 ? "\(extensions.count) × \(name)":name }
-    public var inputs:[URL] { extensions.enumerated().map{URL(fileURLWithPath:"/Nashi Wheel Sample/sample-\($0.offset).\($0.element)")} }
+    public var inputs:[URL] { extensions.enumerated().map{URL(fileURLWithPath:"/Kumqo Wheel Sample/sample-\($0.offset).\($0.element)")} }
     init(_ extensions:String...) { self.extensions=extensions;id=extensions.joined(separator:"+") }
 }
 

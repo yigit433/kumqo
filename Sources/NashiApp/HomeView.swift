@@ -10,6 +10,7 @@ struct HomeView:View {
     @AppStorage("convertKey") private var convertKey="shift"
     @AppStorage("toolsKey") private var toolsKey="command"
     @AppStorage("actionsKey") private var actionsKey="control"
+    @AppStorage("recipesKey") private var recipesKey="option"
     @FocusState private var librarySearchFocused:Bool
     @State private var targeted=false
     @State private var historySearch=""
@@ -26,7 +27,7 @@ struct HomeView:View {
         VStack(spacing:0) {
             HStack(spacing:10) {
                 NashiMark(size:40)
-                Text("Nashi").font(.system(size:19,weight:.bold,design:.rounded)).tracking(-0.5)
+                Text("Kumqo").font(.system(size:19,weight:.bold,design:.rounded)).tracking(-0.5)
                 Spacer()
                 if Bundle.main.object(forInfoDictionaryKey:"NashiExternalTools") as? Bool == true {
                     Button(toolsReady ? "Tools ready":"Finish setup") {NotificationCenter.default.post(name:.showToolSetup,object:nil)}
@@ -109,7 +110,7 @@ struct HomeView:View {
                             .nashiCard(radius:16).overlay(RoundedRectangle(cornerRadius:16).strokeBorder(state.selectedHistoryID==job.id ? Color.nashi:Color.clear,lineWidth:1.5))
                             .contentShape(Rectangle()).onTapGesture {state.selectedHistoryID=job.id;librarySearchFocused=false}.id(job.id)
                     }
-                    Text("↑/↓ choose · Space preview · Return use in Nashi").font(.caption).foregroundStyle(.secondary)
+                    Text("↑/↓ choose · Space preview · Return use in Kumqo").font(.caption).foregroundStyle(.secondary)
                 }.padding(28)
             }.onChange(of:state.selectedHistoryID) { id in if let id {scroll.scrollTo(id)} }
         }
@@ -151,7 +152,7 @@ struct HomeView:View {
                 }
             }
             HStack(spacing:8) {
-                shortcut(convertKey,"Convert");shortcut(toolsKey,"Tools");shortcut(actionsKey,"Actions")
+                shortcut(convertKey,"Convert");shortcut(toolsKey,"Tools");shortcut(actionsKey,"Actions");shortcut(recipesKey,"Recipes")
                 Spacer()
                 Text("Hold a key while dragging in Finder").font(.system(size:10)).foregroundStyle(.secondary)
             }.padding(.top,2)
@@ -187,6 +188,7 @@ struct HomeView:View {
                 Button { HomeActionMenu.show(FileAction.allCases.map{action in (action.title,{state.perform(action)})}) } label:{HomeActionTile(title:"Move & share",subtitle:"Send it on its way",symbol:"paperplane",color:Color(red:0.34,green:0.47,blue:0.67))}
                     .buttonStyle(.plain).disabled(state.working)
             }
+            RecipeRow(state:state,book:state.recipes)
             if !formats.isEmpty {
                 HStack(spacing:7) {
                     Text("QUICK PICKS").font(.system(size:9,weight:.bold,design:.rounded)).tracking(0.8).foregroundStyle(.secondary)
@@ -230,6 +232,25 @@ struct HomeView:View {
             else if !urls.isEmpty { state.inputs=urls }
         }
         return !providers.isEmpty
+    }
+}
+
+/// The recipes that fit the selection, one click each.
+private struct RecipeRow:View {
+    @ObservedObject var state:AppState
+    @ObservedObject var book:RecipeBook
+    private var recipes:[Recipe] { book.recipes(for:state.inputs) }
+    var body:some View {
+        HStack(spacing:7) {
+            Text("RECIPES").font(.system(size:9,weight:.bold,design:.rounded)).tracking(0.8).foregroundStyle(.secondary)
+            ForEach(recipes.prefix(3)) { recipe in
+                Button { state.run(recipe) } label:{ Label { RecipeName(recipe) } icon:{ Image(systemName:recipe.symbol) }.lineLimit(1) }
+                    .buttonStyle(NashiButtonStyle(.secondary,compact:true)).disabled(state.working)
+            }
+            if recipes.count>3 { Button { HomeActionMenu.show(recipes.dropFirst(3).map{recipe in (recipe.displayName,{state.run(recipe)})}) } label:{ Text(verbatim:"+\(recipes.count-3)") }.buttonStyle(NashiButtonStyle(.secondary,compact:true)).disabled(state.working) }
+            Spacer()
+            Button("Edit recipes…") { state.onRecipeSettings?() }.buttonStyle(NashiButtonStyle(.quiet,compact:true))
+        }
     }
 }
 
