@@ -155,7 +155,7 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
 
     func applicationDidFinishLaunching(_ notification:Notification) {
         KumqoAppearance.apply()
-        UserDefaults.standard.register(defaults:["enabled":true,"reveal":true,"sound":true,"convertKey":"shift","toolsKey":"command","actionsKey":"control","recipesKey":"option","wheelScale":1.0,"windowManagementEnabled":true])
+        UserDefaults.standard.register(defaults:["enabled":true,"reveal":true,"sound":true,"convertKey":"shift","toolsKey":"command","actionsKey":"control","recipesKey":"option","wheelScale":1.0,"windowManagementEnabled":true,"shakeForFloat":true])
         let mainMenu=NSMenu();let appMenu=NSMenu()
         appMenu.addItem(withTitle:"Home",action:#selector(showHome),keyEquivalent:"1")
         appMenu.addItem(withTitle:"Library",action:#selector(showLibrary),keyEquivalent:"2")
@@ -210,6 +210,9 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
         NotificationCenter.default.publisher(for:.showToolSetup).sink { [weak self] _ in self?.showToolSetup() }.store(in:&updateObservations)
         wheel=WheelController(state:state)
         monitor=DragMonitor(onEnd:{ [weak self] in self?.wheel.endDrag() }) { [weak self] urls,mode,point in self?.wheel.show(inputs:urls,mode:mode,at:point) }
+        monitor.onShake={ [weak self] in self?.state.summonFloat(at:$0) }
+        monitor.onShakeEnd={ [weak self] in self?.state.endFloatSummon() }
+        state.onFloatWheel={ [weak self] shelf,urls,point in self?.wheel.show(inputs:urls,mode:.convert,at:point,keyboard:true,origin:shelf) }
         windowManagement=WindowManagementController(fileWheelIsVisible:{ [weak self] in self?.wheel.panel?.isVisible == true })
         windowManagement.onNotice = { message in
             let alert=NSAlert();alert.messageText=L10n.text("Window arrangement");alert.informativeText=L10n.text(message)

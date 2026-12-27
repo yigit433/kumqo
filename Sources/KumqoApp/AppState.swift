@@ -58,6 +58,11 @@ struct JobRecord:Codable,Identifiable {
     var onSuccess:((SuccessNotice)->Void)?
     var toolWindows:[NSWindow]=[]
     var floatShelves:[FloatShelfController]=[]
+    /// The shelf whose files the wheel last acted on. Jobs on those files put their results back into it.
+    struct FloatOrigin { weak var shelf:FloatShelfController?;let files:Set<URL> }
+    var floatOrigin:FloatOrigin?
+    var onFloatWheel:((FloatShelfController,[URL],NSPoint)->Void)?
+    private weak var summonedShelf:FloatShelfController?
     private var windowObservers:[ObjectIdentifier:NSObjectProtocol]=[:]
     private var sharingService:NSSharingService?
 
@@ -145,6 +150,7 @@ struct JobRecord:Codable,Identifiable {
         beginJob(title)
         let cancel=token,reveal=UserDefaults.standard.bool(forKey:"reveal")
         activeInputs=selected;activeTool=tool
+        let origin=floatOrigin.flatMap{!selected.isEmpty && $0.files.isSuperset(of:selected) ? $0.shelf:nil}
         Task { [self] in
             // A deferred update may restart the app as soon as working becomes false.
             // Keep the job active until its outputs and recent history are committed.
@@ -162,7 +168,8 @@ struct JobRecord:Codable,Identifiable {
                 history.insert(record,at:0);history=Array(history.prefix(50))
                 if let data=try? JSONEncoder().encode(history) { historyDefaults.set(data,forKey:"history") }
                 onSuccess?(.filesReady(result))
-                if reveal { NSWorkspace.shared.activateFileViewerSelecting(result) }
+                let returned=origin?.replace(selected,with:result) ?? false
+                if reveal,!returned { NSWorkspace.shared.activateFileViewerSelecting(result) }
             } catch { stopProgressUpdates();if !cancel.isCancelled { self.error=error.localizedDescription } }
         }
     }
@@ -236,9 +243,29 @@ struct JobRecord:Codable,Identifiable {
             if UserDefaults.standard.string(forKey:"floatWheelBehavior")=="addToExisting",let existing=floatShelves.reversed().first(where:{$0.window?.isVisible == true}) {
                 existing.append(urls);existing.showWindow(nil);reportSuccess(.action("Added to Float.",files:urls));return
             }
-            let shelf=FloatShelfController(urls:urls)
-            shelf.onClose={ [weak self,weak shelf] in guard let shelf else { return };self?.floatShelves.removeAll{$0 === shelf} }
-            floatShelves.append(shelf);shelf.showWindow(nil);reportSuccess(.action("Added to Float.",files:urls))
+            makeFloat(urls).showWindow(nil);reportSuccess(.action("Added to Float.",files:urls))
+        }
+    }
+    private func makeFloat(_ urls:[URL])->FloatShelfController {
+        let shelf=FloatShelfController(urls:urls)
+        shelf.onClose={ [weak self,weak shelf] in guard let shelf else { return };self?.floatShelves.removeAll{$0 === shelf} }
+        shelf.onOpenWheel={ [weak self,weak shelf] urls,point in guard let shelf else { return };self?.onFloatWheel?(shelf,urls,point) }
+        floatShelves.append(shelf);return shelf
+    }
+    /// Brings Float to a file drag: the open shelf moves beside the pointer, or an empty one appears.
+    func summonFloat(at point:NSPoint) {
+        guard !floatShelves.contains(where:\.isCarrying) else { return }
+        let shelf:FloatShelfController
+        if let open=floatShelves.last(where:{$0.window?.isVisible == true}) { shelf=open } else { shelf=makeFloat([]);summonedShelf=shelf }
+        // Ordered front without taking the keyboard, so the drag's own app keeps it.
+        shelf.place(near:point);shelf.window?.orderFrontRegardless()
+    }
+    /// A summoned shelf that received nothing leaves again. The drop arrives shortly after the button is released.
+    func endFloatSummon(after delay:TimeInterval=1) {
+        guard let shelf=summonedShelf else { return };summonedShelf=nil
+        Task { [weak shelf] in
+            try? await Task.sleep(nanoseconds:UInt64(delay*1_000_000_000))
+            if let shelf,shelf.urls.isEmpty { shelf.close() }
         }
     }
     func reportSuccess(_ notice:SuccessNotice) { error=nil;onSuccess?(notice) }

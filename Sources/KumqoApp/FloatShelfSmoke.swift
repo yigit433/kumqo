@@ -88,6 +88,36 @@ import AppKit
         try check(shelf.urls.isEmpty,"Delete removes only the selected Float references")
         for (index,url) in ([text]+images).enumerated() { try check(try Data(contentsOf:url)==originals[index],"Original \(url.lastPathComponent) remains byte-for-byte intact") }
         shelf.setExpanded(false);await pause();try capture("mac-float-empty.png")
+        try await checkSummonAndResults(images,text:text)
+    }
+    /// Shake-to-call and wheel results, on an isolated AppState. A real conversion runs inside the output directory.
+    private func checkSummonAndResults(_ images:[URL],text:URL)async throws {
+        shelf?.close();shelf=nil
+        let suite="local.kumqo.float-smoke",defaults=UserDefaults(suiteName:suite)!;defaults.removePersistentDomain(forName:suite)
+        defer { defaults.removePersistentDomain(forName:suite) }
+        let state=AppState(defaults:defaults),visible=NSScreen.main!.visibleFrame
+        state.summonFloat(at:NSPoint(x:visible.midX,y:visible.midY));await pause()
+        try check(state.floatShelves.count==1 && state.floatShelves[0].urls.isEmpty,"A shake without an open Float brings an empty one")
+        state.endFloatSummon(after:0);await pause()
+        try check(state.floatShelves.isEmpty,"A called Float that received nothing closes again")
+        state.summonFloat(at:NSPoint(x:visible.midX,y:visible.midY));let called=state.floatShelves[0];called.append([images[0],text]);state.endFloatSummon(after:0);await pause()
+        try check(state.floatShelves.count==1,"A called Float that received files stays")
+        called.attach(to:.left);await pause()
+        let corner=NSPoint(x:visible.maxX-5,y:visible.midY);state.summonFloat(at:corner);await pause()
+        try check(state.floatShelves.count==1 && called.urls.count==2,"A second shake moves the open Float instead of adding another")
+        try check(visible.contains(called.window!.frame) && !called.window!.frame.contains(corner) && called.window!.frame.minX>visible.midX,"Float lands beside the pointer at a screen edge")
+        shelf=called
+        var offered:[URL]=[];state.onFloatWheel={ _,urls,_ in offered=urls }
+        called.window?.makeKeyAndOrderFront(nil);await key(40,"k",flags:.command)
+        try check(offered==called.urls,"Command+K offers the Float files to the wheel")
+        called.setExpanded(true);await pause();try capture("mac-float-wheel-button.png")
+        state.floatOrigin=AppState.FloatOrigin(shelf:called,files:[images[0]]);state.execute(.convert("jpg"),inputs:[images[0]])
+        for _ in 0..<40 where state.working { await pause() }
+        try check(state.error == nil && called.urls.count==2 && called.urls[0].pathExtension.hasPrefix("jp") && called.urls[1]==text.standardizedFileURL,"A converted file takes its original's place in Float")
+        try check(FileManager.default.fileExists(atPath:images[0].path),"The converted original stays on disk")
+        state.execute(.convert("jpg"),inputs:[images[1]])
+        for _ in 0..<40 where state.working { await pause() }
+        try check(called.urls.count==2,"Jobs on files from elsewhere leave Float alone")
     }
 }
 

@@ -981,6 +981,7 @@
 "DROP FILES HERE" = "DROP FILES HERE";
 "DROP FILES HERE · SPACE FOR QUICK LOOK" = "DROP FILES HERE · SPACE FOR QUICK LOOK";
 "DROP FILES OR FOLDERS HERE" = "DROP FILES OR FOLDERS HERE";
+"DROP HERE" = "DROP HERE";
 "DROP IT ON THE WHEEL, OR START FROM HERE." = "DROP IT ON THE WHEEL, OR START FROM HERE.";
 "DROP SOMETHING GOOD." = "DROP SOMETHING GOOD.";
 "DUPLICATE" = "DUPLICATE";
@@ -1091,6 +1092,7 @@
 "Drop files here" = "Drop files here";
 "Drop files here · Space for Quick Look" = "Drop files here · Space for Quick Look";
 "Drop files or folders here" = "Drop files or folders here";
+"Drop here" = "Drop here";
 "Drop it on the wheel, or start from here." = "Drop it on the wheel, or start from here.";
 "Drop something good." = "Drop something good.";
 "Duplicate" = "Duplicate";
@@ -1841,6 +1843,8 @@
 "OPEN LOGIN ITEMS" = "OPEN LOGIN ITEMS";
 "OPEN PERMISSION SETTINGS…" = "OPEN PERMISSION SETTINGS…";
 "OPEN WHEEL" = "OPEN WHEEL";
+"OPEN WHEEL FOR THESE FILES" = "OPEN WHEEL FOR THESE FILES";
+"OPEN WHEEL…" = "OPEN WHEEL…";
 "OPTIONAL. YOU CAN CHANGE THIS IN SETTINGS." = "OPTIONAL. YOU CAN CHANGE THIS IN SETTINGS.";
 "OPTIONS" = "OPTIONS";
 "ORGANIZE PDF" = "ORGANIZE PDF";
@@ -1883,10 +1887,12 @@
 "Open" = "Open";
 "Open Kumqo" = "Open Kumqo";
 "Open Login Items" = "Open Login Items";
+"Open Wheel…" = "Open Wheel…";
 "Open in Terminal" = "Open in Terminal";
 "Open link" = "Open link";
 "Open permission settings…" = "Open permission settings…";
 "Open wheel" = "Open wheel";
+"Open wheel for these files" = "Open wheel for these files";
 "Opened in %@." = "Opened in %@.";
 "Opened in %lld." = "Opened in %lld.";
 "Opens with %@ while dragging files." = "Opens with %@ while dragging files.";
@@ -2389,6 +2395,7 @@
 "SHADOW OPACITY" = "SHADOW OPACITY";
 "SHADOW RADIUS" = "SHADOW RADIUS";
 "SHADOWS" = "SHADOWS";
+"SHAKE FILES WHILE DRAGGING TO CALL FLOAT" = "SHAKE FILES WHILE DRAGGING TO CALL FLOAT";
 "SHARE" = "SHARE";
 "SHARED WITH AIRDROP." = "SHARED WITH AIRDROP.";
 "SHARE…" = "SHARE…";
@@ -2573,6 +2580,7 @@
 "Shadow opacity" = "Shadow opacity";
 "Shadow radius" = "Shadow radius";
 "Shadows" = "Shadows";
+"Shake files while dragging to call Float" = "Shake files while dragging to call Float";
 "Share" = "Share";
 "Shared with AirDrop." = "Shared with AirDrop.";
 "Share…" = "Share…";

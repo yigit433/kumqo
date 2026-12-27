@@ -19,6 +19,7 @@ struct SettingsView:View {
     @AppStorage("wheelScale") private var wheelScale=1.0
     @AppStorage("conversionFanTheme") private var fanTheme="glass"
     @AppStorage("soundsAndHapticsEnabled") private var feedback=true
+    @AppStorage("shakeForFloat") private var shakeForFloat=true
     @AppStorage("floatWheelBehavior") private var floatBehavior="createNew"
     @AppStorage("fileActionsTerminalApplication") private var terminalApplication="com.apple.Terminal"
     @State private var shortcutsRevision=0
@@ -147,6 +148,7 @@ struct SettingsView:View {
             GroupBox("File actions") {
                 VStack(spacing:16) {
                     HStack { Text("Float Behaviour");Spacer();Picker("Float behavior",selection:$floatBehavior) { Text("Create a New Float").tag("createNew");Text("Add Files to an Existing Float").tag("addToExisting") }.labelsHidden().frame(maxWidth:240) }
+                    Toggle("Shake files while dragging to call Float",isOn:$shakeForFloat)
                     HStack { Text("Terminal app");Spacer();Picker("Terminal app",selection:$terminalApplication) { ForEach(terminalApplications,id:\.0) { app in Text(app.1).tag(app.0) } }.labelsHidden().frame(maxWidth:240) }
                 }.padding(10)
             }

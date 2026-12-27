@@ -981,6 +981,7 @@
 "DROP FILES HERE" = "DOSYALARI BURAYA BIRAK";
 "DROP FILES HERE · SPACE FOR QUICK LOOK" = "DOSYALARI BURAYA BIRAK · HIZLI BAKIŞ İÇİN SPACE";
 "DROP FILES OR FOLDERS HERE" = "DOSYALARI VEYA KLASÖRLERİ BURAYA BIRAK";
+"DROP HERE" = "BURAYA BIRAK";
 "DROP IT ON THE WHEEL, OR START FROM HERE." = "ÇARKIN ÜZERİNE BIRAK VEYA BURADAN BAŞLA.";
 "DROP SOMETHING GOOD." = "BİR DOSYA BIRAK.";
 "DUPLICATE" = "ÇOĞALT";
@@ -1091,6 +1092,7 @@
 "Drop files here" = "Dosyaları buraya bırak";
 "Drop files here · Space for Quick Look" = "Dosyaları buraya bırak · Hızlı Bakış için Space";
 "Drop files or folders here" = "Dosyaları veya klasörleri buraya bırak";
+"Drop here" = "Buraya bırak";
 "Drop it on the wheel, or start from here." = "Çarkın üzerine bırak veya buradan başla.";
 "Drop something good." = "Bir dosya bırak.";
 "Duplicate" = "Çoğalt";
@@ -1841,6 +1843,8 @@
 "OPEN LOGIN ITEMS" = "GİRİŞ ÖĞELERİNİ AÇ";
 "OPEN PERMISSION SETTINGS…" = "İZİN AYARLARINI AÇ…";
 "OPEN WHEEL" = "ÇARKI AÇ";
+"OPEN WHEEL FOR THESE FILES" = "BU DOSYALAR İÇİN ÇARKI AÇ";
+"OPEN WHEEL…" = "ÇARKI AÇ…";
 "OPTIONAL. YOU CAN CHANGE THIS IN SETTINGS." = "İSTEĞE BAĞLI. AYARLARDAN DEĞİŞTİREBİLİRSİN.";
 "OPTIONS" = "SEÇENEKLER";
 "ORGANIZE PDF" = "PDF'Yİ DÜZENLE";
@@ -1883,10 +1887,12 @@
 "Open" = "Aç";
 "Open Kumqo" = "Kumqo'yu Aç";
 "Open Login Items" = "Giriş Öğelerini Aç";
+"Open Wheel…" = "Çarkı Aç…";
 "Open in Terminal" = "Terminal'de Aç";
 "Open link" = "Bağlantıyı aç";
 "Open permission settings…" = "İzin ayarlarını aç…";
 "Open wheel" = "Çarkı aç";
+"Open wheel for these files" = "Bu dosyalar için çarkı aç";
 "Opened in %@." = "%@ ile açıldı.";
 "Opened in %lld." = "%lld ile açıldı.";
 "Opens with %@ while dragging files." = "Dosya sürüklerken %@ ile açılır.";
@@ -2389,6 +2395,7 @@
 "SHADOW OPACITY" = "GÖLGE OPAKLIĞI";
 "SHADOW RADIUS" = "GÖLGE YARIÇAPI";
 "SHADOWS" = "GÖLGELER";
+"SHAKE FILES WHILE DRAGGING TO CALL FLOAT" = "SÜRÜKLERKEN DOSYALARI SALLAYINCA FLOAT’I ÇAĞIR";
 "SHARE" = "PAYLAŞ";
 "SHARED WITH AIRDROP." = "AİRDROP İLE PAYLAŞILDI.";
 "SHARE…" = "PAYLAŞ…";
@@ -2573,6 +2580,7 @@
 "Shadow opacity" = "Gölge opaklığı";
 "Shadow radius" = "Gölge yarıçapı";
 "Shadows" = "Gölgeler";
+"Shake files while dragging to call Float" = "Sürüklerken dosyaları sallayınca Float’ı çağır";
 "Share" = "Paylaş";
 "Shared with AirDrop." = "AirDrop ile paylaşıldı.";
 "Share…" = "Paylaş…";
