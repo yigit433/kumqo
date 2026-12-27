@@ -99,7 +99,9 @@ enum KumqoApplication {
 
 /// Status menu rows the user can hide. Raw values are the English menu titles.
 enum StatusMenuItem:String,CaseIterable,Identifiable {
-    case home="Kumqo",chooseFiles="Choose Files…",downloadLink="Download Link…",enable="Enable Kumqo",welcome="Welcome…",recent="Recent Conversions"
+    case home="Kumqo",chooseFiles="Choose Files…",downloadLink="Download Link…",enable="Enable Kumqo",welcome="Welcome…",recent="Recent Conversions",updates="Check for Updates…"
+    /// Rows this build really has.
+    static let shown=allCases.filter{$0 != .updates || AppUpdater.hasChannel()}
     var id:String { rawValue }
     var label:String { self == .home ? "Open Kumqo":rawValue }
     static let defaultsKey="hiddenStatusMenuItems"
@@ -160,6 +162,7 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
         appMenu.addItem(withTitle:"Find in Library…",action:#selector(findInLibrary),keyEquivalent:"f")
         appMenu.addItem(withTitle:"Choose Files…",action:#selector(chooseFiles),keyEquivalent:"o")
         appMenu.addItem(withTitle:"Download Link…",action:#selector(showDownloadLink),keyEquivalent:"")
+        if updater.hasChannel { appMenu.addItem(withTitle:"Check for Updates…",action:#selector(checkForUpdates),keyEquivalent:"u") }
         appMenu.addItem(withTitle:"Settings…",action:#selector(showSettings),keyEquivalent:",")
         appMenu.addItem(withTitle:"Welcome…",action:#selector(showWelcome),keyEquivalent:"")
         appMenu.addItem(.separator());appMenu.addItem(withTitle:"Quit Kumqo",action:#selector(quit),keyEquivalent:"q")
@@ -177,6 +180,7 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
         menu.addItem(withTitle:"Settings…",action:#selector(showSettings),keyEquivalent:",")
         menu.addItem(withTitle:"Welcome…",action:#selector(showWelcome),keyEquivalent:"")
         menu.addItem(withTitle:"Recent Conversions",action:#selector(showHome),keyEquivalent:"")
+        if updater.hasChannel { menu.addItem(withTitle:"Check for Updates…",action:#selector(checkForUpdates),keyEquivalent:"") }
         menu.addItem(NSMenuItem.separator())
         menu.addItem(withTitle:"Quit Kumqo",action:#selector(quit),keyEquivalent:"q")
         for item in menu.items { item.target=self;if let row=StatusMenuItem(rawValue:item.title) { item.identifier=NSUserInterfaceItemIdentifier(row.rawValue) } }
@@ -201,7 +205,7 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
                 DispatchQueue.main.async { self?.showProgress() }
             }.store(in:&updateObservations)
         }
-        // Kumqo has no release channel of its own yet, so the updater never starts.
+        if updater.hasChannel { updater.start() }
         NotificationCenter.default.publisher(for:.showUpdateConnection).sink { [weak self] _ in self?.showUpdateConnection() }.store(in:&updateObservations)
         NotificationCenter.default.publisher(for:.showToolSetup).sink { [weak self] _ in self?.showToolSetup() }.store(in:&updateObservations)
         wheel=WheelController(state:state)
@@ -386,7 +390,7 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
 }
 extension AppDelegate:NSMenuItemValidation {
     func validateMenuItem(_ menuItem:NSMenuItem)->Bool {
-        if menuItem.action == #selector(checkForUpdates) { return !updater.isConfigured || (updater.canCheckForUpdates && !updater.isBusy) }
+        if menuItem.action == #selector(checkForUpdates) { return !updater.isConfigured || updater.canUpdate }
         if menuItem.action == #selector(quit) { return !state.working && !toolSetupWorking }
         return true
     }

@@ -439,6 +439,7 @@
 "CHECK YOUR LINK" = "VÉRIFIEZ VOTRE LIEN";
 "CHECK YOUR SETTINGS" = "VÉRIFIEZ VOS RÉGLAGES";
 "CHECKING FOR A FRESH VERSION…" = "RECHERCHE D’UNE NOUVELLE VERSION…";
+"CHECKING FOR A NEW VERSION…" = "RECHERCHE D’UNE NOUVELLE VERSION…";
 "CHECKING FOR UPDATES…" = "RECHERCHE DE MISES À JOUR…";
 "CHECKING RELEASES…" = "RECHERCHE DES VERSIONS…";
 "CHECKING THE CONNECTION…" = "VÉRIFICATION DE LA CONNEXION…";
@@ -656,6 +657,7 @@
 "Check your link" = "Vérifiez votre lien";
 "Check your settings" = "Vérifiez vos réglages";
 "Checking for a fresh version…" = "Recherche d’une nouvelle version…";
+"Checking for a new version…" = "Recherche d’une nouvelle version…";
 "Checking for updates…" = "Recherche de mises à jour…";
 "Checking releases…" = "Recherche des versions…";
 "Checking the connection…" = "Vérification de la connexion…";
@@ -920,6 +922,7 @@
 "DOWNLOAD 0 PHOTOS" = "TÉLÉCHARGER 0 PHOTO";
 "DOWNLOAD 1 PHOTO" = "TÉLÉCHARGER 1 PHOTO";
 "DOWNLOAD A LINK" = "TÉLÉCHARGER UN LIEN";
+"DOWNLOAD AND INSTALL UPDATES AUTOMATICALLY" = "TÉLÉCHARGER ET INSTALLER LES MISES À JOUR AUTOMATIQUEMENT";
 "DOWNLOAD AUDIO" = "TÉLÉCHARGER L’AUDIO";
 "DOWNLOAD CANCELLED. NO PARTIAL FILES WERE KEPT." = "TÉLÉCHARGEMENT ANNULÉ. AUCUN FICHIER PARTIEL N’A ÉTÉ CONSERVÉ.";
 "DOWNLOAD COPIED LINK" = "TÉLÉCHARGER LE LIEN COPIÉ";
@@ -1027,6 +1030,7 @@
 "Download Thumbnail" = "Télécharger la miniature";
 "Download Video" = "Télécharger la vidéo";
 "Download a link" = "Télécharger un lien";
+"Download and install updates automatically" = "Télécharger et installer les mises à jour automatiquement";
 "Download audio" = "Télécharger l’audio";
 "Download cancelled. No partial files were kept." = "Téléchargement annulé. Aucun fichier partiel n’a été conservé.";
 "Download copied link" = "Télécharger le lien copié";
@@ -1492,11 +1496,13 @@
 "KUMQO CAN OPEN THIS FORMAT, BUT NOT SAVE TO IT." = "KUMQO OUVRE CE FORMAT, MAIS N’Y ENREGISTRE PAS.";
 "KUMQO CANNOT OPEN THIS FOLDER. IT MAY HAVE BEEN MOVED, OR ITS DISK IS NOT CONNECTED." = "KUMQO NE PEUT PAS OUVRIR CE DOSSIER. IL A PEUT-ÊTRE ÉTÉ DÉPLACÉ, OU SON DISQUE N’EST PAS CONNECTÉ.";
 "KUMQO CHECKS ONCE AN HOUR WHILE IT’S RUNNING. YOU CHOOSE WHEN TO DOWNLOAD AND INSTALL." = "KUMQO VÉRIFIE UNE FOIS PAR HEURE PENDANT SON EXÉCUTION. VOUS CHOISISSEZ QUAND TÉLÉCHARGER ET INSTALLER.";
+"KUMQO CHECKS ONCE AN HOUR. AN UPDATE DOWNLOADED IN THE BACKGROUND IS INSTALLED WHEN YOU RESTART OR QUIT KUMQO; IT NEVER INTERRUPTS A RUNNING TASK." = "KUMQO VÉRIFIE UNE FOIS PAR HEURE. UNE MISE À JOUR TÉLÉCHARGÉE EN ARRIÈRE-PLAN EST INSTALLÉE QUAND VOUS RELANCEZ OU QUITTEZ KUMQO ; ELLE N’INTERROMPT JAMAIS UNE TÂCHE EN COURS.";
 "KUMQO CONVERT WHEEL" = "ROUE DE CONVERSION KUMQO";
 "KUMQO CONVERTS, EDITS AND SHARES FILES FROM ONE WHEEL. EVERYTHING RUNS ON THIS MAC." = "KUMQO CONVERTIT, MODIFIE ET PARTAGE VOS FICHIERS DEPUIS UNE SEULE ROUE. TOUT SE PASSE SUR CE MAC.";
 "KUMQO HAS TO BE RUNNING. FILES THAT ARRIVE WHILE IT IS CLOSED ARE HANDLED THE NEXT TIME YOU OPEN IT." = "KUMQO DOIT ÊTRE OUVERT. LES FICHIERS ARRIVÉS ENTRE-TEMPS SONT TRAITÉS À LA PROCHAINE OUVERTURE.";
 "KUMQO IS ALREADY RUNNING BUT IS STILL STARTING. OPEN IT FROM THE SYSTEM TRAY OR TRY AGAIN IN A MOMENT." = "KUMQO EST DÉJÀ OUVERT MAIS DÉMARRE ENCORE. OUVREZ-LE DEPUIS LA ZONE DE NOTIFICATION OU RÉESSAYEZ DANS UN INSTANT.";
 "KUMQO IS STILL RUNNING." = "KUMQO EST TOUJOURS EN COURS D’EXÉCUTION.";
+"KUMQO KEEPS ITSELF UP TO DATE." = "KUMQO SE MET À JOUR TOUT SEUL.";
 "KUMQO RECIPES WHEEL" = "ROUE DES RECETTES KUMQO";
 "KUMQO SAVES RESULTS BESIDE THE ORIGINALS. ALLOW A FOLDER ONCE TO INCLUDE EVERY FOLDER INSIDE IT." = "KUMQO ENREGISTRE LES RÉSULTATS À CÔTÉ DES ORIGINAUX. AUTORISEZ UN DOSSIER UNE SEULE FOIS POUR INCLURE TOUS LES DOSSIERS QU’IL CONTIENT.";
 "KUMQO SETTINGS" = "RÉGLAGES DE KUMQO";
@@ -1527,11 +1533,13 @@
 "Kumqo can open this format, but not save to it." = "Kumqo ouvre ce format, mais n’y enregistre pas.";
 "Kumqo cannot open this folder. It may have been moved, or its disk is not connected." = "Kumqo ne peut pas ouvrir ce dossier. Il a peut-être été déplacé, ou son disque n’est pas connecté.";
 "Kumqo checks once an hour while it’s running. You choose when to download and install." = "Kumqo vérifie une fois par heure pendant son exécution. Vous choisissez quand télécharger et installer.";
+"Kumqo checks once an hour. An update downloaded in the background is installed when you restart or quit Kumqo; it never interrupts a running task." = "Kumqo vérifie une fois par heure. Une mise à jour téléchargée en arrière-plan est installée quand vous relancez ou quittez Kumqo ; elle n’interrompt jamais une tâche en cours.";
 "Kumqo convert wheel" = "Roue de conversion Kumqo";
 "Kumqo converts, edits and shares files from one wheel. Everything runs on this Mac." = "Kumqo convertit, modifie et partage vos fichiers depuis une seule roue. Tout se passe sur ce Mac.";
 "Kumqo has to be running. Files that arrive while it is closed are handled the next time you open it." = "Kumqo doit être ouvert. Les fichiers arrivés entre-temps sont traités à la prochaine ouverture.";
 "Kumqo is already running but is still starting. Open it from the system tray or try again in a moment." = "Kumqo est déjà ouvert mais démarre encore. Ouvrez-le depuis la zone de notification ou réessayez dans un instant.";
 "Kumqo is still running." = "Kumqo est toujours en cours d’exécution.";
+"Kumqo keeps itself up to date." = "Kumqo se met à jour tout seul.";
 "Kumqo recipes wheel" = "Roue des recettes Kumqo";
 "Kumqo saves results beside the originals. Allow a folder once to include every folder inside it." = "Kumqo enregistre les résultats à côté des originaux. Autorisez un dossier une seule fois pour inclure tous les dossiers qu’il contient.";
 "Kumqo tools wheel" = "Roue des outils de fichier Kumqo";
@@ -2176,6 +2184,7 @@
 "RESIZE" = "REDIMENSIONNER";
 "RESIZE IMAGE" = "REDIMENSIONNER L’IMAGE";
 "RESIZE, ROTATE AND ADJUST COLOR." = "REDIMENSIONNEZ, PIVOTEZ, AJUSTEZ LES COULEURS.";
+"RESTART KUMQO" = "RELANCER KUMQO";
 "RESTORE CLIPS" = "RESTAURER LES CLIPS";
 "RESTORE DEFAULTS" = "RÉTABLIR LES RÉGLAGES PAR DÉFAUT";
 "RESULTS GO TO A KUMQO FOLDER INSIDE IT. YOUR ORIGINALS STAY AS THEY ARE." = "LES RÉSULTATS VONT DANS UN SOUS-DOSSIER KUMQO. VOS ORIGINAUX RESTENT INTACTS.";
@@ -2269,6 +2278,7 @@
 "Resize" = "Redimensionner";
 "Resize Image" = "Redimensionner l’image";
 "Resize, rotate and adjust color." = "Redimensionnez, pivotez, ajustez les couleurs.";
+"Restart Kumqo" = "Relancer Kumqo";
 "Restore Clips" = "Restaurer les clips";
 "Restore Defaults" = "Rétablir les réglages par défaut";
 "Restore defaults" = "Rétablir les réglages par défaut";
@@ -3114,9 +3124,13 @@
 "Verifying update signature…" = "Vérification de la signature de la mise à jour…";
 "Version %@" = "Version %@";
 "Version %@ is available" = "La version %@ est disponible";
+"Version %@ is downloaded. Restart Kumqo to use it." = "La version %@ est téléchargée. Relancez Kumqo pour l’utiliser.";
+"Version %@ is ready" = "La version %@ est prête";
 "Version %@ · Install when you’re ready." = "Version %@ · Installez-la quand vous voulez.";
 "Version %lld" = "Version %lld";
 "Version %lld is available" = "La version %lld est disponible";
+"Version %lld is downloaded. Restart Kumqo to use it." = "La version %lld est téléchargée. Relancez Kumqo pour l’utiliser.";
+"Version %lld is ready" = "La version %lld est prête";
 "Version %lld · Install when you’re ready." = "Version %lld · Installez-la quand vous voulez.";
 "Vibrance" = "Éclat";
 "Video" = "Vidéo";

@@ -1600,5 +1600,12 @@
   "{0} files done since Kumqo opened": "{0} fichiers traités depuis l’ouverture de Kumqo",
   "Try again": "Réessayer",
   "Choose the folder Kumqo should watch.": "Choisissez le dossier que Kumqo doit surveiller.",
-  "That folder is already on the list.": "Ce dossier est déjà dans la liste."
+  "That folder is already on the list.": "Ce dossier est déjà dans la liste.",
+  "Kumqo keeps itself up to date.": "Kumqo se met à jour tout seul.",
+  "Download and install updates automatically": "Télécharger et installer les mises à jour automatiquement",
+  "Kumqo checks once an hour. An update downloaded in the background is installed when you restart or quit Kumqo; it never interrupts a running task.": "Kumqo vérifie une fois par heure. Une mise à jour téléchargée en arrière-plan est installée quand vous relancez ou quittez Kumqo ; elle n’interrompt jamais une tâche en cours.",
+  "Version {0} is downloaded. Restart Kumqo to use it.": "La version {0} est téléchargée. Relancez Kumqo pour l’utiliser.",
+  "Version {0} is ready": "La version {0} est prête",
+  "Restart Kumqo": "Relancer Kumqo",
+  "Checking for a new version…": "Recherche d’une nouvelle version…"
 }

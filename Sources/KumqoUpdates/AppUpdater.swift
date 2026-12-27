@@ -10,6 +10,9 @@ import Sparkle
     @Published public private(set) var lastError: String?
     @Published public private(set) var canCheckForUpdates = false
     @Published public private(set) var automaticallyChecksForUpdates = false
+    @Published public private(set) var automaticallyDownloadsUpdates = false
+    /// Downloaded and verified in the background; only a restart is left.
+    @Published public private(set) var readyToInstall = false
     @Published public private(set) var lastCheckedAt: Date?
     @Published public private(set) var sessionInProgress = false
     @Published public private(set) var waitingForCurrentTask = false
@@ -24,6 +27,7 @@ import Sparkle
     private var configuration: UpdateConfiguration?
     private var observations: [NSKeyValueObservation] = []
     private var pendingInstall: (() -> Void)?
+    private var installReadyUpdate: (() -> Void)? { didSet { readyToInstall = installReadyUpdate != nil } }
     private let credentials: UpdateCredentialStore
     private let defaults: UserDefaults
     private let bundleInfo:[String:Any]
@@ -41,6 +45,11 @@ import Sparkle
         static let previousAutomaticChecks = "TangerineUpdatePreviousAutomaticChecks"
         static let tokenCleanup = "KumqoUpdateTokenCleanup"
     }
+    /// Builds without a release channel have nothing to check, so they show no update controls.
+    public nonisolated static func hasChannel(_ info: [String: Any] = Bundle.main.infoDictionary ?? [:]) -> Bool { (try? UpdateConfiguration(info: info)) != nil }
+    public var hasChannel: Bool { Self.hasChannel(bundleInfo) }
+    /// Whether the Update button can do something right now.
+    public var canUpdate: Bool { !isBusy && !waitingForCurrentTask && (readyToInstall || canCheckForUpdates) }
     public var isConfigured: Bool { controller != nil && configurationError == nil }
     public var canChangeConnection: Bool {
         !sessionInProgress && controller?.updater.sessionInProgress != true && !isConnecting && !isBusy && !waitingForCurrentTask
@@ -107,6 +116,12 @@ import Sparkle
                         self.automaticallyChecksForUpdates = change.newValue ?? false
                     }
                 },
+                updater.observe(\.automaticallyDownloadsUpdates, options: [.initial, .new]) { [weak self] observed, change in
+                    Task { @MainActor in
+                        guard let self, self.controller?.updater === observed else { return }
+                        self.automaticallyDownloadsUpdates = change.newValue ?? false
+                    }
+                },
                 updater.observe(\.lastUpdateCheckDate, options: [.initial, .new]) { [weak self] updater, _ in
                     Task { @MainActor in
                         guard let self, self.controller?.updater === updater else { return }
@@ -127,6 +142,7 @@ import Sparkle
     }
 
     public func checkForUpdates() {
+        if let installReadyUpdate { if !postponeRelaunchIfBusy(installReadyUpdate) { installReadyUpdate() };return }
         guard let controller, canCheckForUpdates, controller.updater.canCheckForUpdates, !isBusy, !isConnecting else { return }
         lastError = nil
         NSApp.activate(ignoringOtherApps: true)
@@ -148,6 +164,8 @@ import Sparkle
             controller?.updater.automaticallyChecksForUpdates = enabled
         }
     }
+
+    public func setAutomaticDownloads(_ enabled: Bool) { controller?.updater.automaticallyDownloadsUpdates = enabled }
 
     public func feedURLString(for updater: SPUUpdater) -> String? {
         // Private feeds arrive byte-for-byte through an app-owned loopback adapter.
@@ -389,7 +407,20 @@ import Sparkle
         availableVersion = update.displayVersionString
     }
 
+    public func updater(_ updater: SPUUpdater, willInstallUpdateOnQuit item: SUAppcastItem, immediateInstallationBlock immediateInstallHandler: @escaping () -> Void) -> Bool {
+        holdReadyUpdate(version: item.displayVersionString, install: immediateInstallHandler)
+        return true
+    }
+
+    /// Kumqo offers the restart in its own banner. Without it the update installs when the app quits.
+    func holdReadyUpdate(version: String, install: @escaping () -> Void) {
+        availableVersion = version
+        lastError = nil
+        installReadyUpdate = install
+    }
+
     public func standardUserDriverWillFinishUpdateSession() {
+        guard installReadyUpdate == nil else { return }
         availableVersion = nil
         pendingInstall = nil
         waitingForCurrentTask = false
@@ -409,6 +440,8 @@ import Sparkle
     public func updater(_ updater: SPUUpdater, didAbortWithError error: Error) {
         let error = error as NSError
         guard error.domain != SUSparkleErrorDomain || error.code != Int(SUError.noUpdateError.rawValue) else { return }
+        if installReadyUpdate != nil { availableVersion = nil }
+        installReadyUpdate = nil
         pendingInstall = nil
         waitingForCurrentTask = false
         lastError = error.localizedDescription

@@ -37,3 +37,13 @@ This project is maintained by one person, with automated help. To keep reviews f
 - **One change per pull request.** Small, focused pull requests are reviewed first; large mixed ones are asked to be split.
 - **Keep your branch current.** Pull requests that conflict with `main` or fail CI wait for their author. If a useful fix stays stuck for a long time, the maintainer may finish it and credit you as co-author.
 - Pull requests are reviewed about a day after their last commit, a few per day, oldest first. New dependencies, CI, release, signing and update changes always get a closer look.
+
+## Releasing the Mac app
+
+Installed copies read the feed of the repository named in `Configuration/Updates.plist` and accept only updates signed with its key.
+
+1. Once: `scripts/create-update-key.sh` creates the signing key in your Keychain and adds its public half to that file. Back the key up; without it no installed copy can be updated again.
+2. Once: pin your signing certificate in `Configuration/Signing.plist` (ignored by Git) and run `scripts/setup-exiftool.sh`.
+3. For each release: `scripts/publish-release.sh VERSION BUILD NOTES.md`. `BUILD` must be higher than in every earlier release.
+
+Builds without the public key show no update controls.

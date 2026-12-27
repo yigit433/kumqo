@@ -141,7 +141,7 @@ struct SettingsView:View {
             GroupBox("Menu bar") {
                 VStack(alignment:.leading,spacing:10) {
                     Text("Choose what appears when you click the Kumqo icon in the menu bar. Settings and Quit are always shown.").font(.caption).foregroundStyle(.secondary)
-                    ForEach(StatusMenuItem.allCases) { row in Toggle(LocalizedStringKey(row.label),isOn:statusMenuBinding(row)) }
+                    ForEach(StatusMenuItem.shown) { row in Toggle(LocalizedStringKey(row.label),isOn:statusMenuBinding(row)) }
                 }.frame(maxWidth:.infinity,alignment:.leading).padding(10)
             }
             GroupBox("File actions") {
@@ -194,8 +194,8 @@ struct SettingsView:View {
 
 enum SettingsSection:String,CaseIterable,Identifiable {
     case general="General",wheels="Wheels",recipes="Recipes",magic="Magic folders",formats="Formats",compatibility="Compatibility",folders="Folders",updates="Updates",about="About"
-    /// Updates stays out of the sidebar until Kumqo has its own release channel.
-    static let shown=allCases.filter{$0 != .updates}
+    /// Updates appears only in builds that have a release channel.
+    static let shown=allCases.filter{$0 != .updates || AppUpdater.hasChannel()}
     var id:String { rawValue }
     var symbol:String { switch self { case .general:return "gearshape";case .wheels:return "dial.medium";case .recipes:return "wand.and.stars";case .magic:return "folder.badge.gearshape";case .formats:return "doc.on.doc";case .compatibility:return "square.grid.3x3";case .folders:return "folder";case .updates:return "arrow.triangle.2.circlepath";case .about:return "info.circle" } }
 }

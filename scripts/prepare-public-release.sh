@@ -4,7 +4,8 @@ cd "${0:A:h:h}"
 if (( $# != 2 )); then print -u2 'Usage: scripts/prepare-public-release.sh VERSION BUILD'; exit 1; fi
 if [[ ! "$1" =~ '^[0-9]+\.[0-9]+\.[0-9]+$' || ! "$2" =~ '^[0-9]+$' ]]; then print -u2 'Use numeric release versions.'; exit 1; fi
 export KUMQO_APP_VERSION=$1 KUMQO_BUILD_NUMBER=$2
-export KUMQO_UPDATE_CONFIG="$PWD/Configuration/Updates.public.plist"
+export KUMQO_UPDATE_CONFIG="$PWD/Configuration/Updates.plist" KUMQO_REQUIRE_UPDATES=1
+repository=$(plutil -extract PublicRepository raw -expect string -o - "$KUMQO_UPDATE_CONFIG")
 export KUMQO_APP_OUTPUT=${KUMQO_APP_OUTPUT:-"$PWD/build/public-$1-$2/Kumqo.app"}
 feed_directory="$PWD/build/public-feed-$1-$2"
 mkdir -p "$feed_directory"
@@ -13,10 +14,10 @@ if [[ -e "$archive" ]]; then print -u2 'This release archive already exists. Kee
 scripts/build-app.sh release
 python3 scripts/audit-release.py "$KUMQO_APP_OUTPUT"
 python3 scripts/archive-app.py "$KUMQO_APP_OUTPUT" "$archive"
-key_options=(--account "${KUMQO_UPDATE_KEY_ACCOUNT:-local.tangerine.replica}")
+key_options=(--account "${KUMQO_UPDATE_KEY_ACCOUNT:-kumqo-updates}")
 if [[ -n "${KUMQO_UPDATE_KEY_FILE:-}" ]]; then key_options=(--ed-key-file "$KUMQO_UPDATE_KEY_FILE"); fi
 sparkle="$PWD/.build/artifacts/sparkle/Sparkle/bin"
-prefix="https://github.com/orkunisitmak/nashi-app/releases/download/v$1-$2/"
+prefix="https://github.com/$repository/releases/download/v$1-$2/"
 "$sparkle/generate_appcast" "${key_options[@]}" --download-url-prefix "$prefix" "$feed_directory"
 "$sparkle/sign_update" "${key_options[@]}" --verify "$feed_directory/appcast.xml"
 python3 scripts/validate-update-feed.py "$feed_directory/appcast.xml" "$2"

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>FeedURL</key>
+	<string>https://github.com/yigit433/kumqo-releases/releases/latest/download/appcast.xml</string>
+	<key>PublicEDKey</key>
+	<string>G+HUk7epB2whyqRlIa298ukjkASyETsjaZt/ew/wG/0=</string>
+	<key>PublicRepository</key>
+	<string>yigit433/kumqo-releases</string>
+</dict>
+</plist>

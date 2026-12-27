@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Release guardrails after Sparkle's cryptographic feed verification."""
 from pathlib import Path
+import plistlib
 import re
 import sys
 import xml.etree.ElementTree as ET
 
+REPOSITORY = plistlib.loads((Path(__file__).resolve().parents[1] / "Configuration/Updates.plist").read_bytes())["PublicRepository"]
 SPARKLE = "{http://www.andymatuschak.org/xml-namespaces/sparkle}"
 
 
@@ -31,7 +33,7 @@ def validate(feed_path, build_number, must_be_newer=False):
     if enclosure is None or not enclosure.get(SPARKLE + "edSignature") or int(enclosure.get("length", "0")) <= 0:
         raise ValueError("The release download is missing its Ed25519 signature or length; check that the signing key matches the public key")
     short_version = matching[0].findtext(SPARKLE + "shortVersionString") or ""
-    release = f"https://github.com/orkunisitmak/nashi-app/releases/download/v{short_version}-{build_number}/"
+    release = f"https://github.com/{REPOSITORY}/releases/download/v{short_version}-{build_number}/"
     url = enclosure.get("url", "")
     archive_name = url[len(release):]
     if not short_version or not url.startswith(release) or not re.fullmatch(r"[A-Za-z0-9._-]+", archive_name) or archive_name in (".", ".."):

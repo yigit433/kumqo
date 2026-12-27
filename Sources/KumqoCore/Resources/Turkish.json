@@ -1605,5 +1605,12 @@
   "{0} files done since Kumqo opened": "Kumqo açıldığından beri {0} dosya işlendi",
   "Try again": "Tekrar dene",
   "Choose the folder Kumqo should watch.": "Kumqo'nun izleyeceği klasörü seç.",
-  "That folder is already on the list.": "Bu klasör zaten listede."
+  "That folder is already on the list.": "Bu klasör zaten listede.",
+  "Kumqo keeps itself up to date.": "Kumqo kendini güncel tutar.",
+  "Download and install updates automatically": "Güncellemeleri otomatik indir ve kur",
+  "Kumqo checks once an hour. An update downloaded in the background is installed when you restart or quit Kumqo; it never interrupts a running task.": "Kumqo saatte bir kontrol eder. Arka planda indirilen güncelleme, Kumqo'yu yeniden başlattığında veya kapattığında kurulur; süren bir işi asla bölmez.",
+  "Version {0} is downloaded. Restart Kumqo to use it.": "{0} sürümü indirildi. Kullanmak için Kumqo'yu yeniden başlat.",
+  "Version {0} is ready": "{0} sürümü hazır",
+  "Restart Kumqo": "Kumqo'yu yeniden başlat",
+  "Checking for a new version…": "Yeni sürüm aranıyor…"
 }

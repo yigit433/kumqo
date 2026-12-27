@@ -19,9 +19,13 @@ def apply_configuration(info_path, configuration_path, environ=None):
                 raise ValueError(f"{name} must contain one to three numeric components")
             info[key] = value
     path = Path(configuration_path)
-    if path.is_file():
-        with path.open("rb") as stream:
-            configuration = plistlib.load(stream)
+    configuration = plistlib.loads(path.read_bytes()) if path.is_file() else None
+    if configuration is not None and "PublicEDKey" not in configuration:
+        # A channel without its signing key cannot verify anything; such a build shows no update controls.
+        if environ.get("KUMQO_REQUIRE_UPDATES"):
+            raise ValueError("Create the update signing key first: scripts/create-update-key.sh")
+        configuration = None
+    if configuration is not None:
         feed = configuration.get("FeedURL", "")
         key = configuration.get("PublicEDKey", "")
         if not isinstance(key, str):
@@ -67,7 +71,7 @@ def apply_configuration(info_path, configuration_path, environ=None):
             info["NSAppTransportSecurity"] = {"NSAllowsLocalNetworking": True}
         print(f"Update feed: {feed}")
     else:
-        if environ.get("KUMQO_UPDATE_CONFIG"):
+        if environ.get("KUMQO_UPDATE_CONFIG") and not path.is_file():
             raise FileNotFoundError(f"Update configuration does not exist: {path}")
         info.pop("SUFeedURL", None)
         info.pop("KumqoSuggestedGitHubRepository", None)

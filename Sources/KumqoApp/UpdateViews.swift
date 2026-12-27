@@ -14,12 +14,12 @@ struct UpdateBanner:View {
             Image(systemName:"arrow.down.circle.fill").font(.system(size:27)).foregroundStyle(KumqoPalette.slate)
             VStack(alignment:.leading,spacing:4) {
                 Text("A new version is available.").font(.system(size:13,weight:.bold))
-                Text(updater.waitingForCurrentTask ? "Your task will finish before Kumqo restarts.":"Version \(version) · Install when you’re ready.").font(.caption).foregroundStyle(.secondary)
+                Text(updater.waitingForCurrentTask ? "Your task will finish before Kumqo restarts.":updater.readyToInstall ? "Version \(version) is downloaded. Restart Kumqo to use it.":"Version \(version) · Install when you’re ready.").font(.caption).foregroundStyle(.secondary)
             }
             Spacer(minLength:12)
-            Button("Update…") { updater.checkForUpdates() }
+            Button(updater.readyToInstall ? "Restart Kumqo":"Update…") { updater.checkForUpdates() }
                 .buttonStyle(KumqoButtonStyle(.secondary,compact:true))
-                .disabled(!updater.canCheckForUpdates || updater.isBusy || updater.waitingForCurrentTask)
+                .disabled(!updater.canUpdate)
         }.padding(17).background(KumqoPalette.selection,in:RoundedRectangle(cornerRadius:10))
         .accessibilityElement(children:.contain)
     }
@@ -33,7 +33,7 @@ struct UpdateSettingsView:View {
     var body:some View {
         ScrollView {
             VStack(alignment:.leading,spacing:22) {
-                KumqoPageHeading(title:"Updates",subtitle:"New features and small improvements, delivered right here.")
+                KumqoPageHeading(title:"Updates",subtitle:"Kumqo keeps itself up to date.")
                 HStack(spacing:17) {
                     KumqoMark(size:62)
                     VStack(alignment:.leading,spacing:6) {
@@ -67,7 +67,8 @@ struct UpdateSettingsView:View {
                     GroupBox {
                         VStack(alignment:.leading,spacing:17) {
                             Toggle("Check for updates automatically",isOn:Binding(get:{updater.automaticallyChecksForUpdates},set:updater.setAutomaticChecks))
-                            Text("Kumqo checks once an hour while it’s running. You choose when to download and install.").font(.caption).foregroundStyle(.secondary)
+                            Toggle("Download and install updates automatically",isOn:Binding(get:{updater.automaticallyChecksForUpdates && updater.automaticallyDownloadsUpdates},set:updater.setAutomaticDownloads)).disabled(!updater.automaticallyChecksForUpdates)
+                            Text("Kumqo checks once an hour. An update downloaded in the background is installed when you restart or quit Kumqo; it never interrupts a running task.").font(.caption).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
                             Divider()
                             HStack {
                                 VStack(alignment:.leading,spacing:5) {
@@ -76,9 +77,9 @@ struct UpdateSettingsView:View {
                                     else { Text("No update checks yet").font(.caption).foregroundStyle(.secondary) }
                                 }
                                 Spacer()
-                                Button(updater.availableVersion == nil ? "Check for Updates…":"Update…") { updater.checkForUpdates() }
+                                Button(updater.readyToInstall ? "Restart Kumqo":updater.availableVersion == nil ? "Check for Updates…":"Update…") { updater.checkForUpdates() }
                                     .buttonStyle(KumqoButtonStyle(.primary))
-                                    .disabled(!updater.canCheckForUpdates || updater.isBusy || updater.waitingForCurrentTask)
+                                    .disabled(!updater.canUpdate)
                             }
                             if updater.isBusy { Label("Your current task will finish before an update restarts the app.",systemImage:"hourglass").font(.caption).foregroundStyle(.secondary) }
                             if let error=updater.lastError { Label(error,systemImage:"exclamationmark.circle").font(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
@@ -93,8 +94,8 @@ struct UpdateSettingsView:View {
 
     private var statusTitle:String {
         if updater.waitingForCurrentTask { return "Ready after your current task" }
-        if let version=updater.availableVersion { return "Version \(version) is available" }
-        if updater.sessionInProgress { return "Checking for a fresh version…" }
+        if let version=updater.availableVersion { return updater.readyToInstall ? "Version \(version) is ready":"Version \(version) is available" }
+        if updater.sessionInProgress { return "Checking for a new version…" }
         if updater.lastError != nil { return "The update needs another try" }
         return "Ready to check for updates"
     }

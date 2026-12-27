@@ -439,6 +439,7 @@
 "CHECK YOUR LINK" = "BAĞLANTINI KONTROL ET";
 "CHECK YOUR SETTINGS" = "AYARLARINI KONTROL ET";
 "CHECKING FOR A FRESH VERSION…" = "YENİ SÜRÜM DENETLENİYOR…";
+"CHECKING FOR A NEW VERSION…" = "YENİ SÜRÜM ARANIYOR…";
 "CHECKING FOR UPDATES…" = "GÜNCELLEMELER DENETLENİYOR…";
 "CHECKING RELEASES…" = "SÜRÜMLER DENETLENİYOR…";
 "CHECKING THE CONNECTION…" = "BAĞLANTI KONTROL EDİLİYOR…";
@@ -656,6 +657,7 @@
 "Check your link" = "Bağlantını kontrol et";
 "Check your settings" = "Ayarlarını kontrol et";
 "Checking for a fresh version…" = "Yeni sürüm denetleniyor…";
+"Checking for a new version…" = "Yeni sürüm aranıyor…";
 "Checking for updates…" = "Güncellemeler denetleniyor…";
 "Checking releases…" = "Sürümler denetleniyor…";
 "Checking the connection…" = "Bağlantı kontrol ediliyor…";
@@ -920,6 +922,7 @@
 "DOWNLOAD 0 PHOTOS" = "0 FOTOĞRAF İNDİR";
 "DOWNLOAD 1 PHOTO" = "1 FOTOĞRAF İNDİR";
 "DOWNLOAD A LINK" = "BAĞLANTIDAN İNDİR";
+"DOWNLOAD AND INSTALL UPDATES AUTOMATICALLY" = "GÜNCELLEMELERİ OTOMATİK İNDİR VE KUR";
 "DOWNLOAD AUDIO" = "SESİ İNDİR";
 "DOWNLOAD CANCELLED. NO PARTIAL FILES WERE KEPT." = "İNDİRME İPTAL EDİLDİ. YARIM KALAN DOSYALAR SİLİNDİ.";
 "DOWNLOAD COPIED LINK" = "KOPYALANAN BAĞLANTIYI İNDİR";
@@ -1027,6 +1030,7 @@
 "Download Thumbnail" = "Küçük Resmi İndir";
 "Download Video" = "Videoyu İndir";
 "Download a link" = "Bağlantıdan indir";
+"Download and install updates automatically" = "Güncellemeleri otomatik indir ve kur";
 "Download audio" = "Sesi indir";
 "Download cancelled. No partial files were kept." = "İndirme iptal edildi. Yarım kalan dosyalar silindi.";
 "Download copied link" = "Kopyalanan bağlantıyı indir";
@@ -1492,11 +1496,13 @@
 "KUMQO CAN OPEN THIS FORMAT, BUT NOT SAVE TO IT." = "KUMQO BU BİÇİMİ AÇAR AMA BU BİÇİMDE KAYDEDEMEZ.";
 "KUMQO CANNOT OPEN THIS FOLDER. IT MAY HAVE BEEN MOVED, OR ITS DISK IS NOT CONNECTED." = "KUMQO BU KLASÖRÜ AÇAMIYOR. TAŞINMIŞ OLABİLİR VEYA DİSKİ BAĞLI DEĞİL.";
 "KUMQO CHECKS ONCE AN HOUR WHILE IT’S RUNNING. YOU CHOOSE WHEN TO DOWNLOAD AND INSTALL." = "KUMQO ÇALIŞIRKEN SAATTE BİR DENETLER. İNDİRME VE KURULUM ZAMANINI SEN SEÇERSİN.";
+"KUMQO CHECKS ONCE AN HOUR. AN UPDATE DOWNLOADED IN THE BACKGROUND IS INSTALLED WHEN YOU RESTART OR QUIT KUMQO; IT NEVER INTERRUPTS A RUNNING TASK." = "KUMQO SAATTE BİR KONTROL EDER. ARKA PLANDA İNDİRİLEN GÜNCELLEME, KUMQO'YU YENİDEN BAŞLATTIĞINDA VEYA KAPATTIĞINDA KURULUR; SÜREN BİR İŞİ ASLA BÖLMEZ.";
 "KUMQO CONVERT WHEEL" = "KUMQO DÖNÜŞTÜRME ÇARKI";
 "KUMQO CONVERTS, EDITS AND SHARES FILES FROM ONE WHEEL. EVERYTHING RUNS ON THIS MAC." = "KUMQO DOSYALARI TEK BİR ÇARKTAN DÖNÜŞTÜRÜR, DÜZENLER VE PAYLAŞIR. HER ŞEY BU MAC'TE ÇALIŞIR.";
 "KUMQO HAS TO BE RUNNING. FILES THAT ARRIVE WHILE IT IS CLOSED ARE HANDLED THE NEXT TIME YOU OPEN IT." = "KUMQO'NUN AÇIK OLMASI GEREKİR. KAPALIYKEN GELEN DOSYALAR, UYGULAMAYI BİR SONRAKİ AÇIŞINDA İŞLENİR.";
 "KUMQO IS ALREADY RUNNING BUT IS STILL STARTING. OPEN IT FROM THE SYSTEM TRAY OR TRY AGAIN IN A MOMENT." = "KUMQO ZATEN ÇALIŞIYOR AMA HÂLÂ AÇILIYOR. SİSTEM TEPSİSİNDEN AÇ VEYA BİRAZDAN TEKRAR DENE.";
 "KUMQO IS STILL RUNNING." = "KUMQO HÂLÂ ÇALIŞIYOR.";
+"KUMQO KEEPS ITSELF UP TO DATE." = "KUMQO KENDİNİ GÜNCEL TUTAR.";
 "KUMQO RECIPES WHEEL" = "KUMQO TARİFLER ÇARKI";
 "KUMQO SAVES RESULTS BESIDE THE ORIGINALS. ALLOW A FOLDER ONCE TO INCLUDE EVERY FOLDER INSIDE IT." = "KUMQO SONUÇLARI ORİJİNALLERİN YANINA KAYDEDER. BİR KLASÖRE VERİLEN İZİN, İÇİNDEKİ KLASÖRLERİ DE KAPSAR.";
 "KUMQO SETTINGS" = "KUMQO AYARLARI";
@@ -1527,11 +1533,13 @@
 "Kumqo can open this format, but not save to it." = "Kumqo bu biçimi açar ama bu biçimde kaydedemez.";
 "Kumqo cannot open this folder. It may have been moved, or its disk is not connected." = "Kumqo bu klasörü açamıyor. Taşınmış olabilir veya diski bağlı değil.";
 "Kumqo checks once an hour while it’s running. You choose when to download and install." = "Kumqo çalışırken saatte bir denetler. İndirme ve kurulum zamanını sen seçersin.";
+"Kumqo checks once an hour. An update downloaded in the background is installed when you restart or quit Kumqo; it never interrupts a running task." = "Kumqo saatte bir kontrol eder. Arka planda indirilen güncelleme, Kumqo'yu yeniden başlattığında veya kapattığında kurulur; süren bir işi asla bölmez.";
 "Kumqo convert wheel" = "Kumqo dönüştürme çarkı";
 "Kumqo converts, edits and shares files from one wheel. Everything runs on this Mac." = "Kumqo dosyaları tek bir çarktan dönüştürür, düzenler ve paylaşır. Her şey bu Mac'te çalışır.";
 "Kumqo has to be running. Files that arrive while it is closed are handled the next time you open it." = "Kumqo'nun açık olması gerekir. Kapalıyken gelen dosyalar, uygulamayı bir sonraki açışında işlenir.";
 "Kumqo is already running but is still starting. Open it from the system tray or try again in a moment." = "Kumqo zaten çalışıyor ama hâlâ açılıyor. Sistem tepsisinden aç veya birazdan tekrar dene.";
 "Kumqo is still running." = "Kumqo hâlâ çalışıyor.";
+"Kumqo keeps itself up to date." = "Kumqo kendini güncel tutar.";
 "Kumqo recipes wheel" = "Kumqo tarifler çarkı";
 "Kumqo saves results beside the originals. Allow a folder once to include every folder inside it." = "Kumqo sonuçları orijinallerin yanına kaydeder. Bir klasöre verilen izin, içindeki klasörleri de kapsar.";
 "Kumqo tools wheel" = "Kumqo dosya araçları çarkı";
@@ -2176,6 +2184,7 @@
 "RESIZE" = "YENİDEN BOYUTLANDIR";
 "RESIZE IMAGE" = "GÖRSELİ BOYUTLANDIR";
 "RESIZE, ROTATE AND ADJUST COLOR." = "BOYUTLANDIR, DÖNDÜR, RENKLERİ AYARLA.";
+"RESTART KUMQO" = "KUMQO'YU YENİDEN BAŞLAT";
 "RESTORE CLIPS" = "KLİPLERİ GERİ GETİR";
 "RESTORE DEFAULTS" = "VARSAYILANLARA DÖN";
 "RESULTS GO TO A KUMQO FOLDER INSIDE IT. YOUR ORIGINALS STAY AS THEY ARE." = "SONUÇLAR, İÇİNDEKİ KUMQO KLASÖRÜNE KAYDEDİLİR. ORİJİNALLERİN OLDUĞU GİBİ KALIR.";
@@ -2269,6 +2278,7 @@
 "Resize" = "Yeniden Boyutlandır";
 "Resize Image" = "Görseli Boyutlandır";
 "Resize, rotate and adjust color." = "Boyutlandır, döndür, renkleri ayarla.";
+"Restart Kumqo" = "Kumqo'yu yeniden başlat";
 "Restore Clips" = "Klipleri Geri Getir";
 "Restore Defaults" = "Varsayılanlara Dön";
 "Restore defaults" = "Varsayılanlara dön";
@@ -3114,9 +3124,13 @@
 "Verifying update signature…" = "Güncelleme imzası doğrulanıyor…";
 "Version %@" = "Sürüm %@";
 "Version %@ is available" = "%@ sürümü hazır";
+"Version %@ is downloaded. Restart Kumqo to use it." = "%@ sürümü indirildi. Kullanmak için Kumqo'yu yeniden başlat.";
+"Version %@ is ready" = "%@ sürümü hazır";
 "Version %@ · Install when you’re ready." = "Sürüm %@ · Hazır olduğunda kur.";
 "Version %lld" = "Sürüm %lld";
 "Version %lld is available" = "%lld sürümü hazır";
+"Version %lld is downloaded. Restart Kumqo to use it." = "%lld sürümü indirildi. Kullanmak için Kumqo'yu yeniden başlat.";
+"Version %lld is ready" = "%lld sürümü hazır";
 "Version %lld · Install when you’re ready." = "Sürüm %lld · Hazır olduğunda kur.";
 "Vibrance" = "Canlılık";
 "Video" = "Video";
