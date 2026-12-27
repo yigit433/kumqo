@@ -7,7 +7,7 @@ Kumqo, macOS için dosya dönüştürme ve düzenleme uygulamasıdır: dosyalar�
 
 ## Kumqo'nun eklediği: Tarifler
 
-Tarif, birkaç adımı art arda tek hamlede çalıştırır. Dosyaları sürüklerken **⌥ Option** tuşunu basılı tutarak tarifler çarkını aç veya ana ekrandaki Tarifler satırını kullan. Yalnızca bitmiş dosya, orijinalin yanına kaydedilir; orijinal hiç değişmez.
+Tarif, birkaç adımı art arda tek hamlede çalıştırır. Dosyaları sürüklerken **⌥ Option** tuşunu basılı tutarak tarifler çarkını aç veya ana ekranda çarkın üstünden Tarifler'i seç. Yalnızca bitmiş dosya, orijinalin yanına kaydedilir; orijinal hiç değişmez.
 
 | Tarif | Adımlar | Çalıştığı dosyalar |
 | --- | --- | --- |
@@ -16,6 +16,10 @@ Tarif, birkaç adımı art arda tek hamlede çalıştırır. Dosyaları sürükl
 | Gizliliği Temizle | Meta verileri sil | Görsel, PDF, ses, video |
 
 Kendi tarifini **Ayarlar › Tarifler** bölümünde oluştur: hazır bir tarifi çoğalt veya boş bir tarifle başla; adım ekle, sırala, kaldır (orana göre kırp, boyutları sınırla, biçimi dönüştür, dosya boyutunu sınırla, meta verileri sil).
+
+### Sihirli klasörler
+
+**Ayarlar › Sihirli klasörler** bölümünde bir klasöre tarif ata; Kumqo oraya koyduğun her yeni dosyaya tarifi kendiliğinden uygular. Sonuçlar klasörün içindeki `Kumqo` klasörüne kaydedilir; orijinallere ve önceden orada olan dosyalara dokunulmaz. Kumqo'nun açık olması gerekir: kapalıyken gelen dosyalar, uygulamayı bir sonraki açışında işlenir.
 
 ## Derleme
 

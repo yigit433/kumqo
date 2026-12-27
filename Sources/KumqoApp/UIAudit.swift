@@ -5,9 +5,9 @@ import KumqoCore
 import KumqoUpdates
 
 struct UIAuditOptions {
-    static let scenes=["home.empty","home.selected","library","settings.general","settings.wheels","settings.recipes","settings.formats","settings.updates","wheel.pdf-multiple","wheel.recipes","editor.crop-image","editor.annotate-image","editor.frame-image"]
+    static let scenes=["home.empty","home.selected","library","settings.general","settings.wheels","settings.recipes","settings.magic","settings.formats","settings.updates","wheel.pdf-multiple","wheel.recipes","editor.crop-image","editor.annotate-image","editor.frame-image"]
     var output:URL
-    static let supportedScenes=scenes+["pdf.password","home.recent","settings.about","welcome"]
+    static let supportedScenes=scenes+["pdf.password","settings.magic-empty","home.recent","settings.about","welcome"]
     var scenes=Self.scenes
     var appearances=["light","dark"]
     var languages=["en","tr"]
@@ -122,6 +122,10 @@ struct UIAuditError:LocalizedError { let message:String;init(_ message:String){s
             defaults.set(language,forKey:"appLanguage");defaults.set(appearance,forKey:"appAppearance");defaults.set(true,forKey:"reduceAnimations")
             // Settings › Wheels reads this cell's suite: WEBP shows struck through whatever the user hid in their own Kumqo.
             if scene=="settings.wheels" {WheelVisibility.setHidden(["webp"],for:.convert,defaults:defaults)}
+            if scene=="settings.magic" {
+                let web=MagicFolder(path:NSHomeDirectory()+"/Pictures/Blog",recipeID:"builtin.web"),mail=MagicFolder(path:"/Volumes/Kumqo/Belgeler",recipeID:"builtin.email",enabled:false)
+                UserDefaultsMagicFolderStore(defaults:defaults).save([web,mail])
+            }
             NSApp.appearance=NSAppearance(named:appearance=="dark" ? .darkAqua:.aqua)
             observedPreferences=[:]
             do {try await capture(scene:scene,appearance:appearance,language:language,defaults:defaults)}
@@ -145,8 +149,8 @@ struct UIAuditError:LocalizedError { let message:String;init(_ message:String){s
             view=AnyView(PDFUnlockView(model:model,busy:false,onUnlock:{}).padding(24).frame(maxWidth:.infinity,maxHeight:.infinity).background(KumqoPalette.canvas).tint(.kumqo).buttonStyle(KumqoButtonStyle(.secondary,compact:true)));size=NSSize(width:480,height:220)
         case "welcome":view=AnyView(WelcomeView(onDone:{},onClose:{},onMinimize:{}));size=NSSize(width:760,height:520)
         case "home.empty","home.selected","home.recent","library":view=AnyView(HomeView(state:state,updater:updater));size=NSSize(width:700,height:580)
-        case "settings.general","settings.wheels","settings.recipes","settings.formats","settings.updates","settings.about":
-            let section:SettingsSection=scene=="settings.wheels" ? .wheels:scene=="settings.recipes" ? .recipes:scene=="settings.formats" ? .formats:scene=="settings.updates" ? .updates:scene=="settings.about" ? .about:.general
+        case "settings.general","settings.wheels","settings.recipes","settings.magic","settings.magic-empty","settings.formats","settings.updates","settings.about":
+            let section:SettingsSection=scene=="settings.wheels" ? .wheels:scene=="settings.recipes" ? .recipes:scene.hasPrefix("settings.magic") ? .magic:scene=="settings.formats" ? .formats:scene=="settings.updates" ? .updates:scene=="settings.about" ? .about:.general
             view=AnyView(SettingsView(updater:updater,initialSection:section,defaults:defaults));size=NSSize(width:790,height:590)
         case "editor.crop-image","editor.annotate-image","editor.frame-image":
             let tool:ToolKind=scene=="editor.crop-image" ? .cropImage:scene=="editor.annotate-image" ? .annotateImage:.frameImage

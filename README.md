@@ -7,7 +7,7 @@ Kumqo is a macOS file converter and editor: drag files, hold a key, drop them on
 
 ## What Kumqo adds: recipes
 
-A recipe chains several steps and runs them in one move. Hold **⌥ Option** while dragging files to open the recipe wheel, or use the Recipes row on Home. Only the finished file is saved, beside the original; the original is never changed.
+A recipe chains several steps and runs them in one move. Hold **⌥ Option** while dragging files to open the recipe wheel, or pick Recipes above the wheel on Home. Only the finished file is saved, beside the original; the original is never changed.
 
 | Recipe | Steps | Works with |
 | --- | --- | --- |
@@ -16,6 +16,10 @@ A recipe chains several steps and runs them in one move. Hold **⌥ Option** whi
 | Clean private data | Remove metadata | Images, PDF, audio, video |
 
 Make your own in **Settings › Recipes**: duplicate a built-in recipe or start from an empty one, then add, reorder and remove steps (crop to shape, limit dimensions, convert, limit file size, remove metadata).
+
+### Magic folders
+
+Give a folder a recipe in **Settings › Magic folders** and Kumqo runs it on every new file you put there. Results go to a `Kumqo` folder inside it; originals and files that were already there are left alone. Kumqo has to be running: files that arrive while it is closed are handled the next time you open it.
 
 ## Build
 

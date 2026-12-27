@@ -14,6 +14,7 @@
 "%@ areas selected" = "%@ zones sélectionnées";
 "%@ exports" = "Exports %@";
 "%@ files" = "%@ fichiers";
+"%@ files done since Kumqo opened" = "%@ fichiers traités depuis l’ouverture de Kumqo";
 "%@ files selected" = "%@ fichiers sélectionnés";
 "%@ files, ready to go." = "%@ fichiers, prêts à partir.";
 "%@ found" = "%@ trouvés";
@@ -52,6 +53,7 @@
 "%lld areas selected" = "%lld zones sélectionnées";
 "%lld exports" = "Exports %lld";
 "%lld files" = "%lld fichiers";
+"%lld files done since Kumqo opened" = "%lld fichiers traités depuis l’ouverture de Kumqo";
 "%lld files selected" = "%lld fichiers sélectionnés";
 "%lld files, ready to go." = "%lld fichiers, prêts à partir.";
 "%lld found" = "%lld trouvés";
@@ -89,6 +91,7 @@
 "0 split points" = "0 point de coupure";
 "1 ANNOTATION" = "1 ANNOTATION";
 "1 AREA SELECTED" = "1 ZONE SÉLECTIONNÉE";
+"1 FILE DONE SINCE KUMQO OPENED" = "1 FICHIER TRAITÉ DEPUIS L’OUVERTURE DE KUMQO";
 "1 FILE SELECTED" = "1 FICHIER SÉLECTIONNÉ";
 "1 FOUND" = "1 TROUVÉ";
 "1 ITEM" = "1 ÉLÉMENT";
@@ -100,6 +103,7 @@
 "1 WAY TO CHANGE IT" = "1 FAÇON DE LE TRANSFORMER";
 "1 annotation" = "1 annotation";
 "1 area selected" = "1 zone sélectionnée";
+"1 file done since Kumqo opened" = "1 fichier traité depuis l’ouverture de Kumqo";
 "1 file selected" = "1 fichier sélectionné";
 "1 found" = "1 trouvé";
 "1 item" = "1 élément";
@@ -182,6 +186,7 @@
 "ADD FILES" = "AJOUTER DES FICHIERS";
 "ADD FILES TO AN EXISTING FLOAT" = "AJOUTER DES FICHIERS À UN FLOAT EXISTANT";
 "ADD FILES…" = "AJOUTER DES FICHIERS…";
+"ADD FOLDER…" = "AJOUTER UN DOSSIER…";
 "ADD FRAME" = "AJOUTER UNE IMAGE";
 "ADD FRAME AT PLAYHEAD (M)" = "AJOUTER L’IMAGE À LA TÊTE DE LECTURE (M)";
 "ADD METADATA FIELD" = "AJOUTER UN CHAMP DE MÉTADONNÉES";
@@ -275,6 +280,7 @@
 "Add a background and margins." = "Ajoutez un fond et des marges.";
 "Add a bleep or silence range." = "Ajoutez une plage de bip ou de silence.";
 "Add files" = "Ajouter des fichiers";
+"Add folder…" = "Ajouter un dossier…";
 "Add frame at playhead (M)" = "Ajouter l’image à la tête de lecture (M)";
 "Add or change files" = "Modifier la sélection";
 "Add selected range" = "Ajouter la plage sélectionnée";
@@ -436,6 +442,7 @@
 "CHECKING FOR UPDATES…" = "RECHERCHE DE MISES À JOUR…";
 "CHECKING RELEASES…" = "RECHERCHE DES VERSIONS…";
 "CHECKING THE CONNECTION…" = "VÉRIFICATION DE LA CONNEXION…";
+"CHOOSE" = "CHOISIR";
 "CHOOSE 2–100 IMAGES FOR A COLLAGE." = "CHOISISSEZ DE 2 À 100 IMAGES POUR UN COLLAGE.";
 "CHOOSE A BACKGROUND IMAGE." = "CHOISISSEZ UNE IMAGE D’ARRIÈRE-PLAN.";
 "CHOOSE A CANVAS WITHIN 100 MP AND 30,000 PIXELS." = "CHOISISSEZ UN CANEVAS DE 100 MPX ET 30 000 PIXELS AU MAXIMUM.";
@@ -455,6 +462,7 @@
 "CHOOSE A POSITIVE SIZE OR A REDUCTION BELOW 100%. ZERO USES AUTOMATIC COMPRESSION." = "CHOISISSEZ UNE TAILLE POSITIVE OU UNE RÉDUCTION INFÉRIEURE À 100 %. ZÉRO UTILISE LA COMPRESSION AUTOMATIQUE.";
 "CHOOSE A POSITIVE TARGET SIZE OR A REDUCTION BETWEEN 0 AND 100%." = "CHOISISSEZ UNE TAILLE CIBLE POSITIVE OU UNE RÉDUCTION COMPRISE ENTRE 0 ET 100 %.";
 "CHOOSE A READABLE LOCAL MEDIA FILE." = "CHOISISSEZ UN FICHIER MÉDIA LOCAL LISIBLE.";
+"CHOOSE A RECIPE" = "CHOISIR UNE RECETTE";
 "CHOOSE A RECTANGLE INSIDE THE VIDEO." = "CHOISISSEZ UN RECTANGLE À L’INTÉRIEUR DE LA VIDÉO.";
 "CHOOSE A STILL IMAGE FOR THE VIDEO." = "CHOISISSEZ UNE IMAGE FIXE POUR LA VIDÉO.";
 "CHOOSE A SUPPORTED MAXIMUM VIDEO HEIGHT." = "CHOISISSEZ UNE HAUTEUR VIDÉO MAXIMALE PRISE EN CHARGE.";
@@ -504,6 +512,7 @@
 "CHOOSE SUPPORTED EXPORT DEFAULTS." = "CHOISISSEZ DES RÉGLAGES D’EXPORT PAR DÉFAUT PRIS EN CHARGE.";
 "CHOOSE SUPPORTED GIF AND AUDIO SAMPLE SETTINGS." = "CHOISISSEZ DES RÉGLAGES GIF ET D’ÉCHANTILLONNAGE AUDIO PRIS EN CHARGE.";
 "CHOOSE SUPPORTED LOUDNESS TARGETS." = "CHOISISSEZ DES CIBLES DE VOLUME SONORE PRISES EN CHARGE.";
+"CHOOSE THE FOLDER KUMQO SHOULD WATCH." = "CHOISISSEZ LE DOSSIER QUE KUMQO DOIT SURVEILLER.";
 "CHOOSE UP TO 10,000 OUTPUT PAGES." = "CHOISISSEZ JUSQU’À 10 000 PAGES DE SORTIE.";
 "CHOOSE UP TO 20 EXCLUDED APPLICATION NAMES." = "CHOOSE UP TO 20 EXCLUDED APPLICATION NAMES.";
 "CHOOSE UP TO 4 GB OF FILES." = "CHOISISSEZ JUSQU’À 4 GO DE FICHIERS.";
@@ -650,6 +659,7 @@
 "Checking for updates…" = "Recherche de mises à jour…";
 "Checking releases…" = "Recherche des versions…";
 "Checking the connection…" = "Vérification de la connexion…";
+"Choose" = "Choisir";
 "Choose 2–100 images for a collage." = "Choisissez de 2 à 100 images pour un collage.";
 "Choose Background Image…" = "Choisir une image d’arrière-plan…";
 "Choose Files" = "Choisir des fichiers";
@@ -681,6 +691,7 @@
 "Choose a positive size or a reduction below 100%. Zero uses automatic compression." = "Choisissez une taille positive ou une réduction inférieure à 100 %. Zéro utilise la compression automatique.";
 "Choose a positive target size or a reduction between 0 and 100%." = "Choisissez une taille cible positive ou une réduction comprise entre 0 et 100 %.";
 "Choose a readable local media file." = "Choisissez un fichier média local lisible.";
+"Choose a recipe" = "Choisir une recette";
 "Choose a rectangle inside the video." = "Choisissez un rectangle à l’intérieur de la vidéo.";
 "Choose a still image for the video." = "Choisissez une image fixe pour la vidéo.";
 "Choose a supported maximum video height." = "Choisissez une hauteur vidéo maximale prise en charge.";
@@ -722,6 +733,7 @@
 "Choose supported GIF and audio sample settings." = "Choisissez des réglages GIF et d’échantillonnage audio pris en charge.";
 "Choose supported export defaults." = "Choisissez des réglages d’export par défaut pris en charge.";
 "Choose supported loudness targets." = "Choisissez des cibles de volume sonore prises en charge.";
+"Choose the folder Kumqo should watch." = "Choisissez le dossier que Kumqo doit surveiller.";
 "Choose up to 10,000 output pages." = "Choisissez jusqu’à 10 000 pages de sortie.";
 "Choose up to 20 excluded application names." = "Choose up to 20 excluded application names.";
 "Choose up to 4 GB of files." = "Choisissez jusqu’à 4 Go de fichiers.";
@@ -1177,6 +1189,7 @@
 "FILE SIZE" = "TAILLE DU FICHIER";
 "FILE TOOLS WHEEL" = "ROUE DES OUTILS DE FICHIER";
 "FILES" = "FICHIERS";
+"FILES ALREADY IN THE FOLDER ARE LEFT ALONE." = "LES FICHIERS DÉJÀ PRÉSENTS NE SONT PAS TRAITÉS.";
 "FILES ARE PROCESSED LOCALLY ON YOUR MAC." = "LES FICHIERS SONT TRAITÉS LOCALEMENT SUR VOTRE MAC.";
 "FILES COPIED." = "FICHIERS COPIÉS.";
 "FILES COPIED. PASTE THEM WHEREVER YOU NEED." = "FICHIERS COPIÉS. COLLEZ-LES OÙ VOUS VOULEZ.";
@@ -1257,6 +1270,7 @@
 "File size" = "Taille du fichier";
 "File tools wheel" = "Roue des outils de fichier";
 "Files" = "Fichiers";
+"Files already in the folder are left alone." = "Les fichiers déjà présents ne sont pas traités.";
 "Files are processed locally on your Mac." = "Les fichiers sont traités localement sur votre Mac.";
 "Files copied." = "Fichiers copiés.";
 "Files copied. Paste them wherever you need." = "Fichiers copiés. Collez-les où vous voulez.";
@@ -1476,9 +1490,11 @@
 "KEEPS THE LOOK AND DIMENSIONS OF EACH PAGE. BEST FOR VISUAL LAYOUTS." = "CONSERVE L’APPARENCE ET LES DIMENSIONS DE CHAQUE PAGE. IDÉAL POUR LES MISES EN PAGE VISUELLES.";
 "KUMQO ACTIONS WHEEL" = "ROUE DES ACTIONS SUR LES FICHIERS KUMQO";
 "KUMQO CAN OPEN THIS FORMAT, BUT NOT SAVE TO IT." = "KUMQO OUVRE CE FORMAT, MAIS N’Y ENREGISTRE PAS.";
+"KUMQO CANNOT OPEN THIS FOLDER. IT MAY HAVE BEEN MOVED, OR ITS DISK IS NOT CONNECTED." = "KUMQO NE PEUT PAS OUVRIR CE DOSSIER. IL A PEUT-ÊTRE ÉTÉ DÉPLACÉ, OU SON DISQUE N’EST PAS CONNECTÉ.";
 "KUMQO CHECKS ONCE AN HOUR WHILE IT’S RUNNING. YOU CHOOSE WHEN TO DOWNLOAD AND INSTALL." = "KUMQO VÉRIFIE UNE FOIS PAR HEURE PENDANT SON EXÉCUTION. VOUS CHOISISSEZ QUAND TÉLÉCHARGER ET INSTALLER.";
 "KUMQO CONVERT WHEEL" = "ROUE DE CONVERSION KUMQO";
 "KUMQO CONVERTS, EDITS AND SHARES FILES FROM ONE WHEEL. EVERYTHING RUNS ON THIS MAC." = "KUMQO CONVERTIT, MODIFIE ET PARTAGE VOS FICHIERS DEPUIS UNE SEULE ROUE. TOUT SE PASSE SUR CE MAC.";
+"KUMQO HAS TO BE RUNNING. FILES THAT ARRIVE WHILE IT IS CLOSED ARE HANDLED THE NEXT TIME YOU OPEN IT." = "KUMQO DOIT ÊTRE OUVERT. LES FICHIERS ARRIVÉS ENTRE-TEMPS SONT TRAITÉS À LA PROCHAINE OUVERTURE.";
 "KUMQO IS ALREADY RUNNING BUT IS STILL STARTING. OPEN IT FROM THE SYSTEM TRAY OR TRY AGAIN IN A MOMENT." = "KUMQO EST DÉJÀ OUVERT MAIS DÉMARRE ENCORE. OUVREZ-LE DEPUIS LA ZONE DE NOTIFICATION OU RÉESSAYEZ DANS UN INSTANT.";
 "KUMQO IS STILL RUNNING." = "KUMQO EST TOUJOURS EN COURS D’EXÉCUTION.";
 "KUMQO RECIPES WHEEL" = "ROUE DES RECETTES KUMQO";
@@ -1509,9 +1525,11 @@
 "Kumqo Settings" = "Réglages de Kumqo";
 "Kumqo actions wheel" = "Roue des actions sur les fichiers Kumqo";
 "Kumqo can open this format, but not save to it." = "Kumqo ouvre ce format, mais n’y enregistre pas.";
+"Kumqo cannot open this folder. It may have been moved, or its disk is not connected." = "Kumqo ne peut pas ouvrir ce dossier. Il a peut-être été déplacé, ou son disque n’est pas connecté.";
 "Kumqo checks once an hour while it’s running. You choose when to download and install." = "Kumqo vérifie une fois par heure pendant son exécution. Vous choisissez quand télécharger et installer.";
 "Kumqo convert wheel" = "Roue de conversion Kumqo";
 "Kumqo converts, edits and shares files from one wheel. Everything runs on this Mac." = "Kumqo convertit, modifie et partage vos fichiers depuis une seule roue. Tout se passe sur ce Mac.";
+"Kumqo has to be running. Files that arrive while it is closed are handled the next time you open it." = "Kumqo doit être ouvert. Les fichiers arrivés entre-temps sont traités à la prochaine ouverture.";
 "Kumqo is already running but is still starting. Open it from the system tray or try again in a moment." = "Kumqo est déjà ouvert mais démarre encore. Ouvrez-le depuis la zone de notification ou réessayez dans un instant.";
 "Kumqo is still running." = "Kumqo est toujours en cours d’exécution.";
 "Kumqo recipes wheel" = "Roue des recettes Kumqo";
@@ -1590,6 +1608,7 @@
 "Loudness range" = "Plage de volume sonore";
 "MACOS COULD NOT OPEN THE GENERATED MEDIA PREVIEW." = "MACOS N’A PAS PU OUVRIR L’APERÇU MULTIMÉDIA GÉNÉRÉ.";
 "MACOS REDUCE MOTION IS ON. KUMQO KEEPS MOTION OFF." = "L’OPTION RÉDUIRE LES ANIMATIONS DE MACOS EST ACTIVÉE. KUMQO DÉSACTIVE LES ANIMATIONS.";
+"MAGIC FOLDERS" = "DOSSIERS MAGIQUES";
 "MAGNIFIER" = "LOUPE";
 "MAKE ALL PAGES THE SAME WIDTH" = "DONNER LA MÊME LARGEUR À TOUTES LES PAGES";
 "MAKE EPUB" = "CRÉER UN EPUB";
@@ -1640,6 +1659,7 @@
 "MUTE" = "SILENCE";
 "MUTE VIDEO" = "COUPER LE SON DE LA VIDÉO";
 "MUTE VIDEO · KUMQO" = "COUPER LE SON DE LA VIDÉO · KUMQO";
+"Magic folders" = "Dossiers magiques";
 "Magnifier" = "Loupe";
 "Make EPUB" = "Créer un EPUB";
 "Make all pages the same width" = "Donner la même largeur à toutes les pages";
@@ -1706,6 +1726,7 @@
 "NO DOWNLOADABLE MEDIA WAS FOUND. USE THE VIDEO'S SHARE LINK, OR COPY IMAGE ADDRESS FOR A PHOTO." = "AUCUN MÉDIA TÉLÉCHARGEABLE N’A ÉTÉ TROUVÉ. UTILISEZ LE LIEN DE PARTAGE DE LA VIDÉO, OU COPIER L’ADRESSE DE L’IMAGE POUR UNE PHOTO.";
 "NO DOWNLOADABLE PUBLIC MEDIA WAS FOUND. LOGIN-REQUIRED AND PROTECTED MEDIA ARE NOT SUPPORTED." = "AUCUN MÉDIA PUBLIC TÉLÉCHARGEABLE N’A ÉTÉ TROUVÉ. LES MÉDIAS PROTÉGÉS OU NÉCESSITANT UNE CONNEXION NE SONT PAS PRIS EN CHARGE.";
 "NO FOLDERS ALLOWED YET." = "AUCUN DOSSIER AUTORISÉ POUR L’INSTANT.";
+"NO MAGIC FOLDERS YET." = "AUCUN DOSSIER MAGIQUE POUR L’INSTANT.";
 "NO MATCHES. TRY A FILE NAME OR TOOL." = "AUCUN RÉSULTAT. ESSAYEZ UN NOM DE FICHIER OU D’OUTIL.";
 "NO MATCHING REGIONS WERE DETECTED. YOU CAN STILL DRAW AREAS BY HAND." = "AUCUNE ZONE CORRESPONDANTE N’A ÉTÉ DÉTECTÉE. VOUS POUVEZ TOUJOURS DESSINER DES ZONES À LA MAIN.";
 "NO MEDIA OUTPUT WAS PRODUCED." = "AUCUNE SORTIE MULTIMÉDIA N’A ÉTÉ PRODUITE.";
@@ -1758,6 +1779,7 @@
 "No formats\n%@ Tools\n%lld Actions" = "Aucun format\n%@ Outils\n%lld Actions";
 "No formats\n%lld Tools\n%@ Actions" = "Aucun format\n%lld Outils\n%@ Actions";
 "No formats\n%lld Tools\n%lld Actions" = "Aucun format\n%lld Outils\n%lld Actions";
+"No magic folders yet." = "Aucun dossier magique pour l’instant.";
 "No matches. Try a file name or tool." = "Aucun résultat. Essayez un nom de fichier ou d’outil.";
 "No matching regions were detected. You can still draw areas by hand." = "Aucune zone correspondante n’a été détectée. Vous pouvez toujours dessiner des zones à la main.";
 "No media output was produced." = "Aucune sortie multimédia n’a été produite.";
@@ -1918,6 +1940,7 @@
 "PDF → OFFICE LAYOUT" = "MISE EN PAGE PDF → OFFICE";
 "PDF → Office layout" = "Mise en page PDF → Office";
 "PHOTOS" = "PHOTOS";
+"PICK A FOLDER AND A RECIPE. KUMQO RUNS THE RECIPE ON EVERY NEW FILE YOU PUT THERE." = "CHOISISSEZ UN DOSSIER ET UNE RECETTE. KUMQO APPLIQUE LA RECETTE À CHAQUE NOUVEAU FICHIER QUE VOUS Y PLACEZ.";
 "PICK A FOLDER YOU WORK IN. FRESH COPIES ARE SAVED BESIDE THE ORIGINALS BY DEFAULT." = "CHOISISSEZ UN DOSSIER DANS LEQUEL VOUS TRAVAILLEZ. PAR DÉFAUT, LES NOUVELLES COPIES SONT ENREGISTRÉES À CÔTÉ DES ORIGINAUX.";
 "PIN" = "ÉPINGLER";
 "PIXELATE" = "PIXELLISER";
@@ -2006,6 +2029,7 @@
 "Photo %lld of %@…" = "Photo %lld sur %@…";
 "Photo %lld of %lld…" = "Photo %lld sur %lld…";
 "Photos" = "Photos";
+"Pick a folder and a recipe. Kumqo runs the recipe on every new file you put there." = "Choisissez un dossier et une recette. Kumqo applique la recette à chaque nouveau fichier que vous y placez.";
 "Pick a folder you work in. Fresh copies are saved beside the originals by default." = "Choisissez un dossier dans lequel vous travaillez. Par défaut, les nouvelles copies sont enregistrées à côté des originaux.";
 "Pin" = "Épingler";
 "Pixelate" = "Pixelliser";
@@ -2105,11 +2129,13 @@
 "READY TO MAKE A FRESH COPY. NO EXTRA SETTINGS NEEDED." = "PRÊT À CRÉER UNE NOUVELLE COPIE. AUCUN RÉGLAGE SUPPLÉMENTAIRE NÉCESSAIRE.";
 "READY TO PASTE." = "PRÊT À COLLER.";
 "READY TO USE" = "PRÊT À L’EMPLOI";
+"READY WHEN YOU ARE" = "PRÊT QUAND VOUS L’ÊTES";
 "READY WHEN YOU LOG IN" = "PRÊT DÈS VOTRE CONNEXION";
 "READY." = "PRÊT.";
 "READY. YOU CAN GO BACK TO YOUR FILES." = "PRÊT. VOUS POUVEZ RETOURNER À VOS FICHIERS.";
 "RECENT" = "RÉCENTS";
 "RECENT CONVERSIONS" = "CONVERSIONS RÉCENTES";
+"RECIPE" = "RECETTE";
 "RECIPE NAME" = "NOM DE LA RECETTE";
 "RECIPES" = "RECETTES";
 "RECIPES WHEEL" = "ROUE DES RECETTES";
@@ -2152,6 +2178,7 @@
 "RESIZE, ROTATE AND ADJUST COLOR." = "REDIMENSIONNEZ, PIVOTEZ, AJUSTEZ LES COULEURS.";
 "RESTORE CLIPS" = "RESTAURER LES CLIPS";
 "RESTORE DEFAULTS" = "RÉTABLIR LES RÉGLAGES PAR DÉFAUT";
+"RESULTS GO TO A KUMQO FOLDER INSIDE IT. YOUR ORIGINALS STAY AS THEY ARE." = "LES RÉSULTATS VONT DANS UN SOUS-DOSSIER KUMQO. VOS ORIGINAUX RESTENT INTACTS.";
 "REVEAL FINISHED FILES IN EXPLORER" = "AFFICHER LES FICHIERS TERMINÉS DANS L’EXPLORATEUR";
 "REVEAL FINISHED FILES IN FINDER" = "AFFICHER LES FICHIERS TERMINÉS DANS LE FINDER";
 "RIGHT" = "DROITE";
@@ -2186,6 +2213,7 @@
 "Ready. You can go back to your files." = "Prêt. Vous pouvez retourner à vos fichiers.";
 "Recent" = "Récents";
 "Recent Conversions" = "Conversions récentes";
+"Recipe" = "Recette";
 "Recipe name" = "Nom de la recette";
 "Recipes" = "Recettes";
 "Recipes wheel" = "Roue des recettes";
@@ -2244,6 +2272,7 @@
 "Restore Clips" = "Restaurer les clips";
 "Restore Defaults" = "Rétablir les réglages par défaut";
 "Restore defaults" = "Rétablir les réglages par défaut";
+"Results go to a Kumqo folder inside it. Your originals stay as they are." = "Les résultats vont dans un sous-dossier Kumqo. Vos originaux restent intacts.";
 "Reveal finished files in Explorer" = "Afficher les fichiers terminés dans l’Explorateur";
 "Reveal finished files in Finder" = "Afficher les fichiers terminés dans le Finder";
 "Right" = "Droite";
@@ -2403,10 +2432,12 @@
 "SQUARE · 1:1" = "CARRÉ · 1:1";
 "STAGING CANNOT BE A SYMBOLIC LINK." = "LE DOSSIER INTERMÉDIAIRE NE PEUT PAS ÊTRE UN LIEN SYMBOLIQUE.";
 "START" = "DÉBUT";
+"START HERE" = "COMMENCEZ ICI";
 "START MUST BE BEFORE END, WITHIN THE MEDIA DURATION." = "LE DÉBUT DOIT PRÉCÉDER LA FIN, DANS LA DURÉE DU MÉDIA.";
 "STARTING DOWNLOAD…" = "DÉMARRAGE DU TÉLÉCHARGEMENT…";
 "STEREO" = "STÉRÉO";
 "STILL IMAGE" = "IMAGE FIXE";
+"STOP WATCHING THIS FOLDER" = "NE PLUS SURVEILLER CE DOSSIER";
 "STROKE WIDTH" = "ÉPAISSEUR DU TRAIT";
 "STRONG" = "FORTE";
 "STYLE" = "STYLE";
@@ -2598,6 +2629,7 @@
 "Step %lld of 6: %lld" = "Étape %lld sur 6 : %lld";
 "Stereo" = "Stéréo";
 "Still image" = "Image fixe";
+"Stop watching this folder" = "Ne plus surveiller ce dossier";
 "Stroke width" = "Épaisseur du trait";
 "Strong" = "Forte";
 "Style" = "Style";
@@ -2621,6 +2653,7 @@
 "TEXT SIZE" = "TAILLE DU TEXTE";
 "TEXTURE" = "TEXTURE";
 "THAT DID NOT WORK." = "L’OPÉRATION A ÉCHOUÉ.";
+"THAT FOLDER IS ALREADY ON THE LIST." = "CE DOSSIER EST DÉJÀ DANS LA LISTE.";
 "THAT PDF SIZE CANNOT BE REACHED WHILE KEEPING SELECTABLE TEXT, LINKS AND ANNOTATIONS. CHOOSE A LARGER TARGET." = "CETTE TAILLE DE PDF EST IMPOSSIBLE À ATTEINDRE EN CONSERVANT LE TEXTE SÉLECTIONNABLE, LES LIENS ET LES ANNOTATIONS. CHOISISSEZ UNE CIBLE PLUS GRANDE.";
 "THAT PDF SIZE CANNOT BE REACHED WHILE KEEPING SELECTABLE TEXT, LINKS, AND ANNOTATIONS. CHOOSE A LARGER TARGET." = "CETTE TAILLE DE PDF EST IMPOSSIBLE À ATTEINDRE EN CONSERVANT LE TEXTE SÉLECTIONNABLE, LES LIENS ET LES ANNOTATIONS. CHOISISSEZ UNE CIBLE PLUS GRANDE.";
 "THE ARCHIVE CONTAINS A PATH OUTSIDE ITS EXTRACTION FOLDER." = "L’ARCHIVE CONTIENT UN CHEMIN SITUÉ HORS DE SON DOSSIER D’EXTRACTION.";
@@ -2727,7 +2760,9 @@
 "THIS PDF REQUIRES A VALID PASSWORD." = "CE PDF NÉCESSITE UN MOT DE PASSE VALIDE.";
 "THIS POST HAS NO VIDEOS. CHOOSE PHOTOS TO DOWNLOAD IT." = "CETTE PUBLICATION NE CONTIENT PAS DE VIDÉO. CHOISISSEZ LES PHOTOS POUR LA TÉLÉCHARGER.";
 "THIS POST IS A VIDEO. CHOOSE VIDEO OR AUDIO TO DOWNLOAD IT." = "CETTE PUBLICATION EST UNE VIDÉO. CHOISISSEZ VIDÉO OU AUDIO POUR LA TÉLÉCHARGER.";
+"THIS RECIPE CANNOT RUN YET. CHECK ITS STEPS IN RECIPES." = "CETTE RECETTE NE PEUT PAS ENCORE S’EXÉCUTER. VÉRIFIEZ SES ÉTAPES DANS RECETTES.";
 "THIS RECIPE DOES NOT WORK WITH THE SELECTED FILES." = "CETTE RECETTE NE FONCTIONNE PAS AVEC LES FICHIERS SÉLECTIONNÉS.";
+"THIS RECIPE WAS DELETED. CHOOSE ANOTHER ONE." = "CETTE RECETTE A ÉTÉ SUPPRIMÉE. CHOISISSEZ-EN UNE AUTRE.";
 "THIS REMOVES HISTORY ENTRIES. YOUR FILES STAY ON DISK." = "LES ENTRÉES DE L’HISTORIQUE SERONT SUPPRIMÉES. VOS FICHIERS RESTENT SUR LE DISQUE.";
 "THIS REPOSITORY IS PRIVATE" = "CE DÉPÔT EST PRIVÉ";
 "THIS RTFD ATTACHMENT SYNTAX COULD NOT BE PRESERVED." = "CETTE SYNTAXE DE PIÈCE JOINTE RTFD N’A PAS PU ÊTRE PRÉSERVÉE.";
@@ -2768,6 +2803,7 @@
 "TRUE PEAK DB" = "CRÊTE RÉELLE EN DB";
 "TRUE PEAK LIMIT" = "LIMITE DE CRÊTE RÉELLE";
 "TRY A CLEARER IMAGE OR ANOTHER PDF." = "ESSAYEZ UNE IMAGE PLUS NETTE OU UN AUTRE PDF.";
+"TRY AGAIN" = "RÉESSAYER";
 "TRY FEEDBACK" = "ESSAYER LE RETOUR";
 "TURN OFF UNIFORM WIDTH TO PRESERVE THIS PDF’S FORM FIELDS, ATTACHMENTS, LINKS OR NAVIGATION." = "DÉSACTIVEZ LA LARGEUR UNIFORME POUR PRÉSERVER LES CHAMPS DE FORMULAIRE, PIÈCES JOINTES, LIENS OU LA NAVIGATION DE CE PDF.";
 "Tap Command while dragging to crop, compress, annotate and more." = "Appuyez sur Commande en glissant pour recadrer, compresser, annoter et plus.";
@@ -2789,6 +2825,7 @@
 "That PDF size cannot be reached while keeping selectable text, links and annotations. Choose a larger target." = "Cette taille de PDF est impossible à atteindre en conservant le texte sélectionnable, les liens et les annotations. Choisissez une cible plus grande.";
 "That PDF size cannot be reached while keeping selectable text, links, and annotations. Choose a larger target." = "Cette taille de PDF est impossible à atteindre en conservant le texte sélectionnable, les liens et les annotations. Choisissez une cible plus grande.";
 "That did not work." = "L’opération a échoué.";
+"That folder is already on the list." = "Ce dossier est déjà dans la liste.";
 "The EPUB contains XML entity declarations, which are not supported." = "L’EPUB contient des déclarations d’entités XML, qui ne sont pas prises en charge.";
 "The EPUB contains no readable chapters." = "L’EPUB ne contient aucun chapitre lisible.";
 "The EPUB has no package document." = "L’EPUB ne contient pas de document de paquetage.";
@@ -2935,7 +2972,9 @@
 "This output format has no adjustable conversion defaults." = "Ce format de sortie n’a pas de réglages de conversion modifiables.";
 "This post has no videos. Choose photos to download it." = "Cette publication ne contient pas de vidéo. Choisissez les photos pour la télécharger.";
 "This post is a video. Choose video or audio to download it." = "Cette publication est une vidéo. Choisissez vidéo ou audio pour la télécharger.";
+"This recipe cannot run yet. Check its steps in Recipes." = "Cette recette ne peut pas encore s’exécuter. Vérifiez ses étapes dans Recettes.";
 "This recipe does not work with the selected files." = "Cette recette ne fonctionne pas avec les fichiers sélectionnés.";
+"This recipe was deleted. Choose another one." = "Cette recette a été supprimée. Choisissez-en une autre.";
 "This removes history entries. Your files stay on disk." = "Les entrées de l’historique seront supprimées. Vos fichiers restent sur le disque.";
 "This repository is private" = "Ce dépôt est privé";
 "This size can't be reached without lowering the resolution. Choose a larger target or Size priority." = "Impossible d’atteindre cette taille sans réduire la résolution. Choisissez une cible plus grande ou la priorité Taille.";
@@ -2972,6 +3011,7 @@
 "True peak dB" = "Crête réelle en dB";
 "True peak limit" = "Limite de crête réelle";
 "Try a clearer image or another PDF." = "Essayez une image plus nette ou un autre PDF.";
+"Try again" = "Réessayer";
 "Try feedback" = "Essayer le retour";
 "Turn off uniform width to preserve this PDF’s form fields, attachments, links or navigation." = "Désactivez la largeur uniforme pour préserver les champs de formulaire, pièces jointes, liens ou la navigation de ce PDF.";
 "UNDO" = "ANNULER";
@@ -3091,6 +3131,7 @@
 "Visualization" = "Visualisation";
 "Visualization dimensions must be between 16 and 8,192 pixels." = "Les dimensions de la visualisation doivent être comprises entre 16 et 8 192 pixels.";
 "WAIT FOR THE PROCESSED PREVIEW TO FINISH BEFORE RESETTING." = "ATTENDEZ LA FIN DE L’APERÇU TRAITÉ AVANT DE RÉINITIALISER.";
+"WATCH THIS FOLDER" = "SURVEILLER CE DOSSIER";
 "WAVEFORM" = "FORME D’ONDE";
 "WEB MEDIA" = "MÉDIA WEB";
 "WELCOME" = "BIENVENUE";
@@ -3114,6 +3155,7 @@
 "WORKS WITH" = "COMPATIBLE AVEC";
 "WRITING PDF…" = "ÉCRITURE DU PDF…";
 "Wait for the processed preview to finish before resetting." = "Attendez la fin de l’aperçu traité avant de réinitialiser.";
+"Watch this folder" = "Surveiller ce dossier";
 "Waveform" = "Forme d’onde";
 "Web media" = "Média web";
 "Welcome" = "Bienvenue";

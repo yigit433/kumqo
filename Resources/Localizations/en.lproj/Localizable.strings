@@ -14,6 +14,7 @@
 "%@ areas selected" = "%@ areas selected";
 "%@ exports" = "%@ exports";
 "%@ files" = "%@ files";
+"%@ files done since Kumqo opened" = "%@ files done since Kumqo opened";
 "%@ files selected" = "%@ files selected";
 "%@ files, ready to go." = "%@ files, ready to go.";
 "%@ found" = "%@ found";
@@ -52,6 +53,7 @@
 "%lld areas selected" = "%lld areas selected";
 "%lld exports" = "%lld exports";
 "%lld files" = "%lld files";
+"%lld files done since Kumqo opened" = "%lld files done since Kumqo opened";
 "%lld files selected" = "%lld files selected";
 "%lld files, ready to go." = "%lld files, ready to go.";
 "%lld found" = "%lld found";
@@ -89,6 +91,7 @@
 "0 split points" = "0 split points";
 "1 ANNOTATION" = "1 ANNOTATION";
 "1 AREA SELECTED" = "1 AREA SELECTED";
+"1 FILE DONE SINCE KUMQO OPENED" = "1 FILE DONE SINCE KUMQO OPENED";
 "1 FILE SELECTED" = "1 FILE SELECTED";
 "1 FOUND" = "1 FOUND";
 "1 ITEM" = "1 ITEM";
@@ -100,6 +103,7 @@
 "1 WAY TO CHANGE IT" = "1 WAY TO CHANGE IT";
 "1 annotation" = "1 annotation";
 "1 area selected" = "1 area selected";
+"1 file done since Kumqo opened" = "1 file done since Kumqo opened";
 "1 file selected" = "1 file selected";
 "1 found" = "1 found";
 "1 item" = "1 item";
@@ -182,6 +186,7 @@
 "ADD FILES" = "ADD FILES";
 "ADD FILES TO AN EXISTING FLOAT" = "ADD FILES TO AN EXISTING FLOAT";
 "ADD FILES…" = "ADD FILES…";
+"ADD FOLDER…" = "ADD FOLDER…";
 "ADD FRAME" = "ADD FRAME";
 "ADD FRAME AT PLAYHEAD (M)" = "ADD FRAME AT PLAYHEAD (M)";
 "ADD METADATA FIELD" = "ADD METADATA FIELD";
@@ -275,6 +280,7 @@
 "Add a background and margins." = "Add a background and margins.";
 "Add a bleep or silence range." = "Add a bleep or silence range.";
 "Add files" = "Add files";
+"Add folder…" = "Add folder…";
 "Add frame at playhead (M)" = "Add frame at playhead (M)";
 "Add or change files" = "Add or change files";
 "Add selected range" = "Add selected range";
@@ -436,6 +442,7 @@
 "CHECKING FOR UPDATES…" = "CHECKING FOR UPDATES…";
 "CHECKING RELEASES…" = "CHECKING RELEASES…";
 "CHECKING THE CONNECTION…" = "CHECKING THE CONNECTION…";
+"CHOOSE" = "CHOOSE";
 "CHOOSE 2–100 IMAGES FOR A COLLAGE." = "CHOOSE 2–100 IMAGES FOR A COLLAGE.";
 "CHOOSE A BACKGROUND IMAGE." = "CHOOSE A BACKGROUND IMAGE.";
 "CHOOSE A CANVAS WITHIN 100 MP AND 30,000 PIXELS." = "CHOOSE A CANVAS WITHIN 100 MP AND 30,000 PIXELS.";
@@ -455,6 +462,7 @@
 "CHOOSE A POSITIVE SIZE OR A REDUCTION BELOW 100%. ZERO USES AUTOMATIC COMPRESSION." = "CHOOSE A POSITIVE SIZE OR A REDUCTION BELOW 100%. ZERO USES AUTOMATIC COMPRESSION.";
 "CHOOSE A POSITIVE TARGET SIZE OR A REDUCTION BETWEEN 0 AND 100%." = "CHOOSE A POSITIVE TARGET SIZE OR A REDUCTION BETWEEN 0 AND 100%.";
 "CHOOSE A READABLE LOCAL MEDIA FILE." = "CHOOSE A READABLE LOCAL MEDIA FILE.";
+"CHOOSE A RECIPE" = "CHOOSE A RECIPE";
 "CHOOSE A RECTANGLE INSIDE THE VIDEO." = "CHOOSE A RECTANGLE INSIDE THE VIDEO.";
 "CHOOSE A STILL IMAGE FOR THE VIDEO." = "CHOOSE A STILL IMAGE FOR THE VIDEO.";
 "CHOOSE A SUPPORTED MAXIMUM VIDEO HEIGHT." = "CHOOSE A SUPPORTED MAXIMUM VIDEO HEIGHT.";
@@ -504,6 +512,7 @@
 "CHOOSE SUPPORTED EXPORT DEFAULTS." = "CHOOSE SUPPORTED EXPORT DEFAULTS.";
 "CHOOSE SUPPORTED GIF AND AUDIO SAMPLE SETTINGS." = "CHOOSE SUPPORTED GIF AND AUDIO SAMPLE SETTINGS.";
 "CHOOSE SUPPORTED LOUDNESS TARGETS." = "CHOOSE SUPPORTED LOUDNESS TARGETS.";
+"CHOOSE THE FOLDER KUMQO SHOULD WATCH." = "CHOOSE THE FOLDER KUMQO SHOULD WATCH.";
 "CHOOSE UP TO 10,000 OUTPUT PAGES." = "CHOOSE UP TO 10,000 OUTPUT PAGES.";
 "CHOOSE UP TO 20 EXCLUDED APPLICATION NAMES." = "CHOOSE UP TO 20 EXCLUDED APPLICATION NAMES.";
 "CHOOSE UP TO 4 GB OF FILES." = "CHOOSE UP TO 4 GB OF FILES.";
@@ -650,6 +659,7 @@
 "Checking for updates…" = "Checking for updates…";
 "Checking releases…" = "Checking releases…";
 "Checking the connection…" = "Checking the connection…";
+"Choose" = "Choose";
 "Choose 2–100 images for a collage." = "Choose 2–100 images for a collage.";
 "Choose Background Image…" = "Choose Background Image…";
 "Choose Files" = "Choose Files";
@@ -681,6 +691,7 @@
 "Choose a positive size or a reduction below 100%. Zero uses automatic compression." = "Choose a positive size or a reduction below 100%. Zero uses automatic compression.";
 "Choose a positive target size or a reduction between 0 and 100%." = "Choose a positive target size or a reduction between 0 and 100%.";
 "Choose a readable local media file." = "Choose a readable local media file.";
+"Choose a recipe" = "Choose a recipe";
 "Choose a rectangle inside the video." = "Choose a rectangle inside the video.";
 "Choose a still image for the video." = "Choose a still image for the video.";
 "Choose a supported maximum video height." = "Choose a supported maximum video height.";
@@ -722,6 +733,7 @@
 "Choose supported GIF and audio sample settings." = "Choose supported GIF and audio sample settings.";
 "Choose supported export defaults." = "Choose supported export defaults.";
 "Choose supported loudness targets." = "Choose supported loudness targets.";
+"Choose the folder Kumqo should watch." = "Choose the folder Kumqo should watch.";
 "Choose up to 10,000 output pages." = "Choose up to 10,000 output pages.";
 "Choose up to 20 excluded application names." = "Choose up to 20 excluded application names.";
 "Choose up to 4 GB of files." = "Choose up to 4 GB of files.";
@@ -1177,6 +1189,7 @@
 "FILE SIZE" = "FILE SIZE";
 "FILE TOOLS WHEEL" = "FILE TOOLS WHEEL";
 "FILES" = "FILES";
+"FILES ALREADY IN THE FOLDER ARE LEFT ALONE." = "FILES ALREADY IN THE FOLDER ARE LEFT ALONE.";
 "FILES ARE PROCESSED LOCALLY ON YOUR MAC." = "FILES ARE PROCESSED LOCALLY ON YOUR MAC.";
 "FILES COPIED." = "FILES COPIED.";
 "FILES COPIED. PASTE THEM WHEREVER YOU NEED." = "FILES COPIED. PASTE THEM WHEREVER YOU NEED.";
@@ -1257,6 +1270,7 @@
 "File size" = "File size";
 "File tools wheel" = "File tools wheel";
 "Files" = "Files";
+"Files already in the folder are left alone." = "Files already in the folder are left alone.";
 "Files are processed locally on your Mac." = "Files are processed locally on your Mac.";
 "Files copied." = "Files copied.";
 "Files copied. Paste them wherever you need." = "Files copied. Paste them wherever you need.";
@@ -1476,9 +1490,11 @@
 "KEEPS THE LOOK AND DIMENSIONS OF EACH PAGE. BEST FOR VISUAL LAYOUTS." = "KEEPS THE LOOK AND DIMENSIONS OF EACH PAGE. BEST FOR VISUAL LAYOUTS.";
 "KUMQO ACTIONS WHEEL" = "KUMQO ACTIONS WHEEL";
 "KUMQO CAN OPEN THIS FORMAT, BUT NOT SAVE TO IT." = "KUMQO CAN OPEN THIS FORMAT, BUT NOT SAVE TO IT.";
+"KUMQO CANNOT OPEN THIS FOLDER. IT MAY HAVE BEEN MOVED, OR ITS DISK IS NOT CONNECTED." = "KUMQO CANNOT OPEN THIS FOLDER. IT MAY HAVE BEEN MOVED, OR ITS DISK IS NOT CONNECTED.";
 "KUMQO CHECKS ONCE AN HOUR WHILE IT’S RUNNING. YOU CHOOSE WHEN TO DOWNLOAD AND INSTALL." = "KUMQO CHECKS ONCE AN HOUR WHILE IT’S RUNNING. YOU CHOOSE WHEN TO DOWNLOAD AND INSTALL.";
 "KUMQO CONVERT WHEEL" = "KUMQO CONVERT WHEEL";
 "KUMQO CONVERTS, EDITS AND SHARES FILES FROM ONE WHEEL. EVERYTHING RUNS ON THIS MAC." = "KUMQO CONVERTS, EDITS AND SHARES FILES FROM ONE WHEEL. EVERYTHING RUNS ON THIS MAC.";
+"KUMQO HAS TO BE RUNNING. FILES THAT ARRIVE WHILE IT IS CLOSED ARE HANDLED THE NEXT TIME YOU OPEN IT." = "KUMQO HAS TO BE RUNNING. FILES THAT ARRIVE WHILE IT IS CLOSED ARE HANDLED THE NEXT TIME YOU OPEN IT.";
 "KUMQO IS ALREADY RUNNING BUT IS STILL STARTING. OPEN IT FROM THE SYSTEM TRAY OR TRY AGAIN IN A MOMENT." = "KUMQO IS ALREADY RUNNING BUT IS STILL STARTING. OPEN IT FROM THE SYSTEM TRAY OR TRY AGAIN IN A MOMENT.";
 "KUMQO IS STILL RUNNING." = "KUMQO IS STILL RUNNING.";
 "KUMQO RECIPES WHEEL" = "KUMQO RECIPES WHEEL";
@@ -1509,9 +1525,11 @@
 "Kumqo Settings" = "Kumqo Settings";
 "Kumqo actions wheel" = "Kumqo actions wheel";
 "Kumqo can open this format, but not save to it." = "Kumqo can open this format, but not save to it.";
+"Kumqo cannot open this folder. It may have been moved, or its disk is not connected." = "Kumqo cannot open this folder. It may have been moved, or its disk is not connected.";
 "Kumqo checks once an hour while it’s running. You choose when to download and install." = "Kumqo checks once an hour while it’s running. You choose when to download and install.";
 "Kumqo convert wheel" = "Kumqo convert wheel";
 "Kumqo converts, edits and shares files from one wheel. Everything runs on this Mac." = "Kumqo converts, edits and shares files from one wheel. Everything runs on this Mac.";
+"Kumqo has to be running. Files that arrive while it is closed are handled the next time you open it." = "Kumqo has to be running. Files that arrive while it is closed are handled the next time you open it.";
 "Kumqo is already running but is still starting. Open it from the system tray or try again in a moment." = "Kumqo is already running but is still starting. Open it from the system tray or try again in a moment.";
 "Kumqo is still running." = "Kumqo is still running.";
 "Kumqo recipes wheel" = "Kumqo recipes wheel";
@@ -1590,6 +1608,7 @@
 "Loudness range" = "Loudness range";
 "MACOS COULD NOT OPEN THE GENERATED MEDIA PREVIEW." = "MACOS COULD NOT OPEN THE GENERATED MEDIA PREVIEW.";
 "MACOS REDUCE MOTION IS ON. KUMQO KEEPS MOTION OFF." = "MACOS REDUCE MOTION IS ON. KUMQO KEEPS MOTION OFF.";
+"MAGIC FOLDERS" = "MAGIC FOLDERS";
 "MAGNIFIER" = "MAGNIFIER";
 "MAKE ALL PAGES THE SAME WIDTH" = "MAKE ALL PAGES THE SAME WIDTH";
 "MAKE EPUB" = "MAKE EPUB";
@@ -1640,6 +1659,7 @@
 "MUTE" = "MUTE";
 "MUTE VIDEO" = "MUTE VIDEO";
 "MUTE VIDEO · KUMQO" = "MUTE VIDEO · KUMQO";
+"Magic folders" = "Magic folders";
 "Magnifier" = "Magnifier";
 "Make EPUB" = "Make EPUB";
 "Make all pages the same width" = "Make all pages the same width";
@@ -1706,6 +1726,7 @@
 "NO DOWNLOADABLE MEDIA WAS FOUND. USE THE VIDEO'S SHARE LINK, OR COPY IMAGE ADDRESS FOR A PHOTO." = "NO DOWNLOADABLE MEDIA WAS FOUND. USE THE VIDEO'S SHARE LINK, OR COPY IMAGE ADDRESS FOR A PHOTO.";
 "NO DOWNLOADABLE PUBLIC MEDIA WAS FOUND. LOGIN-REQUIRED AND PROTECTED MEDIA ARE NOT SUPPORTED." = "NO DOWNLOADABLE PUBLIC MEDIA WAS FOUND. LOGIN-REQUIRED AND PROTECTED MEDIA ARE NOT SUPPORTED.";
 "NO FOLDERS ALLOWED YET." = "NO FOLDERS ALLOWED YET.";
+"NO MAGIC FOLDERS YET." = "NO MAGIC FOLDERS YET.";
 "NO MATCHES. TRY A FILE NAME OR TOOL." = "NO MATCHES. TRY A FILE NAME OR TOOL.";
 "NO MATCHING REGIONS WERE DETECTED. YOU CAN STILL DRAW AREAS BY HAND." = "NO MATCHING REGIONS WERE DETECTED. YOU CAN STILL DRAW AREAS BY HAND.";
 "NO MEDIA OUTPUT WAS PRODUCED." = "NO MEDIA OUTPUT WAS PRODUCED.";
@@ -1758,6 +1779,7 @@
 "No formats\n%@ Tools\n%lld Actions" = "No formats\n%@ Tools\n%lld Actions";
 "No formats\n%lld Tools\n%@ Actions" = "No formats\n%lld Tools\n%@ Actions";
 "No formats\n%lld Tools\n%lld Actions" = "No formats\n%lld Tools\n%lld Actions";
+"No magic folders yet." = "No magic folders yet.";
 "No matches. Try a file name or tool." = "No matches. Try a file name or tool.";
 "No matching regions were detected. You can still draw areas by hand." = "No matching regions were detected. You can still draw areas by hand.";
 "No media output was produced." = "No media output was produced.";
@@ -1918,6 +1940,7 @@
 "PDF → OFFICE LAYOUT" = "PDF → OFFICE LAYOUT";
 "PDF → Office layout" = "PDF → Office layout";
 "PHOTOS" = "PHOTOS";
+"PICK A FOLDER AND A RECIPE. KUMQO RUNS THE RECIPE ON EVERY NEW FILE YOU PUT THERE." = "PICK A FOLDER AND A RECIPE. KUMQO RUNS THE RECIPE ON EVERY NEW FILE YOU PUT THERE.";
 "PICK A FOLDER YOU WORK IN. FRESH COPIES ARE SAVED BESIDE THE ORIGINALS BY DEFAULT." = "PICK A FOLDER YOU WORK IN. FRESH COPIES ARE SAVED BESIDE THE ORIGINALS BY DEFAULT.";
 "PIN" = "PIN";
 "PIXELATE" = "PIXELATE";
@@ -2006,6 +2029,7 @@
 "Photo %lld of %@…" = "Photo %lld of %@…";
 "Photo %lld of %lld…" = "Photo %lld of %lld…";
 "Photos" = "Photos";
+"Pick a folder and a recipe. Kumqo runs the recipe on every new file you put there." = "Pick a folder and a recipe. Kumqo runs the recipe on every new file you put there.";
 "Pick a folder you work in. Fresh copies are saved beside the originals by default." = "Pick a folder you work in. Fresh copies are saved beside the originals by default.";
 "Pin" = "Pin";
 "Pixelate" = "Pixelate";
@@ -2105,11 +2129,13 @@
 "READY TO MAKE A FRESH COPY. NO EXTRA SETTINGS NEEDED." = "READY TO MAKE A FRESH COPY. NO EXTRA SETTINGS NEEDED.";
 "READY TO PASTE." = "READY TO PASTE.";
 "READY TO USE" = "READY TO USE";
+"READY WHEN YOU ARE" = "READY WHEN YOU ARE";
 "READY WHEN YOU LOG IN" = "READY WHEN YOU LOG IN";
 "READY." = "READY.";
 "READY. YOU CAN GO BACK TO YOUR FILES." = "READY. YOU CAN GO BACK TO YOUR FILES.";
 "RECENT" = "RECENT";
 "RECENT CONVERSIONS" = "RECENT CONVERSIONS";
+"RECIPE" = "RECIPE";
 "RECIPE NAME" = "RECIPE NAME";
 "RECIPES" = "RECIPES";
 "RECIPES WHEEL" = "RECIPES WHEEL";
@@ -2152,6 +2178,7 @@
 "RESIZE, ROTATE AND ADJUST COLOR." = "RESIZE, ROTATE AND ADJUST COLOR.";
 "RESTORE CLIPS" = "RESTORE CLIPS";
 "RESTORE DEFAULTS" = "RESTORE DEFAULTS";
+"RESULTS GO TO A KUMQO FOLDER INSIDE IT. YOUR ORIGINALS STAY AS THEY ARE." = "RESULTS GO TO A KUMQO FOLDER INSIDE IT. YOUR ORIGINALS STAY AS THEY ARE.";
 "REVEAL FINISHED FILES IN EXPLORER" = "REVEAL FINISHED FILES IN EXPLORER";
 "REVEAL FINISHED FILES IN FINDER" = "REVEAL FINISHED FILES IN FINDER";
 "RIGHT" = "RIGHT";
@@ -2186,6 +2213,7 @@
 "Ready. You can go back to your files." = "Ready. You can go back to your files.";
 "Recent" = "Recent";
 "Recent Conversions" = "Recent Conversions";
+"Recipe" = "Recipe";
 "Recipe name" = "Recipe name";
 "Recipes" = "Recipes";
 "Recipes wheel" = "Recipes wheel";
@@ -2244,6 +2272,7 @@
 "Restore Clips" = "Restore Clips";
 "Restore Defaults" = "Restore Defaults";
 "Restore defaults" = "Restore defaults";
+"Results go to a Kumqo folder inside it. Your originals stay as they are." = "Results go to a Kumqo folder inside it. Your originals stay as they are.";
 "Reveal finished files in Explorer" = "Reveal finished files in Explorer";
 "Reveal finished files in Finder" = "Reveal finished files in Finder";
 "Right" = "Right";
@@ -2403,10 +2432,12 @@
 "SQUARE · 1:1" = "SQUARE · 1:1";
 "STAGING CANNOT BE A SYMBOLIC LINK." = "STAGING CANNOT BE A SYMBOLIC LINK.";
 "START" = "START";
+"START HERE" = "START HERE";
 "START MUST BE BEFORE END, WITHIN THE MEDIA DURATION." = "START MUST BE BEFORE END, WITHIN THE MEDIA DURATION.";
 "STARTING DOWNLOAD…" = "STARTING DOWNLOAD…";
 "STEREO" = "STEREO";
 "STILL IMAGE" = "STILL IMAGE";
+"STOP WATCHING THIS FOLDER" = "STOP WATCHING THIS FOLDER";
 "STROKE WIDTH" = "STROKE WIDTH";
 "STRONG" = "STRONG";
 "STYLE" = "STYLE";
@@ -2598,6 +2629,7 @@
 "Step %lld of 6: %lld" = "Step %lld of 6: %lld";
 "Stereo" = "Stereo";
 "Still image" = "Still image";
+"Stop watching this folder" = "Stop watching this folder";
 "Stroke width" = "Stroke width";
 "Strong" = "Strong";
 "Style" = "Style";
@@ -2621,6 +2653,7 @@
 "TEXT SIZE" = "TEXT SIZE";
 "TEXTURE" = "TEXTURE";
 "THAT DID NOT WORK." = "THAT DID NOT WORK.";
+"THAT FOLDER IS ALREADY ON THE LIST." = "THAT FOLDER IS ALREADY ON THE LIST.";
 "THAT PDF SIZE CANNOT BE REACHED WHILE KEEPING SELECTABLE TEXT, LINKS AND ANNOTATIONS. CHOOSE A LARGER TARGET." = "THAT PDF SIZE CANNOT BE REACHED WHILE KEEPING SELECTABLE TEXT, LINKS AND ANNOTATIONS. CHOOSE A LARGER TARGET.";
 "THAT PDF SIZE CANNOT BE REACHED WHILE KEEPING SELECTABLE TEXT, LINKS, AND ANNOTATIONS. CHOOSE A LARGER TARGET." = "THAT PDF SIZE CANNOT BE REACHED WHILE KEEPING SELECTABLE TEXT, LINKS, AND ANNOTATIONS. CHOOSE A LARGER TARGET.";
 "THE ARCHIVE CONTAINS A PATH OUTSIDE ITS EXTRACTION FOLDER." = "THE ARCHIVE CONTAINS A PATH OUTSIDE ITS EXTRACTION FOLDER.";
@@ -2727,7 +2760,9 @@
 "THIS PDF REQUIRES A VALID PASSWORD." = "THIS PDF REQUIRES A VALID PASSWORD.";
 "THIS POST HAS NO VIDEOS. CHOOSE PHOTOS TO DOWNLOAD IT." = "THIS POST HAS NO VIDEOS. CHOOSE PHOTOS TO DOWNLOAD IT.";
 "THIS POST IS A VIDEO. CHOOSE VIDEO OR AUDIO TO DOWNLOAD IT." = "THIS POST IS A VIDEO. CHOOSE VIDEO OR AUDIO TO DOWNLOAD IT.";
+"THIS RECIPE CANNOT RUN YET. CHECK ITS STEPS IN RECIPES." = "THIS RECIPE CANNOT RUN YET. CHECK ITS STEPS IN RECIPES.";
 "THIS RECIPE DOES NOT WORK WITH THE SELECTED FILES." = "THIS RECIPE DOES NOT WORK WITH THE SELECTED FILES.";
+"THIS RECIPE WAS DELETED. CHOOSE ANOTHER ONE." = "THIS RECIPE WAS DELETED. CHOOSE ANOTHER ONE.";
 "THIS REMOVES HISTORY ENTRIES. YOUR FILES STAY ON DISK." = "THIS REMOVES HISTORY ENTRIES. YOUR FILES STAY ON DISK.";
 "THIS REPOSITORY IS PRIVATE" = "THIS REPOSITORY IS PRIVATE";
 "THIS RTFD ATTACHMENT SYNTAX COULD NOT BE PRESERVED." = "THIS RTFD ATTACHMENT SYNTAX COULD NOT BE PRESERVED.";
@@ -2768,6 +2803,7 @@
 "TRUE PEAK DB" = "TRUE PEAK DB";
 "TRUE PEAK LIMIT" = "TRUE PEAK LIMIT";
 "TRY A CLEARER IMAGE OR ANOTHER PDF." = "TRY A CLEARER IMAGE OR ANOTHER PDF.";
+"TRY AGAIN" = "TRY AGAIN";
 "TRY FEEDBACK" = "TRY FEEDBACK";
 "TURN OFF UNIFORM WIDTH TO PRESERVE THIS PDF’S FORM FIELDS, ATTACHMENTS, LINKS OR NAVIGATION." = "TURN OFF UNIFORM WIDTH TO PRESERVE THIS PDF’S FORM FIELDS, ATTACHMENTS, LINKS OR NAVIGATION.";
 "Tap Command while dragging to crop, compress, annotate and more." = "Tap Command while dragging to crop, compress, annotate and more.";
@@ -2789,6 +2825,7 @@
 "That PDF size cannot be reached while keeping selectable text, links and annotations. Choose a larger target." = "That PDF size cannot be reached while keeping selectable text, links and annotations. Choose a larger target.";
 "That PDF size cannot be reached while keeping selectable text, links, and annotations. Choose a larger target." = "That PDF size cannot be reached while keeping selectable text, links, and annotations. Choose a larger target.";
 "That did not work." = "That did not work.";
+"That folder is already on the list." = "That folder is already on the list.";
 "The EPUB contains XML entity declarations, which are not supported." = "The EPUB contains XML entity declarations, which are not supported.";
 "The EPUB contains no readable chapters." = "The EPUB contains no readable chapters.";
 "The EPUB has no package document." = "The EPUB has no package document.";
@@ -2935,7 +2972,9 @@
 "This output format has no adjustable conversion defaults." = "This output format has no adjustable conversion defaults.";
 "This post has no videos. Choose photos to download it." = "This post has no videos. Choose photos to download it.";
 "This post is a video. Choose video or audio to download it." = "This post is a video. Choose video or audio to download it.";
+"This recipe cannot run yet. Check its steps in Recipes." = "This recipe cannot run yet. Check its steps in Recipes.";
 "This recipe does not work with the selected files." = "This recipe does not work with the selected files.";
+"This recipe was deleted. Choose another one." = "This recipe was deleted. Choose another one.";
 "This removes history entries. Your files stay on disk." = "This removes history entries. Your files stay on disk.";
 "This repository is private" = "This repository is private";
 "This size can't be reached without lowering the resolution. Choose a larger target or Size priority." = "This size can't be reached without lowering the resolution. Choose a larger target or Size priority.";
@@ -2972,6 +3011,7 @@
 "True peak dB" = "True peak dB";
 "True peak limit" = "True peak limit";
 "Try a clearer image or another PDF." = "Try a clearer image or another PDF.";
+"Try again" = "Try again";
 "Try feedback" = "Try feedback";
 "Turn off uniform width to preserve this PDF’s form fields, attachments, links or navigation." = "Turn off uniform width to preserve this PDF’s form fields, attachments, links or navigation.";
 "UNDO" = "UNDO";
@@ -3091,6 +3131,7 @@
 "Visualization" = "Visualization";
 "Visualization dimensions must be between 16 and 8,192 pixels." = "Visualization dimensions must be between 16 and 8,192 pixels.";
 "WAIT FOR THE PROCESSED PREVIEW TO FINISH BEFORE RESETTING." = "WAIT FOR THE PROCESSED PREVIEW TO FINISH BEFORE RESETTING.";
+"WATCH THIS FOLDER" = "WATCH THIS FOLDER";
 "WAVEFORM" = "WAVEFORM";
 "WEB MEDIA" = "WEB MEDIA";
 "WELCOME" = "WELCOME";
@@ -3114,6 +3155,7 @@
 "WORKS WITH" = "WORKS WITH";
 "WRITING PDF…" = "WRITING PDF…";
 "Wait for the processed preview to finish before resetting." = "Wait for the processed preview to finish before resetting.";
+"Watch this folder" = "Watch this folder";
 "Waveform" = "Waveform";
 "Web media" = "Web media";
 "Welcome" = "Welcome";

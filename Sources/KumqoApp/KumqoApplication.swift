@@ -127,6 +127,7 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
     var monitor:DragMonitor!
     var wheel:WheelController!
     var windowManagement:WindowManagementController!
+    private lazy var magicFolders=MagicFolderRunner(book:.shared,recipes:state.recipes,worker:state)
     private var toolSetupModel:ToolSetupModel?
     private var terminationSignal:DispatchSourceSignal?
 
@@ -225,6 +226,7 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
         state.onEPUBOptions = { [weak self] in guard let self else { return };let window=self.makeWindow(title:"Convert to EPUB",size:NSSize(width:530,height:390),view:EPUBOptionsView(state:self.state,inputs:self.state.inputs));self.state.retainToolWindow(window);window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true) }
         state.onJobStarted = { [weak self] in self?.successToast.dismiss();self?.showProgress() }
         state.onSuccess = { [weak self] notice in self?.progressToast.dismiss();self?.successToast.show(notice) }
+        magicFolders.start()
         let loginLaunch=NSAppleEventManager.shared().currentAppleEvent?.paramDescriptor(forKeyword:keyAELaunchedAsLogInItem)?.booleanValue ?? false
         if !loginLaunch,!CommandLine.arguments.contains("--background") {
             if UserDefaults.standard.bool(forKey:"hasCompletedWelcome") { showHome() } else { showWelcome() }

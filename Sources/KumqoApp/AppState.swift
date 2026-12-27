@@ -105,11 +105,41 @@ struct JobRecord:Codable,Identifiable {
     }
     func run(_ recipe:Recipe) {
         guard !working,termination.allowsNewWork else { return }
-        let selected=inputs,label=recipe.displayName
+        let selected=inputs,label=recipe.displayName,runner=recipeRunner(for:recipe)
+        runJob(recipe.name,tool:nil,inputs:selected,outputDirectory:nil) { token,progress in try runner.run(recipe,inputs:selected,label:label,outputDirectory:nil,token:token,progress:progress) }
+    }
+    private func recipeRunner(for recipe:Recipe)->RecipeRunner {
         // A recipe converts with the same saved format preferences as the convert wheel.
         let formats=Dictionary(recipe.steps.compactMap { step -> (String,OperationOptions)? in if case .convert(let format)=step { return (format,FormatPreferences.shared.options(for:format)) };return nil },uniquingKeysWith:{first,_ in first})
-        let runner:RecipeRunning=RecipeRunner(factory:RecipeActionFactory(formatOptions:formats))
-        runJob(recipe.name,tool:nil,inputs:selected,outputDirectory:nil) { token,progress in try runner.run(recipe,inputs:selected,label:label,outputDirectory:nil,token:token,progress:progress) }
+        return RecipeRunner(factory:RecipeActionFactory(formatOptions:formats))
+    }
+    /// Runs a magic folder's new files one by one, so a broken file does not hold back the others.
+    /// The selection stays as it is and Finder does not come forward.
+    func run(_ recipe:Recipe,files:[URL],into folder:URL,settled:(MagicFolderResult)->Void) async {
+        guard isAvailable else { settled(MagicFolderResult(interrupted:true));return }
+        beginJob(recipe.name)
+        defer { finishJob() }
+        let cancel=token,label=recipe.displayName,runner=recipeRunner(for:recipe),total=Double(files.count)
+        var result=MagicFolderResult(),made:[URL]=[],message:String?
+        for (index,file) in files.enumerated() where !cancel.isCancelled {
+            do {
+                made+=try await Task.detached(priority:.utility) {
+                    try withGrantedFolderAccess([file,folder]) {
+                        try runner.run(recipe,inputs:[file],label:label,outputDirectory:folder,token:cancel) { [weak self] value,text in
+                            Task { @MainActor in self?.receiveProgress(value<0 ? value:(Double(index)+value)/total,label:files.count>1 ? "File \(index+1) of \(files.count) · \(text)":text,token:cancel) }
+                        }
+                    }
+                }.value
+                result.finished.append(file.lastPathComponent)
+            } catch { if !cancel.isCancelled { result.failures[file.lastPathComponent]=error.localizedDescription;message=error.localizedDescription } }
+        }
+        stopProgressUpdates();outputs=made;result.interrupted = !termination.allowsNewWork
+        if !made.isEmpty {
+            history.insert(JobRecord(title:recipe.name,inputs:files.filter{result.finished.contains($0.lastPathComponent)}.map(\.path),outputs:made.map(\.path)),at:0);history=Array(history.prefix(50));saveHistory()
+            onSuccess?(.filesReady(made))
+        }
+        if let message { error=message }
+        settled(result)
     }
     private func runJob(_ title:String,tool:ToolKind?,inputs selected:[URL],outputDirectory:URL?,work:@escaping (CancellationToken,@escaping ProgressHandler) throws -> [URL]) {
         beginJob(title)

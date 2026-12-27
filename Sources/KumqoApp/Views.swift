@@ -51,6 +51,7 @@ struct SettingsView:View {
                 case .general:general
                 case .wheels:WheelSettingsView(defaults:defaults)
                 case .recipes:RecipeSettingsView(book:RecipeBook.book(for:defaults))
+                case .magic:MagicFolderSettingsView(book:MagicFolderBook.book(for:defaults),recipes:RecipeBook.book(for:defaults))
                 case .formats:formats
                 case .compatibility:CompatibilitySettingsView { format in selectedFormat=format;section = .formats }
                 case .folders:FolderSettingsView()
@@ -192,11 +193,11 @@ struct SettingsView:View {
 }
 
 enum SettingsSection:String,CaseIterable,Identifiable {
-    case general="General",wheels="Wheels",recipes="Recipes",formats="Formats",compatibility="Compatibility",folders="Folders",updates="Updates",about="About"
+    case general="General",wheels="Wheels",recipes="Recipes",magic="Magic folders",formats="Formats",compatibility="Compatibility",folders="Folders",updates="Updates",about="About"
     /// Updates stays out of the sidebar until Kumqo has its own release channel.
     static let shown=allCases.filter{$0 != .updates}
     var id:String { rawValue }
-    var symbol:String { switch self { case .general:return "gearshape";case .wheels:return "dial.medium";case .recipes:return "wand.and.stars";case .formats:return "doc.on.doc";case .compatibility:return "square.grid.3x3";case .folders:return "folder";case .updates:return "arrow.triangle.2.circlepath";case .about:return "info.circle" } }
+    var symbol:String { switch self { case .general:return "gearshape";case .wheels:return "dial.medium";case .recipes:return "wand.and.stars";case .magic:return "folder.badge.gearshape";case .formats:return "doc.on.doc";case .compatibility:return "square.grid.3x3";case .folders:return "folder";case .updates:return "arrow.triangle.2.circlepath";case .about:return "info.circle" } }
 }
 
 private struct FormatSettingsDetail:View {

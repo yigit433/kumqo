@@ -14,6 +14,7 @@
 "%@ areas selected" = "%@ alan seçili";
 "%@ exports" = "%@ çıktıları";
 "%@ files" = "%@ dosya";
+"%@ files done since Kumqo opened" = "Kumqo açıldığından beri %@ dosya işlendi";
 "%@ files selected" = "%@ dosya seçili";
 "%@ files, ready to go." = "%@ dosya hazır.";
 "%@ found" = "%@ bulundu";
@@ -52,6 +53,7 @@
 "%lld areas selected" = "%lld alan seçili";
 "%lld exports" = "%lld çıktıları";
 "%lld files" = "%lld dosya";
+"%lld files done since Kumqo opened" = "Kumqo açıldığından beri %lld dosya işlendi";
 "%lld files selected" = "%lld dosya seçili";
 "%lld files, ready to go." = "%lld dosya hazır.";
 "%lld found" = "%lld bulundu";
@@ -89,6 +91,7 @@
 "0 split points" = "0 bölme noktası";
 "1 ANNOTATION" = "1 İŞARETLEME";
 "1 AREA SELECTED" = "1 ALAN SEÇİLİ";
+"1 FILE DONE SINCE KUMQO OPENED" = "KUMQO AÇILDIĞINDAN BERİ 1 DOSYA İŞLENDİ";
 "1 FILE SELECTED" = "1 DOSYA SEÇİLİ";
 "1 FOUND" = "1 BULUNDU";
 "1 ITEM" = "1 ÖĞE";
@@ -100,6 +103,7 @@
 "1 WAY TO CHANGE IT" = "1 FARKLI BİÇİME ÇEVİR";
 "1 annotation" = "1 işaretleme";
 "1 area selected" = "1 alan seçili";
+"1 file done since Kumqo opened" = "Kumqo açıldığından beri 1 dosya işlendi";
 "1 file selected" = "1 dosya seçili";
 "1 found" = "1 bulundu";
 "1 item" = "1 öğe";
@@ -182,6 +186,7 @@
 "ADD FILES" = "DOSYA EKLE";
 "ADD FILES TO AN EXISTING FLOAT" = "MEVCUT YÜZEN PENCEREYE DOSYA EKLE";
 "ADD FILES…" = "DOSYA EKLE…";
+"ADD FOLDER…" = "KLASÖR EKLE…";
 "ADD FRAME" = "KARE EKLE";
 "ADD FRAME AT PLAYHEAD (M)" = "OYNATMA KONUMUNDAKİ KAREYİ EKLE (M)";
 "ADD METADATA FIELD" = "META VERİ ALANI EKLE";
@@ -275,6 +280,7 @@
 "Add a background and margins." = "Arka plan ve kenar boşluğu ekle.";
 "Add a bleep or silence range." = "Bir bip veya sessizlik aralığı ekle.";
 "Add files" = "Dosya ekle";
+"Add folder…" = "Klasör ekle…";
 "Add frame at playhead (M)" = "Oynatma konumundaki kareyi ekle (M)";
 "Add or change files" = "Dosya ekle veya değiştir";
 "Add selected range" = "Seçili aralığı ekle";
@@ -436,6 +442,7 @@
 "CHECKING FOR UPDATES…" = "GÜNCELLEMELER DENETLENİYOR…";
 "CHECKING RELEASES…" = "SÜRÜMLER DENETLENİYOR…";
 "CHECKING THE CONNECTION…" = "BAĞLANTI KONTROL EDİLİYOR…";
+"CHOOSE" = "SEÇ";
 "CHOOSE 2–100 IMAGES FOR A COLLAGE." = "KOLAJ İÇİN 2–100 ARASI GÖRSEL SEÇ.";
 "CHOOSE A BACKGROUND IMAGE." = "BİR ARKA PLAN GÖRSELİ SEÇ.";
 "CHOOSE A CANVAS WITHIN 100 MP AND 30,000 PIXELS." = "100 MP VE 30.000 PİKSELİ AŞMAYAN BİR TUVAL SEÇ.";
@@ -455,6 +462,7 @@
 "CHOOSE A POSITIVE SIZE OR A REDUCTION BELOW 100%. ZERO USES AUTOMATIC COMPRESSION." = "POZİTİF BİR BOYUT VEYA %100'ÜN ALTINDA BİR KÜÇÜLTME SEÇ. SIFIR, OTOMATİK SIKIŞTIRMA KULLANIR.";
 "CHOOSE A POSITIVE TARGET SIZE OR A REDUCTION BETWEEN 0 AND 100%." = "POZİTİF BİR HEDEF BOYUT VEYA %0 İLE %100 ARASINDA BİR KÜÇÜLTME SEÇ.";
 "CHOOSE A READABLE LOCAL MEDIA FILE." = "OKUNABİLİR BİR YEREL MEDYA DOSYASI SEÇ.";
+"CHOOSE A RECIPE" = "TARİF SEÇ";
 "CHOOSE A RECTANGLE INSIDE THE VIDEO." = "VİDEONUN İÇİNDE KALAN BİR DİKDÖRTGEN SEÇ.";
 "CHOOSE A STILL IMAGE FOR THE VIDEO." = "VİDEO İÇİN SABİT BİR GÖRSEL SEÇ.";
 "CHOOSE A SUPPORTED MAXIMUM VIDEO HEIGHT." = "DESTEKLENEN BİR MAKSİMUM VİDEO YÜKSEKLİĞİ SEÇ.";
@@ -504,6 +512,7 @@
 "CHOOSE SUPPORTED EXPORT DEFAULTS." = "DESTEKLENEN DIŞA AKTARMA VARSAYILANLARINI SEÇ.";
 "CHOOSE SUPPORTED GIF AND AUDIO SAMPLE SETTINGS." = "DESTEKLENEN GIF VE SES ÖRNEKLEME AYARLARINI SEÇ.";
 "CHOOSE SUPPORTED LOUDNESS TARGETS." = "DESTEKLENEN SES DÜZEYİ HEDEFLERİNİ SEÇ.";
+"CHOOSE THE FOLDER KUMQO SHOULD WATCH." = "KUMQO'NUN İZLEYECEĞİ KLASÖRÜ SEÇ.";
 "CHOOSE UP TO 10,000 OUTPUT PAGES." = "EN FAZLA 10.000 ÇIKTI SAYFASI SEÇ.";
 "CHOOSE UP TO 20 EXCLUDED APPLICATION NAMES." = "EN FAZLA 20 HARİÇ TUTULACAK UYGULAMA ADI SEÇİN.";
 "CHOOSE UP TO 4 GB OF FILES." = "TOPLAMI EN FAZLA 4 GB OLAN DOSYALAR SEÇ.";
@@ -650,6 +659,7 @@
 "Checking for updates…" = "Güncellemeler denetleniyor…";
 "Checking releases…" = "Sürümler denetleniyor…";
 "Checking the connection…" = "Bağlantı kontrol ediliyor…";
+"Choose" = "Seç";
 "Choose 2–100 images for a collage." = "Kolaj için 2–100 arası görsel seç.";
 "Choose Background Image…" = "Arka Plan Görseli Seç…";
 "Choose Files" = "Dosya Seç";
@@ -681,6 +691,7 @@
 "Choose a positive size or a reduction below 100%. Zero uses automatic compression." = "Pozitif bir boyut veya %100'ün altında bir küçültme seç. Sıfır, otomatik sıkıştırma kullanır.";
 "Choose a positive target size or a reduction between 0 and 100%." = "Pozitif bir hedef boyut veya %0 ile %100 arasında bir küçültme seç.";
 "Choose a readable local media file." = "Okunabilir bir yerel medya dosyası seç.";
+"Choose a recipe" = "Tarif seç";
 "Choose a rectangle inside the video." = "Videonun içinde kalan bir dikdörtgen seç.";
 "Choose a still image for the video." = "Video için sabit bir görsel seç.";
 "Choose a supported maximum video height." = "Desteklenen bir maksimum video yüksekliği seç.";
@@ -722,6 +733,7 @@
 "Choose supported GIF and audio sample settings." = "Desteklenen GIF ve ses örnekleme ayarlarını seç.";
 "Choose supported export defaults." = "Desteklenen dışa aktarma varsayılanlarını seç.";
 "Choose supported loudness targets." = "Desteklenen ses düzeyi hedeflerini seç.";
+"Choose the folder Kumqo should watch." = "Kumqo'nun izleyeceği klasörü seç.";
 "Choose up to 10,000 output pages." = "En fazla 10.000 çıktı sayfası seç.";
 "Choose up to 20 excluded application names." = "En fazla 20 hariç tutulacak uygulama adı seçin.";
 "Choose up to 4 GB of files." = "Toplamı en fazla 4 GB olan dosyalar seç.";
@@ -1177,6 +1189,7 @@
 "FILE SIZE" = "DOSYA BOYUTU";
 "FILE TOOLS WHEEL" = "DOSYA ARAÇLARI ÇARKI";
 "FILES" = "DOSYALAR";
+"FILES ALREADY IN THE FOLDER ARE LEFT ALONE." = "KLASÖRDE ZATEN BULUNAN DOSYALARA DOKUNULMAZ.";
 "FILES ARE PROCESSED LOCALLY ON YOUR MAC." = "DOSYALAR MAC'İNDE İŞLENİR.";
 "FILES COPIED." = "DOSYALAR KOPYALANDI.";
 "FILES COPIED. PASTE THEM WHEREVER YOU NEED." = "DOSYALAR KOPYALANDI. İSTEDİĞİN YERE YAPIŞTIR.";
@@ -1257,6 +1270,7 @@
 "File size" = "Dosya boyutu";
 "File tools wheel" = "Dosya araçları çarkı";
 "Files" = "Dosyalar";
+"Files already in the folder are left alone." = "Klasörde zaten bulunan dosyalara dokunulmaz.";
 "Files are processed locally on your Mac." = "Dosyalar Mac'inde işlenir.";
 "Files copied." = "Dosyalar kopyalandı.";
 "Files copied. Paste them wherever you need." = "Dosyalar kopyalandı. İstediğin yere yapıştır.";
@@ -1476,9 +1490,11 @@
 "KEEPS THE LOOK AND DIMENSIONS OF EACH PAGE. BEST FOR VISUAL LAYOUTS." = "HER SAYFANIN GÖRÜNÜMÜNÜ VE BOYUTLARINI KORUR. GÖRSEL DÜZENLER İÇİN EN İYİSİ.";
 "KUMQO ACTIONS WHEEL" = "KUMQO DOSYA İŞLEMLERİ ÇARKI";
 "KUMQO CAN OPEN THIS FORMAT, BUT NOT SAVE TO IT." = "KUMQO BU BİÇİMİ AÇAR AMA BU BİÇİMDE KAYDEDEMEZ.";
+"KUMQO CANNOT OPEN THIS FOLDER. IT MAY HAVE BEEN MOVED, OR ITS DISK IS NOT CONNECTED." = "KUMQO BU KLASÖRÜ AÇAMIYOR. TAŞINMIŞ OLABİLİR VEYA DİSKİ BAĞLI DEĞİL.";
 "KUMQO CHECKS ONCE AN HOUR WHILE IT’S RUNNING. YOU CHOOSE WHEN TO DOWNLOAD AND INSTALL." = "KUMQO ÇALIŞIRKEN SAATTE BİR DENETLER. İNDİRME VE KURULUM ZAMANINI SEN SEÇERSİN.";
 "KUMQO CONVERT WHEEL" = "KUMQO DÖNÜŞTÜRME ÇARKI";
 "KUMQO CONVERTS, EDITS AND SHARES FILES FROM ONE WHEEL. EVERYTHING RUNS ON THIS MAC." = "KUMQO DOSYALARI TEK BİR ÇARKTAN DÖNÜŞTÜRÜR, DÜZENLER VE PAYLAŞIR. HER ŞEY BU MAC'TE ÇALIŞIR.";
+"KUMQO HAS TO BE RUNNING. FILES THAT ARRIVE WHILE IT IS CLOSED ARE HANDLED THE NEXT TIME YOU OPEN IT." = "KUMQO'NUN AÇIK OLMASI GEREKİR. KAPALIYKEN GELEN DOSYALAR, UYGULAMAYI BİR SONRAKİ AÇIŞINDA İŞLENİR.";
 "KUMQO IS ALREADY RUNNING BUT IS STILL STARTING. OPEN IT FROM THE SYSTEM TRAY OR TRY AGAIN IN A MOMENT." = "KUMQO ZATEN ÇALIŞIYOR AMA HÂLÂ AÇILIYOR. SİSTEM TEPSİSİNDEN AÇ VEYA BİRAZDAN TEKRAR DENE.";
 "KUMQO IS STILL RUNNING." = "KUMQO HÂLÂ ÇALIŞIYOR.";
 "KUMQO RECIPES WHEEL" = "KUMQO TARİFLER ÇARKI";
@@ -1509,9 +1525,11 @@
 "Kumqo Settings" = "Kumqo Ayarları";
 "Kumqo actions wheel" = "Kumqo dosya işlemleri çarkı";
 "Kumqo can open this format, but not save to it." = "Kumqo bu biçimi açar ama bu biçimde kaydedemez.";
+"Kumqo cannot open this folder. It may have been moved, or its disk is not connected." = "Kumqo bu klasörü açamıyor. Taşınmış olabilir veya diski bağlı değil.";
 "Kumqo checks once an hour while it’s running. You choose when to download and install." = "Kumqo çalışırken saatte bir denetler. İndirme ve kurulum zamanını sen seçersin.";
 "Kumqo convert wheel" = "Kumqo dönüştürme çarkı";
 "Kumqo converts, edits and shares files from one wheel. Everything runs on this Mac." = "Kumqo dosyaları tek bir çarktan dönüştürür, düzenler ve paylaşır. Her şey bu Mac'te çalışır.";
+"Kumqo has to be running. Files that arrive while it is closed are handled the next time you open it." = "Kumqo'nun açık olması gerekir. Kapalıyken gelen dosyalar, uygulamayı bir sonraki açışında işlenir.";
 "Kumqo is already running but is still starting. Open it from the system tray or try again in a moment." = "Kumqo zaten çalışıyor ama hâlâ açılıyor. Sistem tepsisinden aç veya birazdan tekrar dene.";
 "Kumqo is still running." = "Kumqo hâlâ çalışıyor.";
 "Kumqo recipes wheel" = "Kumqo tarifler çarkı";
@@ -1590,6 +1608,7 @@
 "Loudness range" = "Ses düzeyi aralığı";
 "MACOS COULD NOT OPEN THE GENERATED MEDIA PREVIEW." = "MACOS OLUŞTURULAN MEDYA ÖNİZLEMESİNİ AÇAMADI.";
 "MACOS REDUCE MOTION IS ON. KUMQO KEEPS MOTION OFF." = "MACOS HAREKETİ AZALT AÇIK. KUMQO ANİMASYONLARI KAPALI TUTAR.";
+"MAGIC FOLDERS" = "SİHİRLİ KLASÖRLER";
 "MAGNIFIER" = "BÜYÜTEÇ";
 "MAKE ALL PAGES THE SAME WIDTH" = "TÜM SAYFALARI AYNI GENİŞLİKTE YAP";
 "MAKE EPUB" = "EPUB OLUŞTUR";
@@ -1640,6 +1659,7 @@
 "MUTE" = "SESSİZE AL";
 "MUTE VIDEO" = "VİDEOYU SESSİZE AL";
 "MUTE VIDEO · KUMQO" = "VİDEOYU SESSİZE AL · KUMQO";
+"Magic folders" = "Sihirli klasörler";
 "Magnifier" = "Büyüteç";
 "Make EPUB" = "EPUB Oluştur";
 "Make all pages the same width" = "Tüm sayfaları aynı genişlikte yap";
@@ -1706,6 +1726,7 @@
 "NO DOWNLOADABLE MEDIA WAS FOUND. USE THE VIDEO'S SHARE LINK, OR COPY IMAGE ADDRESS FOR A PHOTO." = "İNDİRİLEBİLİR MEDYA BULUNAMADI. VİDEONUN PAYLAŞIM BAĞLANTISINI KULLAN; FOTOĞRAF İÇİN GÖRSEL ADRESİNİ KOPYALA.";
 "NO DOWNLOADABLE PUBLIC MEDIA WAS FOUND. LOGIN-REQUIRED AND PROTECTED MEDIA ARE NOT SUPPORTED." = "HERKESE AÇIK İNDİRİLEBİLİR MEDYA BULUNAMADI. GİRİŞ GEREKTİREN VE KORUMALI MEDYALAR DESTEKLENMİYOR.";
 "NO FOLDERS ALLOWED YET." = "HENÜZ İZİN VERİLEN KLASÖR YOK.";
+"NO MAGIC FOLDERS YET." = "HENÜZ SİHİRLİ KLASÖR YOK.";
 "NO MATCHES. TRY A FILE NAME OR TOOL." = "EŞLEŞME BULUNAMADI. DOSYA ADI VEYA ARAÇ ADIYLA ARA.";
 "NO MATCHING REGIONS WERE DETECTED. YOU CAN STILL DRAW AREAS BY HAND." = "EŞLEŞEN BÖLGE BULUNAMADI. ALANLARI YİNE DE ELLE ÇİZEBİLİRSİN.";
 "NO MEDIA OUTPUT WAS PRODUCED." = "MEDYA ÇIKTISI OLUŞMADI.";
@@ -1758,6 +1779,7 @@
 "No formats\n%@ Tools\n%lld Actions" = "Biçim yok\n%@ Araçlar\n%lld İşlemler";
 "No formats\n%lld Tools\n%@ Actions" = "Biçim yok\n%lld Araçlar\n%@ İşlemler";
 "No formats\n%lld Tools\n%lld Actions" = "Biçim yok\n%lld Araçlar\n%lld İşlemler";
+"No magic folders yet." = "Henüz sihirli klasör yok.";
 "No matches. Try a file name or tool." = "Eşleşme bulunamadı. Dosya adı veya araç adıyla ara.";
 "No matching regions were detected. You can still draw areas by hand." = "Eşleşen bölge bulunamadı. Alanları yine de elle çizebilirsin.";
 "No media output was produced." = "Medya çıktısı oluşmadı.";
@@ -1918,6 +1940,7 @@
 "PDF → OFFICE LAYOUT" = "PDF → OFFICE DÜZENİ";
 "PDF → Office layout" = "PDF → Office düzeni";
 "PHOTOS" = "FOTOĞRAFLAR";
+"PICK A FOLDER AND A RECIPE. KUMQO RUNS THE RECIPE ON EVERY NEW FILE YOU PUT THERE." = "BİR KLASÖR VE BİR TARİF SEÇ. KUMQO, KLASÖRE KOYDUĞUN HER YENİ DOSYAYA BU TARİFİ UYGULAR.";
 "PICK A FOLDER YOU WORK IN. FRESH COPIES ARE SAVED BESIDE THE ORIGINALS BY DEFAULT." = "ÇALIŞTIĞIN BİR KLASÖRÜ SEÇ. YENİ KOPYALAR VARSAYILAN OLARAK ORİJİNALLERİN YANINA KAYDEDİLİR.";
 "PIN" = "SABİTLE";
 "PIXELATE" = "PİKSELLEŞTİR";
@@ -2006,6 +2029,7 @@
 "Photo %lld of %@…" = "Fotoğraf %lld/%@…";
 "Photo %lld of %lld…" = "Fotoğraf %lld/%lld…";
 "Photos" = "Fotoğraflar";
+"Pick a folder and a recipe. Kumqo runs the recipe on every new file you put there." = "Bir klasör ve bir tarif seç. Kumqo, klasöre koyduğun her yeni dosyaya bu tarifi uygular.";
 "Pick a folder you work in. Fresh copies are saved beside the originals by default." = "Çalıştığın bir klasörü seç. Yeni kopyalar varsayılan olarak orijinallerin yanına kaydedilir.";
 "Pin" = "Sabitle";
 "Pixelate" = "Pikselleştir";
@@ -2105,11 +2129,13 @@
 "READY TO MAKE A FRESH COPY. NO EXTRA SETTINGS NEEDED." = "YENİ KOPYA OLUŞTURMAYA HAZIR. EK AYAR GEREKMEZ.";
 "READY TO PASTE." = "YAPIŞTIRMAYA HAZIR.";
 "READY TO USE" = "KULLANIMA HAZIR";
+"READY WHEN YOU ARE" = "SIRA SENDE";
 "READY WHEN YOU LOG IN" = "OTURUM AÇTIĞINDA HAZIR";
 "READY." = "HAZIR.";
 "READY. YOU CAN GO BACK TO YOUR FILES." = "HAZIR. DOSYALARINA DÖNEBİLİRSİN.";
 "RECENT" = "SON DOSYALAR";
 "RECENT CONVERSIONS" = "SON DÖNÜŞTÜRMELER";
+"RECIPE" = "TARİF";
 "RECIPE NAME" = "TARİF ADI";
 "RECIPES" = "TARİFLER";
 "RECIPES WHEEL" = "TARİFLER ÇARKI";
@@ -2152,6 +2178,7 @@
 "RESIZE, ROTATE AND ADJUST COLOR." = "BOYUTLANDIR, DÖNDÜR, RENKLERİ AYARLA.";
 "RESTORE CLIPS" = "KLİPLERİ GERİ GETİR";
 "RESTORE DEFAULTS" = "VARSAYILANLARA DÖN";
+"RESULTS GO TO A KUMQO FOLDER INSIDE IT. YOUR ORIGINALS STAY AS THEY ARE." = "SONUÇLAR, İÇİNDEKİ KUMQO KLASÖRÜNE KAYDEDİLİR. ORİJİNALLERİN OLDUĞU GİBİ KALIR.";
 "REVEAL FINISHED FILES IN EXPLORER" = "TAMAMLANAN DOSYALARI DOSYA GEZGİNİ'NDE GÖSTER";
 "REVEAL FINISHED FILES IN FINDER" = "TAMAMLANAN DOSYALARI FINDER'DA GÖSTER";
 "RIGHT" = "SAĞ";
@@ -2186,6 +2213,7 @@
 "Ready. You can go back to your files." = "Hazır. Dosyalarına dönebilirsin.";
 "Recent" = "Son dosyalar";
 "Recent Conversions" = "Son Dönüştürmeler";
+"Recipe" = "Tarif";
 "Recipe name" = "Tarif adı";
 "Recipes" = "Tarifler";
 "Recipes wheel" = "Tarifler çarkı";
@@ -2244,6 +2272,7 @@
 "Restore Clips" = "Klipleri Geri Getir";
 "Restore Defaults" = "Varsayılanlara Dön";
 "Restore defaults" = "Varsayılanlara dön";
+"Results go to a Kumqo folder inside it. Your originals stay as they are." = "Sonuçlar, içindeki Kumqo klasörüne kaydedilir. Orijinallerin olduğu gibi kalır.";
 "Reveal finished files in Explorer" = "Tamamlanan dosyaları Dosya Gezgini'nde göster";
 "Reveal finished files in Finder" = "Tamamlanan dosyaları Finder'da göster";
 "Right" = "Sağ";
@@ -2403,10 +2432,12 @@
 "SQUARE · 1:1" = "KARE · 1:1";
 "STAGING CANNOT BE A SYMBOLIC LINK." = "GEÇİCİ KLASÖR SEMBOLİK BAĞLANTI OLAMAZ.";
 "START" = "BAŞLANGIÇ";
+"START HERE" = "BURADAN BAŞLA";
 "START MUST BE BEFORE END, WITHIN THE MEDIA DURATION." = "BAŞLANGIÇ, BİTİŞ'TEN ÖNCE VE MEDYA SÜRESİ İÇİNDE OLMALI.";
 "STARTING DOWNLOAD…" = "İNDİRME BAŞLIYOR…";
 "STEREO" = "STEREO";
 "STILL IMAGE" = "SABİT GÖRSEL";
+"STOP WATCHING THIS FOLDER" = "BU KLASÖRÜ İZLEMEYİ BIRAK";
 "STROKE WIDTH" = "ÇİZGİ KALINLIĞI";
 "STRONG" = "GÜÇLÜ";
 "STYLE" = "STİL";
@@ -2598,6 +2629,7 @@
 "Step %lld of 6: %lld" = "Adım %lld/6: %lld";
 "Stereo" = "Stereo";
 "Still image" = "Sabit görsel";
+"Stop watching this folder" = "Bu klasörü izlemeyi bırak";
 "Stroke width" = "Çizgi kalınlığı";
 "Strong" = "Güçlü";
 "Style" = "Stil";
@@ -2621,6 +2653,7 @@
 "TEXT SIZE" = "METİN BOYUTU";
 "TEXTURE" = "DOKU";
 "THAT DID NOT WORK." = "BU İŞLEM TAMAMLANAMADI.";
+"THAT FOLDER IS ALREADY ON THE LIST." = "BU KLASÖR ZATEN LİSTEDE.";
 "THAT PDF SIZE CANNOT BE REACHED WHILE KEEPING SELECTABLE TEXT, LINKS AND ANNOTATIONS. CHOOSE A LARGER TARGET." = "SEÇİLEBİLİR METİN, BAĞLANTILAR VE NOTLAR KORUNARAK BU PDF BOYUTUNA İNİLEMİYOR. DAHA BÜYÜK BİR HEDEF SEÇ.";
 "THAT PDF SIZE CANNOT BE REACHED WHILE KEEPING SELECTABLE TEXT, LINKS, AND ANNOTATIONS. CHOOSE A LARGER TARGET." = "SEÇİLEBİLİR METİN, BAĞLANTILAR VE NOTLAR KORUNARAK BU PDF BOYUTUNA İNİLEMİYOR. DAHA BÜYÜK BİR HEDEF SEÇ.";
 "THE ARCHIVE CONTAINS A PATH OUTSIDE ITS EXTRACTION FOLDER." = "ARŞİVDE, AÇILACAĞI KLASÖRÜN DIŞINA ÇIKAN BİR YOL VAR.";
@@ -2727,7 +2760,9 @@
 "THIS PDF REQUIRES A VALID PASSWORD." = "BU PDF İÇİN GEÇERLİ BİR PAROLA GEREKİYOR.";
 "THIS POST HAS NO VIDEOS. CHOOSE PHOTOS TO DOWNLOAD IT." = "BU GÖNDERİDE VİDEO YOK. İNDİRMEK İÇİN FOTOĞRAFLARI SEÇ.";
 "THIS POST IS A VIDEO. CHOOSE VIDEO OR AUDIO TO DOWNLOAD IT." = "BU GÖNDERİ BİR VİDEO. İNDİRMEK İÇİN VİDEO YA DA SES SEÇ.";
+"THIS RECIPE CANNOT RUN YET. CHECK ITS STEPS IN RECIPES." = "BU TARİF HENÜZ ÇALIŞAMAZ. TARİFLER BÖLÜMÜNDE ADIMLARINA BAK.";
 "THIS RECIPE DOES NOT WORK WITH THE SELECTED FILES." = "BU TARİF SEÇİLİ DOSYALARLA ÇALIŞMIYOR.";
+"THIS RECIPE WAS DELETED. CHOOSE ANOTHER ONE." = "BU TARİF SİLİNMİŞ. BAŞKA BİR TARİF SEÇ.";
 "THIS REMOVES HISTORY ENTRIES. YOUR FILES STAY ON DISK." = "BU İŞLEM GEÇMİŞ KAYITLARINI KALDIRIR. DOSYALARIN DİSKTE KALIR.";
 "THIS REPOSITORY IS PRIVATE" = "BU DEPO GİZLİ";
 "THIS RTFD ATTACHMENT SYNTAX COULD NOT BE PRESERVED." = "BU RTFD EKİNİN YAPISI KORUNAMADI.";
@@ -2768,6 +2803,7 @@
 "TRUE PEAK DB" = "GERÇEK TEPE DÜZEYİ DB";
 "TRUE PEAK LIMIT" = "TEPE DÜZEYİ SINIRI";
 "TRY A CLEARER IMAGE OR ANOTHER PDF." = "DAHA NET BİR GÖRSEL VEYA BAŞKA BİR PDF DENE.";
+"TRY AGAIN" = "TEKRAR DENE";
 "TRY FEEDBACK" = "GERİ BİLDİRİMİ DENE";
 "TURN OFF UNIFORM WIDTH TO PRESERVE THIS PDF’S FORM FIELDS, ATTACHMENTS, LINKS OR NAVIGATION." = "BU PDF'NİN FORM ALANLARINI, EKLERİNİ, BAĞLANTILARINI VEYA GEZİNMESİNİ KORUMAK İÇİN EŞİT GENİŞLİĞİ KAPAT.";
 "Tap Command while dragging to crop, compress, annotate and more." = "Kırpmak, sıkıştırmak, işaretlemek ve daha fazlası için sürüklerken Command'a bas.";
@@ -2789,6 +2825,7 @@
 "That PDF size cannot be reached while keeping selectable text, links and annotations. Choose a larger target." = "Seçilebilir metin, bağlantılar ve notlar korunarak bu PDF boyutuna inilemiyor. Daha büyük bir hedef seç.";
 "That PDF size cannot be reached while keeping selectable text, links, and annotations. Choose a larger target." = "Seçilebilir metin, bağlantılar ve notlar korunarak bu PDF boyutuna inilemiyor. Daha büyük bir hedef seç.";
 "That did not work." = "Bu işlem tamamlanamadı.";
+"That folder is already on the list." = "Bu klasör zaten listede.";
 "The EPUB contains XML entity declarations, which are not supported." = "EPUB dosyası, desteklenmeyen XML varlık bildirimleri içeriyor.";
 "The EPUB contains no readable chapters." = "EPUB dosyasında okunabilir bölüm yok.";
 "The EPUB has no package document." = "EPUB dosyasında paket belgesi yok.";
@@ -2935,7 +2972,9 @@
 "This output format has no adjustable conversion defaults." = "Bu çıktı biçiminin ayarlanabilir dönüştürme tercihi yok.";
 "This post has no videos. Choose photos to download it." = "Bu gönderide video yok. İndirmek için fotoğrafları seç.";
 "This post is a video. Choose video or audio to download it." = "Bu gönderi bir video. İndirmek için video ya da ses seç.";
+"This recipe cannot run yet. Check its steps in Recipes." = "Bu tarif henüz çalışamaz. Tarifler bölümünde adımlarına bak.";
 "This recipe does not work with the selected files." = "Bu tarif seçili dosyalarla çalışmıyor.";
+"This recipe was deleted. Choose another one." = "Bu tarif silinmiş. Başka bir tarif seç.";
 "This removes history entries. Your files stay on disk." = "Bu işlem geçmiş kayıtlarını kaldırır. Dosyaların diskte kalır.";
 "This repository is private" = "Bu depo gizli";
 "This size can't be reached without lowering the resolution. Choose a larger target or Size priority." = "Bu boyuta çözünürlüğü düşürmeden inilemiyor. Daha büyük bir hedef ya da Boyut önceliği seç.";
@@ -2972,6 +3011,7 @@
 "True peak dB" = "Gerçek tepe düzeyi dB";
 "True peak limit" = "Tepe düzeyi sınırı";
 "Try a clearer image or another PDF." = "Daha net bir görsel veya başka bir PDF dene.";
+"Try again" = "Tekrar dene";
 "Try feedback" = "Geri bildirimi dene";
 "Turn off uniform width to preserve this PDF’s form fields, attachments, links or navigation." = "Bu PDF'nin form alanlarını, eklerini, bağlantılarını veya gezinmesini korumak için eşit genişliği kapat.";
 "UNDO" = "GERİ AL";
@@ -3091,6 +3131,7 @@
 "Visualization" = "Görselleştirme";
 "Visualization dimensions must be between 16 and 8,192 pixels." = "Görselleştirme boyutları 16 ile 8.192 piksel arasında olmalı.";
 "WAIT FOR THE PROCESSED PREVIEW TO FINISH BEFORE RESETTING." = "SIFIRLAMADAN ÖNCE İŞLENMİŞ ÖNİZLEMENİN BİTMESİNİ BEKLE.";
+"WATCH THIS FOLDER" = "BU KLASÖRÜ İZLE";
 "WAVEFORM" = "DALGA BİÇİMİ";
 "WEB MEDIA" = "WEB MEDYASI";
 "WELCOME" = "HOŞ GELDİN";
@@ -3114,6 +3155,7 @@
 "WORKS WITH" = "ÇALIŞTIĞI BİÇİMLER";
 "WRITING PDF…" = "PDF YAZILIYOR…";
 "Wait for the processed preview to finish before resetting." = "Sıfırlamadan önce işlenmiş önizlemenin bitmesini bekle.";
+"Watch this folder" = "Bu klasörü izle";
 "Waveform" = "Dalga biçimi";
 "Web media" = "Web medyası";
 "Welcome" = "Hoş geldin";
