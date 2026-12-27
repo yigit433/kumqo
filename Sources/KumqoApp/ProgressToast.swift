@@ -49,7 +49,7 @@ struct JobProgressBar:View {
             GeometryReader { proxy in
                 ZStack(alignment:.leading) {
                     Capsule().fill(KumqoPalette.inset)
-                    Capsule().fill(LinearGradient(colors:[.kumqo,KumqoPalette.goldEnd],startPoint:.leading,endPoint:.trailing))
+                    Capsule().fill(LinearGradient(colors:[.kumqo,Color.kumqo],startPoint:.leading,endPoint:.trailing))
                         .frame(width:max(0,proxy.size.width*state.progress))
                 }
             }.frame(height:5).kumqoAnimation(value:state.progress)

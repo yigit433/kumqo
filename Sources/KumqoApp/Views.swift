@@ -60,7 +60,7 @@ struct SettingsView:View {
             }
             .frame(maxWidth:.infinity,maxHeight:.infinity).id(section).transition(.opacity)
         }.frame(minWidth:790,minHeight:590).background(KumqoPalette.canvas).tint(.kumqo)
-        .buttonStyle(KumqoButtonStyle()).toggleStyle(.switch).groupBoxStyle(KumqoGroupBoxStyle()).kumqoAnimation(value:section)
+        .buttonStyle(KumqoButtonStyle()).toggleStyle(KumqoToggleStyle()).groupBoxStyle(KumqoGroupBoxStyle()).kumqoAnimation(value:section)
         .onAppear(perform:readLaunchStatus)
         .onReceive(NotificationCenter.default.publisher(for:.showSettingsSection)) { note in if let target=note.object as? SettingsSection { section=target } }
         .onChange(of:feedback) { UserDefaults.standard.set($0,forKey:"sound") }
@@ -70,26 +70,26 @@ struct SettingsView:View {
     }
     private var sidebar:some View {
             VStack(alignment:.leading,spacing:24) {
-                HStack(spacing:9) { KumqoMark(size:32);Text("Make it yours").font(.system(size:14,weight:.bold,design:.rounded)) }.padding(.top,20)
+                HStack(spacing:9) { KumqoMark(size:26);Text("Settings").font(.kumqoTitle(14)) }.padding(.top,20)
                 VStack(spacing:5) {
                     ForEach(SettingsSection.shown) { item in
                         Button { section=item } label:{
                             HStack(spacing:10) { Image(systemName:item.symbol).frame(width:19);LText(item.rawValue).lineLimit(1).layoutPriority(1);Spacer() }
-                                .font(.system(size:12,weight:section==item ? .semibold:.medium,design:.rounded))
-                                .foregroundStyle(section==item ? KumqoPalette.forest:Color.secondary)
+                                .font(.system(size:12,weight:section==item ? .semibold:.medium))
+                                .foregroundStyle(section==item ? KumqoPalette.slate:Color.secondary)
                                 .padding(.horizontal,13).padding(.vertical,12)
-                                .background(section==item ? KumqoPalette.sage:Color.clear,in:RoundedRectangle(cornerRadius:12))
-                                .contentShape(RoundedRectangle(cornerRadius:12))
+                                .background(section==item ? KumqoPalette.selection:Color.clear,in:RoundedRectangle(cornerRadius:7))
+                                .contentShape(RoundedRectangle(cornerRadius:7))
                         }.buttonStyle(.plain).accessibilityAddTraits(section==item ? .isSelected:[])
                     }
                 }
                 Spacer()
-                Label("Local by design",systemImage:"lock.shield").font(.system(size:10,weight:.medium,design:.rounded)).foregroundStyle(.secondary).padding(.bottom,17)
+                Label("Files stay on this Mac",systemImage:"lock.shield").font(.system(size:10,weight:.medium)).foregroundStyle(.secondary).padding(.bottom,17)
             }.padding(.horizontal,16).frame(width:204).background(KumqoPalette.inset.opacity(0.6))
     }
     private var general:some View {
         ScrollView { VStack(alignment:.leading,spacing:20) {
-            KumqoPageHeading(eyebrow:"General",title:"Your kind of flow.",subtitle:"A few small preferences. A smoother everyday.").padding(.bottom,4)
+            KumqoPageHeading(title:"General",subtitle:"Language, appearance, shortcuts and the menu bar.").padding(.bottom,4)
             GroupBox {
                 VStack(spacing:16) {
                     HStack { Text("Language");Spacer();Picker("Language",selection:$appLanguage) { Text(verbatim:"English").tag("en");Text(verbatim:"Türkçe").tag("tr");Text(verbatim:"Français").tag("fr") }.labelsHidden().frame(width:230).accessibilityIdentifier("AppLanguage") }
@@ -212,7 +212,7 @@ private struct FormatSettingsDetail:View {
     private var hasControls:Bool { hasQuality || hasMetadata || hasAudioBitrate || hasDepth || hasCompression || hasLayout || format.id=="gif" }
     var body:some View {
         ScrollView { VStack(alignment:.leading,spacing:20) {
-            KumqoPageHeading(eyebrow:"Format preferences",title:"\(format.title) \(format.isInputOnly ? "input":"exports")",subtitle:format.isInputOnly ? "Bring this format in, then choose its next form.":"Your go-to settings whenever you save a \(format.title) file.")
+            KumqoPageHeading(title:"\(format.title) \(format.isInputOnly ? "input":"exports")",subtitle:format.isInputOnly ? "Kumqo can open this format, but not save to it.":"Used every time you save a \(format.title) file.")
             LText(format.compatibilityLabel).font(.caption).foregroundStyle(.secondary)
             if format.isInputOnly { Text("This format can be imported. Choose an output format in the sidebar to configure its defaults.").foregroundStyle(.secondary).padding(.vertical,14) }
             else if hasControls {
@@ -310,12 +310,12 @@ private struct AboutSettingsView:View {
     var body:some View {
         VStack(spacing:17) {
             Spacer()
-            KumqoMark(size:96,happy:true)
-            Text("Kumqo").font(.system(size:32,weight:.bold,design:.rounded))
-            Text("Your files, a little sweeter.").font(.headline)
+            KumqoMark(size:88)
+            Text("Kumqo").font(.kumqoTitle(28))
+            Text("Drop a file. Pick what happens.").font(.headline)
             Text("Version \(version)").foregroundStyle(.secondary)
-            Text("A little less file fuss. A little more flow.\nConvert, edit, and organize — right on your Mac.").multilineTextAlignment(.center).foregroundStyle(.secondary)
-            Text("Built for your files. Made for your Mac.").font(.caption).foregroundStyle(.secondary)
+            Text("Converts, edits and organizes files on this Mac. Nothing is uploaded.").multilineTextAlignment(.center).foregroundStyle(.secondary)
+            Text("Based on Nashi by Orkun Işıtmak and contributors, MIT License.").font(.caption).foregroundStyle(.secondary)
             Spacer()
         }.padding(30).frame(maxWidth:.infinity)
     }

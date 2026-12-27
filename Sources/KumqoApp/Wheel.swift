@@ -126,18 +126,20 @@ extension WheelItem {
     deinit { if let focusObserver { NotificationCenter.default.removeObserver(focusObserver) };if let keyWindowObserver { NotificationCenter.default.removeObserver(keyWindowObserver) } }
 }
 
-final class WheelView:NSView {
+class WheelView:NSView {
     var items:[WheelItem]=[] { didSet { labelLayouts.removeAll() } }
     private var labelLayouts:[Int:WheelLabelLayout.Content]=[:]
     private var labelBounds=NSRect.zero
     var inputs:[URL]=[]
     var mode:WheelMode = .convert
     var centerTitle:String?
+    /// The wheel on Home is a quiet part of the page; only the floating one ticks.
+    var ticks:Bool { true }
     var selected:Int? {
         didSet {
             guard oldValue != selected else { return }
             needsDisplay=true
-            if selected != nil { WheelFeedback.shared.selectionChanged() }
+            if selected != nil,ticks { WheelFeedback.shared.selectionChanged() }
         }
     }
     var onSelect:((WheelItem)->Void)?
@@ -161,14 +163,13 @@ final class WheelView:NSView {
         for (i,item) in items.enumerated() {
             let path=petal(i)
             if solid,selected != i,let gradient=NSGradient(starting:NSColor(calibratedWhite:0.36,alpha:1),ending:NSColor(calibratedWhite:0.20,alpha:1)) { gradient.draw(in:path,angle:90) }
-            else if selected==i,let gradient=NSGradient(starting:KumqoPalette.gold,ending:NSColor(KumqoPalette.goldEnd)) { gradient.draw(in:path,angle:80) }
-            else { NSColor.controlBackgroundColor.withAlphaComponent(0.88).setFill();path.fill() }
+            else if selected==i { KumqoPalette.accent.setFill();path.fill() }
+            else { NSColor(KumqoPalette.surface).withAlphaComponent(0.92).setFill();path.fill() }
             NSColor.gray.withAlphaComponent(0.24).setStroke();path.lineWidth=0.7;path.stroke()
             let foreground=selected==i ? KumqoPalette.ink:solid ? NSColor.white:NSColor.labelColor
             let scale=min(bounds.width,bounds.height)/320
             let source=item.symbol.flatMap { NSImage(systemSymbolName:$0,accessibilityDescription:item.title) }
-            let baseFont=NSFont.systemFont(ofSize:(source == nil ? 13:9.5)*scale,weight:.semibold)
-            let font=baseFont.fontDescriptor.withDesign(.rounded).flatMap{NSFont(descriptor:$0,size:baseFont.pointSize)} ?? baseFont
+            let font=NSFont.systemFont(ofSize:(source == nil ? 13:9.5)*scale,weight:.semibold)
             let layout:WheelLabelLayout.Content
             if let cached=labelLayouts[i] { layout=cached }
             else {
@@ -189,7 +190,7 @@ final class WheelView:NSView {
             }
             WheelLabelLayout.draw(layout,color:foreground)
         }
-        let disc=geometry.disc;NSColor.controlBackgroundColor.setFill();disc.fill()
+        let disc=geometry.disc;NSColor(KumqoPalette.surface).setFill();disc.fill()
         func key(_ setting:String,_ fallback:String)->String { let name=UserDefaults.standard.string(forKey:setting) ?? fallback;return ModifierChord.legacy(name)?.symbols ?? name }
         let emptyTitle=mode == .recipes ? "No recipes for this\n\(key("convertKey","shift")) Convert\n\(key("toolsKey","command")) Tools":mode == .tools ? "No file tools\n\(key("convertKey","shift")) Convert\n\(key("actionsKey","control")) Actions":"No formats\n\(key("toolsKey","command")) Tools\n\(key("actionsKey","control")) Actions"
         let title=selected.flatMap{items.indices.contains($0) ? items[$0].title:nil} ?? (items.isEmpty ? emptyTitle:(centerTitle ?? mode.rawValue.capitalized))

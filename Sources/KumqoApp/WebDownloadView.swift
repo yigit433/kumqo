@@ -104,7 +104,7 @@ struct WebDownloadView:View {
                     WindowDragRegion()
                     HStack(spacing:12) {
                         Image(systemName:"arrow.down.circle.fill").font(.system(size:26)).foregroundStyle(Color.kumqo)
-                        VStack(alignment:.leading,spacing:4) { Text("Download from the web").font(.system(size:21,weight:.bold,design:.rounded));Text("A link. A file. Yours to work with.").font(.caption).foregroundStyle(.secondary) }
+                        VStack(alignment:.leading,spacing:4) { Text("Download from the web").font(.system(size:21,weight:.bold));Text("Paste a link to a video, audio or image.").font(.caption).foregroundStyle(.secondary) }
                         Spacer()
                     }.allowsHitTesting(false)
                 }.frame(height:50)
@@ -121,9 +121,9 @@ struct WebDownloadView:View {
                     }
                     if let info=model.info {
                         HStack(spacing:16) {
-                            Image(systemName:info.kind == .image ? "photo":info.kind == .audio ? "waveform":"play.rectangle").font(.system(size:30)).foregroundStyle(Color.kumqo).frame(width:66,height:66).background(KumqoPalette.sand,in:RoundedRectangle(cornerRadius:17))
+                            Image(systemName:info.kind == .image ? "photo":info.kind == .audio ? "waveform":"play.rectangle").font(.system(size:30)).foregroundStyle(Color.kumqo).frame(width:66,height:66).background(KumqoPalette.peel,in:RoundedRectangle(cornerRadius:10))
                             VStack(alignment:.leading,spacing:6) {
-                                Text(info.title).font(.system(size:16,weight:.semibold,design:.rounded)).lineLimit(3).textSelection(.enabled)
+                                Text(info.title).font(.system(size:16,weight:.semibold)).lineLimit(3).textSelection(.enabled)
                                 Text(details(info)).font(.caption).foregroundStyle(.secondary)
                             };Spacer(minLength:0)
                         }.padding(17).kumqoCard()
@@ -142,7 +142,7 @@ struct WebDownloadView:View {
                                     })) {
                                         HStack(spacing:12) {
                                             AsyncImage(url:photo.url) { image in image.resizable().scaledToFit() } placeholder:{Image(systemName:"photo").foregroundStyle(.secondary)}
-                                                .frame(width:88,height:76).background(KumqoPalette.sand,in:RoundedRectangle(cornerRadius:8))
+                                                .frame(width:88,height:76).background(KumqoPalette.peel,in:RoundedRectangle(cornerRadius:8))
                                             VStack(alignment:.leading,spacing:4) {
                                                 Text("Photo \(photo.id)").font(.callout.weight(.semibold))
                                                 if let width=photo.width,let height=photo.height { Text("\(width) × \(height)").font(.caption).foregroundStyle(.secondary) }
@@ -165,13 +165,13 @@ struct WebDownloadView:View {
                     }
                     HStack(spacing:10) {
                         Image(systemName:"folder").foregroundStyle(.secondary)
-                        VStack(alignment:.leading,spacing:3) { Text("SAVE TO").font(.system(size:9,weight:.bold,design:.rounded)).foregroundStyle(.secondary);Text((model.destination.path as NSString).abbreviatingWithTildeInPath).font(.caption).lineLimit(2).textSelection(.enabled) }
+                        VStack(alignment:.leading,spacing:3) { Text("SAVE TO").font(.system(size:9,weight:.bold)).foregroundStyle(.secondary);Text((model.destination.path as NSString).abbreviatingWithTildeInPath).font(.caption).lineLimit(2).textSelection(.enabled) }
                         Spacer();Button("Change…") { model.chooseDestination() }.disabled(model.downloading)
                     }.padding(15).kumqoCard()
                     if model.downloading {
                         VStack(alignment:.leading,spacing:9) { HStack { LText(state.progressLabel).font(.caption);Spacer();if state.progressIsDeterminate { Text(Int(state.progress*100),format:.percent).font(.caption.monospacedDigit()) } };JobProgressBar(state:state) }
                     }
-                    if !model.completed.isEmpty { Label("Ready on your Mac",systemImage:"checkmark.circle.fill").foregroundStyle(KumqoPalette.forest);Text(model.completed.map(\.lastPathComponent).joined(separator:"\n")).font(.caption).textSelection(.enabled) }
+                    if !model.completed.isEmpty { Label("Ready on your Mac",systemImage:"checkmark.circle.fill").foregroundStyle(KumqoPalette.slate);Text(model.completed.map(\.lastPathComponent).joined(separator:"\n")).font(.caption).textSelection(.enabled) }
                     if let error=model.error { Label { LText(error) } icon:{ Image(systemName:"exclamationmark.circle") }.font(.callout).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true) }
                     if let details=model.errorDetails {
                         DisclosureGroup {

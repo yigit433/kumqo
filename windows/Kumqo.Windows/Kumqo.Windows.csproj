@@ -10,7 +10,6 @@
   <ItemGroup>
     <Resource Include="../../Resources/Brand/KumqoIcon.png" Link="Assets/KumqoIcon.png" />
     <Resource Include="../../Resources/Brand/KumqoMark.png" Link="Assets/KumqoMark.png" />
-    <Resource Include="../../Resources/Brand/KumqoMarkHappy.png" Link="Assets/KumqoMarkHappy.png" />
     <Resource Include="../../Resources/Sounds/WheelSelection.wav" Link="Assets/WheelSelection.wav" />
     <Content Include="../../Resources/PagesInterop.js" Link="PagesInterop.js" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../scripts/pages-windows.js" Link="pages-windows.js" CopyToOutputDirectory="PreserveNewest" />

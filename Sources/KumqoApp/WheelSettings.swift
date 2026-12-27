@@ -34,17 +34,17 @@ struct WheelSettingsView:View {
     private func chord(_ mode:WheelMode)->ModifierChord { ModifierPreferences.chord(for:mode == .convert ? .conversions:mode == .tools ? .tools:mode == .recipes ? .recipes:.actions,defaults:defaults) }
     var body:some View {
         ScrollView { VStack(alignment:.leading,spacing:18) {
-            KumqoPageHeading(eyebrow:"Wheels",title:"Only what you need.",subtitle:"Hide what you never use. The wheels share the space among the rest.").padding(.bottom,4)
+            KumqoPageHeading(title:"Wheels",subtitle:"Hide what you never use. The wheels share the space among the rest.").padding(.bottom,4)
             Picker("Wheels",selection:$mode) { ForEach(WheelMode.allCases,id:\.self) { mode in Text(verbatim:"\(AppLocalization.text(mode.rawValue.capitalized,language:language))  \(chord(mode).symbols)").tag(mode) } }.labelsHidden().pickerStyle(.segmented).fixedSize()
             LText("Opens with \(chord(mode).symbols) \(chord(mode).title) while dragging files.").font(.caption).foregroundStyle(.secondary).padding(.top,-8)
             HStack(alignment:.top,spacing:20) {
                 VStack(alignment:.leading,spacing:14) {
                     ForEach(groups,id:\.0) { group in VStack(alignment:.leading,spacing:6) {
-                        if !group.0.isEmpty { LText(group.0.uppercased()).font(.system(size:9,weight:.bold,design:.rounded)).tracking(1).foregroundStyle(.secondary) }
+                        if !group.0.isEmpty { LText(group.0.uppercased()).font(.system(size:9,weight:.bold)).tracking(1).foregroundStyle(.secondary) }
                         ChipFlow(spacing:6) { ForEach(group.1) { entry in chip(entry) } }
                     } }
                     LText("Click an item to hide or show it.").font(.caption).foregroundStyle(.secondary)
-                    if lastAction { LText("At least one action stays visible.").font(.caption).foregroundStyle(KumqoPalette.goldInk) }
+                    if lastAction { LText("At least one action stays visible.").font(.caption).foregroundStyle(KumqoPalette.accentInk) }
                 }.frame(maxWidth:.infinity,alignment:.leading)
                 VStack(spacing:10) {
                     if mode == .convert { samplePicker(WheelCustomization.convertSamples,$convertSample) }
@@ -60,9 +60,9 @@ struct WheelSettingsView:View {
     private func chip(_ entry:Entry)->some View {
         let shown = !hiddenHere.contains(entry.id)
         return Button { toggle(entry.id) } label:{
-            LText(entry.title).strikethrough(!shown).font(.system(size:11,weight:shown ? .semibold:.medium,design:.rounded))
-                .foregroundStyle(shown ? KumqoPalette.forest:Color.secondary).padding(.horizontal,10).padding(.vertical,5)
-                .background(shown ? KumqoPalette.sage:Color.clear,in:Capsule())
+            LText(entry.title).strikethrough(!shown).font(.system(size:11,weight:shown ? .semibold:.medium))
+                .foregroundStyle(shown ? KumqoPalette.slate:Color.secondary).padding(.horizontal,10).padding(.vertical,5)
+                .background(shown ? KumqoPalette.selection:Color.clear,in:Capsule())
                 .overlay(Capsule().strokeBorder(shown ? Color.clear:Color.secondary.opacity(0.4),style:StrokeStyle(lineWidth:1,dash:[3])))
         }.buttonStyle(.plain).disabled(shown && lastAction).accessibilityAddTraits(shown ? .isSelected:[])
     }

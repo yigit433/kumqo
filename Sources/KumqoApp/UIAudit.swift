@@ -7,7 +7,7 @@ import KumqoUpdates
 struct UIAuditOptions {
     static let scenes=["home.empty","home.selected","library","settings.general","settings.wheels","settings.recipes","settings.formats","settings.updates","wheel.pdf-multiple","wheel.recipes","editor.crop-image","editor.annotate-image","editor.frame-image"]
     var output:URL
-    static let supportedScenes=scenes+["pdf.password"]
+    static let supportedScenes=scenes+["pdf.password","home.recent","settings.about","welcome"]
     var scenes=Self.scenes
     var appearances=["light","dark"]
     var languages=["en","tr"]
@@ -84,13 +84,13 @@ struct UIAuditError:LocalizedError { let message:String;init(_ message:String){s
     private func makeFixtures()throws {
         let directory=FileManager.default.temporaryDirectory.appendingPathComponent("Kumqo-UIAudit-"+UUID().uuidString,isDirectory:true)
         try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true);fixtureRoot=directory
-        let imageURL=directory.appendingPathComponent("İstanbul – uzun dosya adı ve görsel örneği 🍐.png")
+        let imageURL=directory.appendingPathComponent("İstanbul – uzun dosya adı ve görsel örneği 🍊.png")
         let bitmap=NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:640,pixelsHigh:400,bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:640*4,bitsPerPixel:32)!
         NSGraphicsContext.saveGraphicsState();NSGraphicsContext.current=NSGraphicsContext(bitmapImageRep:bitmap)
         NSColor(calibratedRed:0.16,green:0.30,blue:0.21,alpha:1).setFill();NSBezierPath(rect:NSRect(x:0,y:0,width:640,height:400)).fill()
         NSColor(calibratedRed:0.89,green:0.72,blue:0.35,alpha:1).setFill();NSBezierPath(roundedRect:NSRect(x:40,y:50,width:300,height:230),xRadius:24,yRadius:24).fill();NSGraphicsContext.restoreGraphicsState()
         guard let data=bitmap.representation(using:.png,properties:[:])else{throw UIAuditError("Image fixture could not be generated")};try data.write(to:imageURL)
-        let textURL=directory.appendingPathComponent("Türkçe notlar – kaynak dosya.txt");try "Kumqo audit fixture · ıİşğü 🍐\nOriginal files stay intact.".write(to:textURL,atomically:true,encoding:.utf8)
+        let textURL=directory.appendingPathComponent("Türkçe notlar – kaynak dosya.txt");try "Kumqo audit fixture · ıİşğü 🍊\nOriginal files stay intact.".write(to:textURL,atomically:true,encoding:.utf8)
         for number in 1...2 {
             let pdf=PDFDocument();for _ in 0..<2 {guard let page=PDFPage(image:NSImage(data:data)!)else{throw UIAuditError("PDF fixture could not be generated")};pdf.insert(page,at:pdf.pageCount)}
             let path=directory.appendingPathComponent("Örnek belge \(number).pdf");guard pdf.write(to:path)else{throw UIAuditError("PDF fixture could not be saved")};fixtures["pdf\(number)"]=path
@@ -133,9 +133,9 @@ struct UIAuditError:LocalizedError { let message:String;init(_ message:String){s
         let state=AppState(defaults:defaults),recorder=UIAuditLayout(),updater=AppUpdater()
         let image=fixtures["image"]!,text=fixtures["text"]!,pdf=fixtures["pdf1"]!
         if scene=="home.selected" || scene.hasPrefix("editor."){state.inputs=[image]}
-        if scene=="library" {
+        if scene=="library" || scene=="home.recent" {
             state.history=[(image,"Convert to PNG"),(text,"Pasted text"),(pdf,"Merge PDFs"),(fixtures["missing"]!,"Missing original")].enumerated().map { index,item in JobRecord(id:UUID(uuidString:String(format:"00000000-0000-0000-0000-%012d",index+1))!,title:item.1,inputs:[],outputs:[item.0.path],date:Date(timeIntervalSince1970:1_767_225_600)) }
-            state.libraryVisible=true
+            state.libraryVisible=scene=="library"
         }
         let isEditor=scene.hasPrefix("editor.")
         let view:AnyView,size:NSSize
@@ -143,9 +143,10 @@ struct UIAuditError:LocalizedError { let message:String;init(_ message:String){s
         case "pdf.password":
             let model=PDFUnlockModel();_ = try? model.open(fixtures["protected"]!)
             view=AnyView(PDFUnlockView(model:model,busy:false,onUnlock:{}).padding(24).frame(maxWidth:.infinity,maxHeight:.infinity).background(KumqoPalette.canvas).tint(.kumqo).buttonStyle(KumqoButtonStyle(.secondary,compact:true)));size=NSSize(width:480,height:220)
-        case "home.empty","home.selected","library":view=AnyView(HomeView(state:state,updater:updater));size=NSSize(width:700,height:580)
-        case "settings.general","settings.wheels","settings.recipes","settings.formats","settings.updates":
-            let section:SettingsSection=scene=="settings.wheels" ? .wheels:scene=="settings.recipes" ? .recipes:scene=="settings.formats" ? .formats:scene=="settings.updates" ? .updates:.general
+        case "welcome":view=AnyView(WelcomeView(onDone:{},onClose:{},onMinimize:{}));size=NSSize(width:760,height:520)
+        case "home.empty","home.selected","home.recent","library":view=AnyView(HomeView(state:state,updater:updater));size=NSSize(width:700,height:580)
+        case "settings.general","settings.wheels","settings.recipes","settings.formats","settings.updates","settings.about":
+            let section:SettingsSection=scene=="settings.wheels" ? .wheels:scene=="settings.recipes" ? .recipes:scene=="settings.formats" ? .formats:scene=="settings.updates" ? .updates:scene=="settings.about" ? .about:.general
             view=AnyView(SettingsView(updater:updater,initialSection:section,defaults:defaults));size=NSSize(width:790,height:590)
         case "editor.crop-image","editor.annotate-image","editor.frame-image":
             let tool:ToolKind=scene=="editor.crop-image" ? .cropImage:scene=="editor.annotate-image" ? .annotateImage:.frameImage

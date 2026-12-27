@@ -7,7 +7,7 @@ struct EPUBOptionsView:View {
     @State private var layout="reflowable"
     var body:some View {
         VStack(alignment:.leading,spacing:22) {
-            KumqoPageHeading(eyebrow:"PDF → EPUB",title:"A good read, your way.",subtitle:"Choose how your pages make the move.")
+            KumqoPageHeading(title:"PDF → EPUB",subtitle:"Choose how the pages are laid out in the book.")
             VStack(alignment:.leading,spacing:13) {
                 Picker("Layout",selection:$layout) { Text("Flexible, reflowable text").tag("reflowable");Text("Keep the original pages").tag("fixed") }.pickerStyle(.radioGroup)
                 Text(layout=="fixed" ? "Keeps the look and dimensions of each page. Best for visual layouts.":"Text adapts to the reader’s screen and font size. Best for reading.").font(.system(size:12)).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)

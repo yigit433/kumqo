@@ -103,8 +103,8 @@ struct ToolEditor:View {
                 ZStack {
                     WindowDragRegion()
                     HStack(spacing:13) {
-                        Image(systemName:FeatureCatalog.toolSymbols[tool] ?? "slider.horizontal.3").font(.system(size:19,weight:.medium)).foregroundStyle(Color.kumqo).frame(width:44,height:44).background(KumqoPalette.sand,in:RoundedRectangle(cornerRadius:14))
-                        VStack(alignment:.leading,spacing:5) { LText(tool.title).font(.system(size:21,weight:.bold,design:.rounded)).tracking(-0.5);LText(toolHint).font(.system(size:11)).foregroundStyle(.secondary) }
+                        Image(systemName:FeatureCatalog.toolSymbols[tool] ?? "slider.horizontal.3").font(.system(size:19,weight:.medium)).foregroundStyle(Color.kumqo).frame(width:44,height:44).background(KumqoPalette.peel,in:RoundedRectangle(cornerRadius:8))
+                        VStack(alignment:.leading,spacing:5) { LText(tool.title).font(.system(size:21,weight:.bold)).tracking(-0.5);LText(toolHint).font(.system(size:11)).foregroundStyle(.secondary) }
                         Spacer()
                         KumqoPill(title:inputs.count>1 ? "\(inputs.count) files":input?.pathExtension.uppercased() ?? "FILE",symbol:"doc")
                     }.allowsHitTesting(false)
@@ -115,7 +115,7 @@ struct ToolEditor:View {
                 if sideBySide {
                     ScrollView {
                         VStack(alignment:.leading,spacing:18) {
-                            HStack { Label("PREVIEW",systemImage:"viewfinder").font(.system(size:10,weight:.bold,design:.rounded)).tracking(1).foregroundStyle(.secondary);Spacer();if visual { Text("\(Int(imageSize.width)) × \(Int(imageSize.height))").font(.system(size:10,design:.monospaced)).foregroundStyle(.secondary) } }
+                            HStack { Label("PREVIEW",systemImage:"viewfinder").font(.system(size:10,weight:.bold)).tracking(1).foregroundStyle(.secondary);Spacer();if visual { Text("\(Int(imageSize.width)) × \(Int(imageSize.height))").font(.system(size:10,design:.monospaced)).foregroundStyle(.secondary) } }
                             if visual { imagePreview.disabled(isLoading || !readyToApply) }
                             if video || audio { mediaPreview.disabled(isLoading || !readyToApply) }
                             HStack(spacing:6) { Image(systemName:"doc");Text(input?.lastPathComponent ?? "").lineLimit(1) }.font(.system(size:11)).foregroundStyle(.secondary)
@@ -125,7 +125,7 @@ struct ToolEditor:View {
                 }
                 ScrollView {
                     VStack(alignment:.leading,spacing:18) {
-                        Text(verbatim:sideBySide ? L10n.text("MAKE IT YOURS"):inputs.count>1 ? L10n.uppercase("\(inputs.count) files"):input?.lastPathComponent ?? "").font(.system(size:10,weight:.bold,design:.rounded)).tracking(0.8).foregroundStyle(.secondary).lineLimit(2)
+                        Text(verbatim:sideBySide ? L10n.text("OPTIONS"):inputs.count>1 ? L10n.uppercase("\(inputs.count) files"):input?.lastPathComponent ?? "").font(.system(size:10,weight:.bold)).tracking(0.8).foregroundStyle(.secondary).lineLimit(2)
                         if isLoading { ProgressView("Preparing your file…").font(.caption) }
                         if tool == .organizePDF,pdfUnlock.needsPassword { PDFUnlockView(model:pdfUnlock,busy:isLoading || state.working) { loadRevision=UUID() } }
                         controls.disabled(isLoading || !readyToApply)
@@ -170,15 +170,15 @@ struct ToolEditor:View {
     }
     var toolHint:String {
         switch tool {
-        case .cropImage,.cropVideo:return "Keep the good part."
-        case .editImage:return "Little tweaks. A whole new look."
-        case .annotateImage:return "Make your point."
-        case .frameImage:return "Give it a little breathing room."
-        case .compress:return "Make some space. Keep what matters."
+        case .cropImage,.cropVideo:return "Drag the edges to choose what stays."
+        case .editImage:return "Resize, rotate and adjust color."
+        case .annotateImage:return "Draw, write and point things out."
+        case .frameImage:return "Add a background and margins."
+        case .compress:return "Make the file smaller."
         case .removeMetadata:return "Choose what your file shares."
-        case .createCollage:return "Better together."
-        case .trimAudio,.trimVideo:return "Straight to the good stuff."
-        default:return "Fine-tune it. Save a fresh copy."
+        case .createCollage:return "Arrange several images in one."
+        case .trimAudio,.trimVideo:return "Set where it starts and ends."
+        default:return "Your changes are saved to a new copy."
         }
     }
     var primaryTitle:String {

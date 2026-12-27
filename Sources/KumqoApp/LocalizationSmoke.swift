@@ -51,7 +51,7 @@ import KumqoUpdates
             try texts(root).joined(separator:"\n").write(to:output.appendingPathComponent("accessibility.txt"),atomically:true,encoding:.utf8)
             throw NSError(domain:"Kumqo Language QA",code:3,userInfo:[NSLocalizedDescriptionKey:"Language picker or draft field not accessible"])
         }
-        let raw="Home Library · Türkçe ıİşğü 🍐 {0}"
+        let raw="Home Library · Türkçe ıİşğü 🍊 {0}"
         try check(AXUIElementSetAttributeValue(draft,kAXValueAttribute as CFString,raw as CFString) == .success,"Draft edited through Accessibility")
         try check(texts(root).contains("Language"),"English UI is the existing default")
         try check(AXUIElementPerformAction(picker,kAXPressAction as CFString) == .success,"Real language picker opens")

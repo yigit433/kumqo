@@ -12,14 +12,14 @@ import KumqoCore
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    KumqoPageHeading(eyebrow: "FIRST-TIME SETUP", title: "A few tools. More possibilities.", subtitle: "One download per tool group. No account or GitHub token.")
+                    KumqoPageHeading(title: "Set up tools", subtitle: "One download per tool group. No account or GitHub token.")
                     group("Media tools", symbol: "film", ready: model.status.mediaReady,
                           detail: "FFmpeg, ffprobe, yt-dlp and Deno enable media conversion, previews and web downloads. Approximately 180 MB. FFmpeg and yt-dlp use GPL licenses; Deno uses MIT.",
                           button: "Download media tools", id: "SetupMedia", action: { model.install(.media) })
                     group("Office tools", symbol: "doc.text", ready: model.status.officeReady,
                           detail: "LibreOffice 26.8.1 enables Office document conversions. A 285 MB download; about 1 GB installed. MPL 2.0 and its included third-party licenses.",
                           button: "Download office tools", id: "SetupOffice", action: { model.install(.office) })
-                    Link("Upstream versions, licenses and source links", destination: URL(string: "https://github.com/orkunisitmak/nashi-app/blob/main/docs/dependencies.md")!).font(.callout)
+                    if let notices = Bundle.main.url(forResource: "THIRD-PARTY-NOTICES", withExtension: "txt") { Button("Upstream versions, licenses and source links") { NSWorkspace.shared.open(notices) }.buttonStyle(.link).font(.callout) }
                 }.padding(28)
             }
             Divider()
@@ -58,7 +58,7 @@ import KumqoCore
                 LText(detail).font(.callout).foregroundStyle(.secondary)
                 if ready {
                     Label("Already available on your computer", systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(KumqoPalette.forest).accessibilityIdentifier(id + "Ready")
+                        .foregroundStyle(KumqoPalette.slate).accessibilityIdentifier(id + "Ready")
                 } else {
                     Button(action: action) { LText(button) }.disabled(model.working).accessibilityIdentifier(id)
                 }

@@ -11,16 +11,16 @@ struct UpdateBanner:View {
     let version:String
     var body:some View {
         HStack(spacing:13) {
-            Image(systemName:"arrow.down.circle.fill").font(.system(size:27)).foregroundStyle(KumqoPalette.forest)
+            Image(systemName:"arrow.down.circle.fill").font(.system(size:27)).foregroundStyle(KumqoPalette.slate)
             VStack(alignment:.leading,spacing:4) {
-                Text("A fresh Kumqo is ready.").font(.system(size:13,weight:.bold,design:.rounded))
+                Text("A new version is available.").font(.system(size:13,weight:.bold))
                 Text(updater.waitingForCurrentTask ? "Your task will finish before Kumqo restarts.":"Version \(version) · Install when you’re ready.").font(.caption).foregroundStyle(.secondary)
             }
             Spacer(minLength:12)
             Button("Update…") { updater.checkForUpdates() }
                 .buttonStyle(KumqoButtonStyle(.secondary,compact:true))
                 .disabled(!updater.canCheckForUpdates || updater.isBusy || updater.waitingForCurrentTask)
-        }.padding(17).background(KumqoPalette.sage,in:RoundedRectangle(cornerRadius:18))
+        }.padding(17).background(KumqoPalette.selection,in:RoundedRectangle(cornerRadius:10))
         .accessibilityElement(children:.contain)
     }
 }
@@ -33,18 +33,18 @@ struct UpdateSettingsView:View {
     var body:some View {
         ScrollView {
             VStack(alignment:.leading,spacing:22) {
-                KumqoPageHeading(eyebrow:"Updates",title:"Always a little fresher.",subtitle:"New features and small improvements, delivered right here.")
+                KumqoPageHeading(title:"Updates",subtitle:"New features and small improvements, delivered right here.")
                 HStack(spacing:17) {
-                    KumqoMark(size:62,happy:updater.availableVersion != nil)
+                    KumqoMark(size:62)
                     VStack(alignment:.leading,spacing:6) {
-                        Text("Kumqo \(version)").font(.system(size:21,weight:.bold,design:.rounded))
+                        Text("Kumqo \(version)").font(.system(size:21,weight:.bold))
                         Text("Build \(build)").font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
-                    if updater.availableVersion != nil { KumqoPill(title:"Update ready",symbol:"sparkle",color:KumqoPalette.forest) }
+                    if updater.availableVersion != nil { KumqoPill(title:"Update ready",symbol:"sparkle",color:KumqoPalette.slate) }
                 }.padding(22).kumqoCard()
                 HStack(spacing:12) {
-                    Image(systemName:"externaldrive.badge.person.crop").foregroundStyle(KumqoPalette.forest)
+                    Image(systemName:"externaldrive.badge.person.crop").foregroundStyle(KumqoPalette.slate)
                     VStack(alignment:.leading,spacing:4) {
                         Group { if let slug=updater.repository?.slug ?? updater.officialRepository?.slug { Text(verbatim:slug) } else { LText("GitHub release connection") } }.font(.headline)
                         Text(updater.repository == nil ? (updater.officialRepository == nil ? "Connect a private or public updates repository.":"Official public releases · No account or token needed"):updater.requiresToken ? "Private repository · Token saved in Keychain":"Public repository · No token needed")
@@ -111,12 +111,12 @@ struct UpdateConnectionView:View {
     var body:some View {
         ScrollView {
             VStack(alignment:.leading,spacing:20) {
-                KumqoPageHeading(eyebrow:"Update connection",title:"Fresh versions, one click away.",subtitle:"Connect your GitHub releases once. Kumqo handles the next update checks.")
+                KumqoPageHeading(title:"Update connection",subtitle:"Connect your GitHub releases once. Kumqo handles the next update checks.")
                 Text("Kumqo \(Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "Development") · Build \(Bundle.main.object(forInfoDictionaryKey:"CFBundleVersion") as? String ?? "—")")
                     .font(.caption).foregroundStyle(.secondary)
                 if let connected=updater.repository {
                     Label("Connected to \(connected.slug)",systemImage:"checkmark.circle.fill")
-                        .font(.system(size:13,weight:.semibold)).foregroundStyle(KumqoPalette.forest)
+                        .font(.system(size:13,weight:.semibold)).foregroundStyle(KumqoPalette.slate)
                 }
                 VStack(alignment:.leading,spacing:14) {
                     Text("GitHub repository").font(.headline)
@@ -142,7 +142,7 @@ struct UpdateConnectionView:View {
                     }
                 }.padding(20).kumqoCard().disabled(!updater.canChangeConnection)
                 if let message {
-                    Label { LText(message) } icon:{ Image(systemName:"checkmark.circle") }.font(.system(size:12)).foregroundStyle(KumqoPalette.forest).fixedSize(horizontal:false,vertical:true)
+                    Label { LText(message) } icon:{ Image(systemName:"checkmark.circle") }.font(.system(size:12)).foregroundStyle(KumqoPalette.slate).fixedSize(horizontal:false,vertical:true)
                 }
                 if let error {
                     Label(error,systemImage:"exclamationmark.circle").font(.system(size:12)).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)

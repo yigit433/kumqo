@@ -9,7 +9,7 @@ struct SuccessNotice {
     var detailIsFileName=false
 
     static func filesReady(_ files:[URL])->SuccessNotice {
-        SuccessNotice(title:files.isEmpty ? "Nicely done.":"Nicely done. \(files.count) file\(files.count == 1 ? " is":"s are") ready.",
+        SuccessNotice(title:files.isEmpty ? "Done.":"Done. \(files.count) file\(files.count == 1 ? " is":"s are") ready.",
                       detail:files.first?.lastPathComponent ?? "Your task is complete.",files:files,detailIsFileName:!files.isEmpty)
     }
     static func action(_ title:String,files:[URL])->SuccessNotice {
@@ -85,7 +85,7 @@ private struct SuccessToastView:View {
         HStack(spacing:13) {
             KumqoCheck()
             VStack(alignment:.leading,spacing:5) {
-                LText(notice.title).font(.system(size:13,weight:.semibold,design:.rounded)).lineLimit(2)
+                LText(notice.title).font(.system(size:13,weight:.semibold)).lineLimit(2)
                 Group { if notice.detailIsFileName { Text(notice.detail) } else { LText(notice.detail) } }.font(.system(size:11)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
             }.frame(maxWidth:.infinity,alignment:.leading)
             if !notice.files.isEmpty {
@@ -93,7 +93,7 @@ private struct SuccessToastView:View {
                     .buttonStyle(KumqoButtonStyle(.secondary,compact:true))
             }
         }.padding(.horizontal,18).frame(maxWidth:.infinity,maxHeight:.infinity)
-            .background(KumqoPalette.sage.opacity(0.6)).background(KumqoPalette.canvas)
-            .clipShape(RoundedRectangle(cornerRadius:22,style:.continuous))
+            .background(KumqoPalette.selection.opacity(0.6)).background(KumqoPalette.canvas)
+            .clipShape(RoundedRectangle(cornerRadius:10,style:.continuous))
     }
 }

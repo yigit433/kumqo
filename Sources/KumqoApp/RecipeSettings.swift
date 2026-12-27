@@ -47,14 +47,14 @@ struct RecipeSettingsView:View {
     }
     @ViewBuilder private func section(_ title:String,_ recipes:[Recipe])->some View {
         VStack(alignment:.leading,spacing:4) {
-            LText(title.uppercased()).font(.system(size:9,weight:.bold,design:.rounded)).tracking(1).foregroundStyle(.secondary).padding(.leading,8)
+            LText(title.uppercased()).font(.system(size:9,weight:.bold)).tracking(1).foregroundStyle(.secondary).padding(.leading,8)
             ForEach(recipes) { item in
                 Button { selected=item.id } label:{
                     HStack(spacing:8) { Image(systemName:item.symbol).frame(width:16);RecipeName(item).lineLimit(1);Spacer(minLength:0) }
-                        .font(.system(size:12,weight:selected==item.id ? .semibold:.medium,design:.rounded))
-                        .foregroundStyle(selected==item.id ? KumqoPalette.forest:Color.secondary)
+                        .font(.system(size:12,weight:selected==item.id ? .semibold:.medium))
+                        .foregroundStyle(selected==item.id ? KumqoPalette.slate:Color.secondary)
                         .padding(.horizontal,8).padding(.vertical,8)
-                        .background(selected==item.id ? KumqoPalette.sage:Color.clear,in:RoundedRectangle(cornerRadius:10)).contentShape(Rectangle())
+                        .background(selected==item.id ? KumqoPalette.selection:Color.clear,in:RoundedRectangle(cornerRadius:6)).contentShape(Rectangle())
                 }.buttonStyle(.plain).accessibilityAddTraits(selected==item.id ? .isSelected:[])
             }
         }
@@ -75,7 +75,7 @@ private struct RecipeEditor:View {
     private var locked:Bool { recipe.isBuiltIn }
     var body:some View {
         VStack(alignment:.leading,spacing:18) {
-            KumqoPageHeading(eyebrow:"Recipes",title:"Many steps, one drop.",subtitle:"A recipe runs its steps in order and saves one finished file beside the original.")
+            KumqoPageHeading(title:"Recipes",subtitle:"A recipe runs its steps in order and saves one finished file beside the original.")
             if locked { LText("Built-in recipes stay as they are. Duplicate one to make it yours.").font(.caption).foregroundStyle(.secondary) }
             else { TextField("Recipe name",text:Binding(get:{recipe.name},set:{ value in change{$0.name=value} })).textFieldStyle(.roundedBorder) }
             VStack(alignment:.leading,spacing:8) {
@@ -102,9 +102,9 @@ private struct RecipeEditor:View {
     private func row(_ index:Int,_ step:RecipeStep)->some View {
         let kind=RecipeStepKind(step)
         return HStack(spacing:7) {
-            Text(verbatim:"\(index+1)").font(.system(size:11,weight:.bold,design:.rounded)).foregroundStyle(KumqoPalette.goldInk).frame(width:14)
-            Image(systemName:kind.symbol).foregroundStyle(KumqoPalette.forest).frame(width:20)
-            LText(kind.rawValue).font(.system(size:12,weight:.semibold,design:.rounded)).lineLimit(2).fixedSize(horizontal:false,vertical:true)
+            Text(verbatim:"\(index+1)").font(.system(size:11,weight:.bold)).foregroundStyle(KumqoPalette.accentInk).frame(width:14)
+            Image(systemName:kind.symbol).foregroundStyle(KumqoPalette.slate).frame(width:20)
+            LText(kind.rawValue).font(.system(size:12,weight:.semibold)).lineLimit(2).fixedSize(horizontal:false,vertical:true)
             Spacer(minLength:4)
             value(index,step).disabled(locked)
             if !locked {

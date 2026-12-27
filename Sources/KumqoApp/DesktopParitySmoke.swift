@@ -31,7 +31,7 @@ import KumqoUpdates
         let w=NSWindow(contentRect:NSRect(x:100,y:100,width:820,height:780),styleMask:[.titled,.closable,.resizable],backing:.buffered,defer:false);w.title="Kumqo Desktop QA";w.isReleasedWhenClosed=false;window=w
         w.contentView=NSHostingView(rootView:HomeView(state:state,updater:AppUpdater()).kumqoLanguage());monitor=NSEvent.addLocalMonitorForEvents(matching:.keyDown){[weak self] event in guard let self,event.window===w,w.isKeyWindow else{return event};return state.handleHomeKey(event,window:w,pasteboard:self.board) ? nil:event}
         w.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true);await pause()
-        let unicode="Kumqo clipboard · Türkçe ıİşğü 🍐\r\nSecond line"
+        let unicode="Kumqo clipboard · Türkçe ıİşğü 🍊\r\nSecond line"
         board.setString(unicode,forType:.string);try await key(9,flags:.maskCommand,in:w)
         try check(state.inputs.count==1 && (try? String(contentsOf:state.inputs[0],encoding:.utf8))==unicode,"Native Command+V keeps Unicode and line breaks")
         let text=state.inputs[0];try check(AppState(defaults:defaults).history.count==1,"Pasted text survives Library reload")

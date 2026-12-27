@@ -65,17 +65,17 @@ struct QRCodeReaderView:View {
         VStack(spacing:0) {
             HStack(spacing:13) {
                 WindowCloseButton().frame(width:26,height:26)
-                ZStack { WindowDragRegion();HStack(spacing:12) { Image(systemName:"qrcode.viewfinder").font(.system(size:23)).foregroundStyle(Color.kumqo);VStack(alignment:.leading,spacing:4) { Text("Read QR Codes").font(.system(size:21,weight:.bold,design:.rounded));Text("A little code, decoded.").font(.system(size:11)).foregroundStyle(.secondary) };Spacer() }.allowsHitTesting(false) }
+                ZStack { WindowDragRegion();HStack(spacing:12) { Image(systemName:"qrcode.viewfinder").font(.system(size:23)).foregroundStyle(Color.kumqo);VStack(alignment:.leading,spacing:4) { Text("Read QR Codes").font(.system(size:21,weight:.bold));Text("Reads every code in the image.").font(.system(size:11)).foregroundStyle(.secondary) };Spacer() }.allowsHitTesting(false) }
             }.padding(20)
             Divider()
             if model.busy {
                 // The engine's page progress ("scan.pdf, page 3") is app copy; a bare file name stays verbatim.
-                HStack(spacing:12) { ProgressView().controlSize(.small);VStack(alignment:.leading,spacing:4) { Text("Looking for little squares…").font(.system(size:12,weight:.semibold,design:.rounded));Group { if model.label.range(of:#", page [0-9]+$"#,options:.regularExpression) != nil { LText(model.label) } else { Text(model.label) } }.font(.caption).foregroundStyle(.secondary).lineLimit(1) };Spacer();Button("Cancel") { model.token.cancel() }.buttonStyle(KumqoButtonStyle(.secondary,compact:true)) }.padding(20)
+                HStack(spacing:12) { ProgressView().controlSize(.small);VStack(alignment:.leading,spacing:4) { Text("Looking for QR codes…").font(.system(size:12,weight:.semibold));Group { if model.label.range(of:#", page [0-9]+$"#,options:.regularExpression) != nil { LText(model.label) } else { Text(model.label) } }.font(.caption).foregroundStyle(.secondary).lineLimit(1) };Spacer();Button("Cancel") { model.token.cancel() }.buttonStyle(KumqoButtonStyle(.secondary,compact:true)) }.padding(20)
             }
             ScrollView {
                 VStack(alignment:.leading,spacing:14) {
                     if model.report.foundNothing,!model.busy {
-                        VStack(spacing:13) { Image(systemName:"qrcode.viewfinder").font(.system(size:44,weight:.light)).foregroundStyle(KumqoPalette.forest);Text("No QR codes this time.").font(.system(size:19,weight:.bold,design:.rounded));Text("Try a clearer image or another PDF.").font(.system(size:12)).foregroundStyle(.secondary) }.frame(maxWidth:.infinity).padding(.vertical,45)
+                        VStack(spacing:13) { Image(systemName:"qrcode.viewfinder").font(.system(size:44,weight:.light)).foregroundStyle(KumqoPalette.slate);Text("No QR codes this time.").font(.system(size:19,weight:.bold));Text("Try a clearer image or another PDF.").font(.system(size:12)).foregroundStyle(.secondary) }.frame(maxWidth:.infinity).padding(.vertical,45)
                     }
                     ForEach(model.report.results) { result in
                         VStack(alignment:.leading,spacing:14) {

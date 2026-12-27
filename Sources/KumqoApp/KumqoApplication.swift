@@ -239,7 +239,7 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
     @objc func showHome() {
         state.libraryVisible=false
         progressToast.dismiss()
-        if home == nil { home=makeWindow(title:"Kumqo",size:NSSize(width:820,height:780),view:HomeView(state:state,updater:updater)) }
+        if home == nil { home=makeWindow(title:"Kumqo",size:NSSize(width:880,height:640),view:HomeView(state:state,updater:updater)) }
         home?.contentMinSize=NSSize(width:700,height:580)
         home?.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
         if !toolSetupOffered, Bundle.main.object(forInfoDictionaryKey:"KumqoExternalTools") as? Bool == true, !ExternalToolSetup.status.ready {
@@ -374,7 +374,7 @@ enum StatusMenuItem:String,CaseIterable,Identifiable {
     func makeToolWindow<V:View>(title:String,size:NSSize,view:V)->NSWindow {
         let window=ToolPanel(contentRect:NSRect(origin:.zero,size:size),styleMask:[.borderless,.closable,.resizable],backing:.buffered,defer:false)
         L10n.windowTitle(window,source:title);window.isReleasedWhenClosed=false;window.isOpaque=false;window.backgroundColor = .clear;window.hasShadow=true;window.isMovableByWindowBackground=false;window.hidesOnDeactivate=false
-        let hosting=NSHostingView(rootView:view.tint(Color.kumqo).kumqoLanguage());hosting.wantsLayer=true;hosting.layer?.cornerRadius=24;hosting.layer?.masksToBounds=true;window.contentView=hosting;window.center();fitToScreen(window);return window
+        let hosting=NSHostingView(rootView:view.tint(Color.kumqo).kumqoLanguage());hosting.wantsLayer=true;hosting.layer?.cornerRadius=12;hosting.layer?.masksToBounds=true;window.contentView=hosting;window.center();fitToScreen(window);return window
     }
     private func fitToScreen(_ window:NSWindow) {
         guard let visible=(window.screen ?? NSScreen.main)?.visibleFrame.insetBy(dx:16,dy:16) else { return }
