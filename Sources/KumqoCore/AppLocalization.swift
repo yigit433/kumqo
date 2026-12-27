@@ -18,8 +18,7 @@ public enum AppLocalization {
         }
     }
     private static func loadCatalog(_ name:String) -> [String:String] {
-        guard let url = Bundle.module.url(forResource: name, withExtension: "json", subdirectory: "Resources"),
-              let data = try? Data(contentsOf: url),
+        guard let data = CoreResources.json(name),
               let values = try? JSONDecoder().decode([String:String].self, from: data) else { return [:] }
         return values
     }
@@ -35,8 +34,7 @@ public enum AppLocalization {
     }
     /// Product and key names that keep Latin capitals in Turkish upper case (SHIFT, not SHİFT).
     public static let latinWords: Set<String> = {
-        guard let url = Bundle.module.url(forResource: "LatinWords", withExtension: "json", subdirectory: "Resources"),
-              let data = try? Data(contentsOf: url),
+        guard let data = CoreResources.json("LatinWords"),
               let words = try? JSONDecoder().decode([String].self, from: data) else { return [] }
         return Set(words)
     }()
