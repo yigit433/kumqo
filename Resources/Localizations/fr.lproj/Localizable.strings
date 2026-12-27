@@ -981,6 +981,7 @@
 "DROP FILES HERE" = "DÉPOSEZ DES FICHIERS ICI";
 "DROP FILES HERE · SPACE FOR QUICK LOOK" = "DÉPOSEZ DES FICHIERS ICI · ESPACE POUR LE COUP D’ŒIL";
 "DROP FILES OR FOLDERS HERE" = "DÉPOSEZ DES FICHIERS OU DES DOSSIERS ICI";
+"DROP HERE" = "DÉPOSER ICI";
 "DROP IT ON THE WHEEL, OR START FROM HERE." = "DÉPOSEZ-LE SUR LA ROUE OU COMMENCEZ ICI.";
 "DROP SOMETHING GOOD." = "DÉPOSEZ QUELQUE CHOSE DE BIEN.";
 "DUPLICATE" = "DUPLIQUER";
@@ -1091,6 +1092,7 @@
 "Drop files here" = "Déposez des fichiers ici";
 "Drop files here · Space for Quick Look" = "Déposez des fichiers ici · Espace pour le coup d’œil";
 "Drop files or folders here" = "Déposez des fichiers ou des dossiers ici";
+"Drop here" = "Déposer ici";
 "Drop it on the wheel, or start from here." = "Déposez-le sur la roue ou commencez ici.";
 "Drop something good." = "Déposez quelque chose de bien.";
 "Duplicate" = "Dupliquer";
@@ -1841,6 +1843,8 @@
 "OPEN LOGIN ITEMS" = "OUVRIR LES ÉLÉMENTS D’OUVERTURE";
 "OPEN PERMISSION SETTINGS…" = "OUVRIR LES RÉGLAGES D’AUTORISATION…";
 "OPEN WHEEL" = "OUVRIR LA ROUE";
+"OPEN WHEEL FOR THESE FILES" = "OUVRIR LA ROUE POUR CES FICHIERS";
+"OPEN WHEEL…" = "OUVRIR LA ROUE…";
 "OPTIONAL. YOU CAN CHANGE THIS IN SETTINGS." = "FACULTATIF. VOUS POUVEZ LE MODIFIER DANS LES RÉGLAGES.";
 "OPTIONS" = "OPTIONS";
 "ORGANIZE PDF" = "ORGANISER UN PDF";
@@ -1883,10 +1887,12 @@
 "Open" = "Ouvrir";
 "Open Kumqo" = "Ouvrir Kumqo";
 "Open Login Items" = "Ouvrir les éléments d’ouverture";
+"Open Wheel…" = "Ouvrir la roue…";
 "Open in Terminal" = "Ouvrir dans Terminal";
 "Open link" = "Ouvrir le lien";
 "Open permission settings…" = "Ouvrir les réglages d’autorisation…";
 "Open wheel" = "Ouvrir la roue";
+"Open wheel for these files" = "Ouvrir la roue pour ces fichiers";
 "Opened in %@." = "Ouvert dans %@.";
 "Opened in %lld." = "Ouvert dans %lld.";
 "Opens with %@ while dragging files." = "S’ouvre avec %@ pendant le glissement de fichiers.";
@@ -2389,6 +2395,7 @@
 "SHADOW OPACITY" = "OPACITÉ DE L’OMBRE";
 "SHADOW RADIUS" = "RAYON DE L’OMBRE";
 "SHADOWS" = "OMBRES";
+"SHAKE FILES WHILE DRAGGING TO CALL FLOAT" = "SECOUER LES FICHIERS EN LES GLISSANT POUR APPELER FLOAT";
 "SHARE" = "PARTAGER";
 "SHARED WITH AIRDROP." = "PARTAGÉ VIA AIRDROP.";
 "SHARE…" = "PARTAGER…";
@@ -2573,6 +2580,7 @@
 "Shadow opacity" = "Opacité de l’ombre";
 "Shadow radius" = "Rayon de l’ombre";
 "Shadows" = "Ombres";
+"Shake files while dragging to call Float" = "Secouer les fichiers en les glissant pour appeler Float";
 "Share" = "Partager";
 "Shared with AirDrop." = "Partagé via AirDrop.";
 "Share…" = "Partager…";

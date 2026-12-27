@@ -5,6 +5,8 @@ Float keeps references to files and folders in a small floating stack. It does n
 - The stack starts compact, with the latest three file thumbnails and an item count.
 - Hover for 200 ms, or click the stack/count, to open a narrow vertical shelf. Leaving it for 650 ms folds it away. A menu or active drag keeps it open.
 - Drag the file artwork to carry every file in the stack. Drag the wire paperclip, or the shelf's empty header, to move Float.
+- Shake the pointer while dragging files to call Float (macOS): an open Float moves beside the pointer, otherwise an empty one appears and leaves again if nothing is dropped. Settings can turn this off.
+- The wheel button or Command+K opens the wheel for the selected files, or all of them (macOS). Finished files take their originals' place in Float; the originals stay on disk.
 - Drop files onto the compact stack or expanded shelf to add them. Existing paths are kept once.
 - Each shelf item supports normal multi-selection and dragging selected files into other apps. The destination controls the copy/move operation.
 - The options menu retains icon/list views, adding files, preview, reveal, sharing, copying, removing references and attachment to any screen edge. Near-edge moves also snap. At the top edge, the collapsed stack leaves a small count tab visible; hover or click reveals it.
@@ -18,6 +20,7 @@ Float keeps references to files and folders in a small floating stack. It does n
 | Add clipboard files | Command+V | Ctrl+V |
 | Preview | Space | Space |
 | Open | Return / Command+O / double-click | Enter / Ctrl+O / double-click |
+| Open the wheel | Command+K | – |
 | Reveal | Command+R | Ctrl+R |
 | Remove selected references | Delete | Delete |
 | Clear selection, then collapse | Escape, Escape | Escape, Escape |

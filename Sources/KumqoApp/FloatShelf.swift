@@ -9,6 +9,10 @@ enum FloatShelfViewMode:Int { case icons,list }
 
 @MainActor final class FloatShelfController:NSWindowController,NSWindowDelegate,NSCollectionViewDataSource,NSCollectionViewDelegate,@preconcurrency QLPreviewPanelDataSource,@preconcurrency QLPreviewPanelDelegate,NSMenuItemValidation,NSMenuDelegate {
     var onClose:(()->Void)?
+    /// Opens the wheel for these files; its results come back through `replace`.
+    var onOpenWheel:(([URL],NSPoint)->Void)?
+    /// True while files are being carried out of this shelf.
+    var isCarrying:Bool { !draggedIDs.isEmpty }
     private(set) var isExpanded=false
     private(set) var viewMode:FloatShelfViewMode = .icons
     private(set) var attachedEdge:FloatShelfEdge?
@@ -24,6 +28,7 @@ enum FloatShelfViewMode:Int { case icons,list }
     private let statusLabel=NSTextField(labelWithString:"")
     private let collapseButton=NSButton()
     private let pinButton=NSButton()
+    private let wheelButton=NSButton()
     private let carryGrip=ShelfCarryGrip()
     private let glass=ShelfBackdrop()
     private var hoverTask:Task<Void,Never>?
@@ -37,6 +42,7 @@ enum FloatShelfViewMode:Int { case icons,list }
     private var typeBuffer=""
     private var lastTypeTime:TimeInterval=0
     private var isClosed=false
+    private var isTargeted=false { didSet { if oldValue != isTargeted { updatePresentation() } } }
     private var draggedIDs:Set<UUID>=[]
     private var languageObserver:NSObjectProtocol?
     private var selectedIndices:[Int] { collection.selectionIndexPaths.map(\.item).filter{items.indices.contains($0)}.sorted() }
@@ -50,8 +56,7 @@ enum FloatShelfViewMode:Int { case icons,list }
         panel.collectionBehavior=[.canJoinAllSpaces,.fullScreenAuxiliary];panel.isReleasedWhenClosed=false;panel.isOpaque=false;panel.backgroundColor = .clear;panel.hasShadow=false;panel.minSize=NSSize(width:112,height:136)
         panel.delegate=self;panel.contentView=surface
         buildContent();append(urls)
-        let pointer=NSEvent.mouseLocation,visible=(NSScreen.screens.first{$0.frame.contains(pointer)} ?? NSScreen.main)?.visibleFrame ?? .zero
-        panel.setFrameOrigin(NSPoint(x:max(visible.minX,min(visible.maxX-112,pointer.x+24)),y:max(visible.minY,min(visible.maxY-136,pointer.y-68))))
+        place(near:NSEvent.mouseLocation)
         panel.onKey={ [weak self] in self?.handleKey($0) ?? false }
         languageObserver=NotificationCenter.default.addObserver(forName:.kumqoLanguageChanged,object:nil,queue:.main){ [weak self] _ in Task { @MainActor in self?.updateLabels() } }
     }
@@ -61,6 +66,25 @@ enum FloatShelfViewMode:Int { case icons,list }
         super.showWindow(sender);window?.makeKeyAndOrderFront(sender);window?.makeFirstResponder(isExpanded ? collection:carryGrip)
     }
 
+    /// Puts the shelf beside the pointer, never under it, on the pointer's screen.
+    func place(near pointer:NSPoint) {
+        guard let window else { return }
+        attachedEdge=nil;(window as? ShelfPanel)?.allowsTucking=false
+        let visible=(NSScreen.screens.first{$0.frame.contains(pointer)} ?? NSScreen.main)?.visibleFrame ?? .zero,size=window.frame.size
+        let right=pointer.x+24,x=right+size.width<=visible.maxX ? right:pointer.x-24-size.width
+        let origin=NSPoint(x:max(visible.minX,min(visible.maxX-size.width,x)),y:max(visible.minY,min(visible.maxY-size.height,pointer.y-size.height/2)))
+        setFrame(NSRect(origin:origin,size:size),animate:false);updateLabels()
+    }
+    /// Swaps references for the files made from them, in place. The originals stay on disk.
+    /// Returns false when the shelf was closed meanwhile.
+    @discardableResult func replace(_ sources:[URL],with results:[URL])->Bool {
+        guard !isClosed,!results.isEmpty else { return false }
+        let old=Set(sources.flatMap(Self.pathKeys)),index=items.firstIndex{!old.isDisjoint(with:Self.pathKeys($0.url))} ?? items.count
+        for item in items where !old.isDisjoint(with:Self.pathKeys(item.url)) { item.releaseScope() }
+        items.removeAll{!old.isDisjoint(with:Self.pathKeys($0.url))}
+        let tail=Array(items[min(index,items.count)...]).map(\.url)
+        items.removeLast(tail.count);append(results+tail);return true
+    }
     func append(_ urls:[URL]) {
         let previousSelection=Set(selectedIndices.map{items[$0].id})
         var present=Set(items.flatMap{Self.pathKeys($0.url)})
@@ -100,6 +124,7 @@ enum FloatShelfViewMode:Int { case icons,list }
         glass.wantsLayer=true;glass.layer?.cornerRadius=24;glass.layer?.masksToBounds=true
         glass.autoresizingMask=[.width,.height];surface.addSubview(glass)
         surface.onFilesDropped={ [weak self] urls in self?.append(urls) }
+        surface.onTargeted={ [weak self] in self?.isTargeted=$0 }
         surface.onHover={ [weak self] inside in self?.scheduleHover(inside) }
         header.onMoving={ [weak self] active in self?.interacting=active;self?.hoverTask?.cancel() }
         header.onMoveEnded={ [weak self] in self?.snapAfterMove();self?.scheduleHover(false) }
@@ -108,7 +133,10 @@ enum FloatShelfViewMode:Int { case icons,list }
         pinButton.image=NSImage(systemSymbolName:"ellipsis.circle",accessibilityDescription:L10n.text("Float options"))
         pinButton.bezelStyle = .inline;pinButton.isBordered=false;pinButton.target=self;pinButton.action=#selector(showOptions)
         pinButton.toolTip=L10n.text("Float options");pinButton.setAccessibilityIdentifier("float.options")
-        for control in [close,pinButton] { control.translatesAutoresizingMaskIntoConstraints=false;header.addSubview(control) }
+        wheelButton.image=NSImage(systemSymbolName:"circle.hexagongrid",accessibilityDescription:nil)
+        wheelButton.bezelStyle = .inline;wheelButton.isBordered=false;wheelButton.target=self;wheelButton.action=#selector(openWheel)
+        wheelButton.setAccessibilityIdentifier("float.wheel")
+        for control in [close,pinButton,wheelButton] { control.translatesAutoresizingMaskIntoConstraints=false;header.addSubview(control) }
         carryGrip.urls={ [weak self] in self?.urls ?? [] }
         carryGrip.contextMenu={ [weak self] in self?.makeContextMenu() }
         carryGrip.onClick={ [weak self] in self?.toggleExpanded() }
@@ -124,6 +152,7 @@ enum FloatShelfViewMode:Int { case icons,list }
         NSLayoutConstraint.activate([
             close.leadingAnchor.constraint(equalTo:header.leadingAnchor,constant:9),close.topAnchor.constraint(equalTo:header.topAnchor,constant:9),
             pinButton.trailingAnchor.constraint(equalTo:header.trailingAnchor,constant:-9),pinButton.topAnchor.constraint(equalTo:header.topAnchor,constant:9),
+            wheelButton.centerXAnchor.constraint(equalTo:pinButton.centerXAnchor),wheelButton.topAnchor.constraint(equalTo:pinButton.bottomAnchor,constant:8),
             carryGrip.centerXAnchor.constraint(equalTo:header.centerXAnchor),carryGrip.topAnchor.constraint(equalTo:header.topAnchor,constant:8),carryGrip.widthAnchor.constraint(equalToConstant:100),carryGrip.heightAnchor.constraint(equalToConstant:100),
             collapseButton.centerXAnchor.constraint(equalTo:header.centerXAnchor),collapseButton.topAnchor.constraint(equalTo:carryGrip.bottomAnchor,constant:2),collapseButton.widthAnchor.constraint(equalToConstant:104),collapseButton.heightAnchor.constraint(equalToConstant:24)
         ])
@@ -150,12 +179,15 @@ enum FloatShelfViewMode:Int { case icons,list }
         updatePresentation()
     }
     private func updatePresentation() {
-        glass.isHidden = !isExpanded;glass.frame=surface.bounds
+        // An empty stack is only a drop target, so it shows its whole area.
+        glass.isHidden = !isExpanded && !items.isEmpty && !isTargeted;glass.frame=surface.bounds
+        glass.layer?.borderWidth=isTargeted ? 2:0;glass.layer?.borderColor=KumqoPalette.accent.cgColor
+        wheelButton.isHidden = !isExpanded || items.isEmpty
         scroll.isHidden = !isExpanded;statusLabel.isHidden = !isExpanded;pinButton.isHidden = !isExpanded
         header.subviews.first{$0.identifier?.rawValue=="float.closeControl"}?.isHidden = !isExpanded
         headerHeight.constant=isExpanded ? 140:136;statusHeight.constant=isExpanded ? 22:0
         collapseButton.wantsLayer=true;collapseButton.layer?.cornerRadius=11
-        collapseButton.layer?.backgroundColor=(isExpanded ? NSColor.clear:NSColor.windowBackgroundColor.withAlphaComponent(0.9)).cgColor
+        collapseButton.layer?.backgroundColor=(!glass.isHidden ? NSColor.clear:NSColor.windowBackgroundColor.withAlphaComponent(0.9)).cgColor
         window?.hasShadow=isExpanded
     }
     private func scheduleHover(_ inside:Bool) {
@@ -184,7 +216,9 @@ enum FloatShelfViewMode:Int { case icons,list }
     }
     private func updateLabels() {
         let selected=selectedIndices.count,count=items.count
-        collapseButton.title=(isExpanded ? "⌃  ":"⌄  ")+L10n.text(count==1 ? "1 item":"\(count) items")
+        updatePresentation()
+        collapseButton.title=count==0 && !isExpanded ? L10n.text("Drop here"):(isExpanded ? "⌃  ":"⌄  ")+L10n.text(count==1 ? "1 item":"\(count) items")
+        wheelButton.toolTip=L10n.text("Open wheel for these files")+" (⌘K)";wheelButton.setAccessibilityLabel(L10n.text("Open wheel for these files"))
         statusLabel.stringValue=L10n.text(selected>0 ? "\(selected) selected":"Space · Preview")
         collection.emptyMessage=count==0 ? L10n.text("Drop files here"):""
         carryGrip.fileURLs=urls;carryGrip.needsDisplay=true
@@ -298,6 +332,7 @@ enum FloatShelfViewMode:Int { case icons,list }
             case "c":if event.modifierFlags.contains(.option) { copyPaths() } else { copyFiles() };return true
             case "v":append(ShelfDropSurface.fileURLs(.general));return true
             case "o":openSelection();return true
+            case "k":openWheel();return true
             case "r":revealSelection();return true
             default:return false
             }
@@ -329,7 +364,7 @@ enum FloatShelfViewMode:Int { case icons,list }
 
     private func makeContextMenu()->NSMenu {
         let menu=NSMenu(title:"Float");menu.delegate=self
-        let commands:[(String,Selector)]=[("Open",#selector(openSelection)),("Quick Look",#selector(showQuickLook)),("Show in Finder",#selector(revealSelection)),("Copy",#selector(copyFiles)),("Copy Path",#selector(copyPaths)),("Share…",#selector(shareSelection)),("Remove from Float",#selector(removeSelection))]
+        let commands:[(String,Selector)]=[("Open",#selector(openSelection)),("Quick Look",#selector(showQuickLook)),("Show in Finder",#selector(revealSelection)),("Copy",#selector(copyFiles)),("Copy Path",#selector(copyPaths)),("Share…",#selector(shareSelection)),("Open Wheel…",#selector(openWheel)),("Remove from Float",#selector(removeSelection))]
         for (title,action) in commands { let item=NSMenuItem(title:L10n.text(title),action:action,keyEquivalent:"");item.target=self;menu.addItem(item) }
         menu.addItem(.separator())
         for (title,mode) in [("Icons",FloatShelfViewMode.icons),("List",.list)] {
@@ -358,6 +393,10 @@ enum FloatShelfViewMode:Int { case icons,list }
     }
     @objc private func openSelection() {
         for url in actionURLs { if !NSWorkspace.shared.open(url) { statusLabel.stringValue=L10n.text("Could not open \(url.lastPathComponent).") } }
+    }
+    @objc private func openWheel() {
+        guard let window,!actionURLs.isEmpty else { return }
+        onOpenWheel?(actionURLs,NSPoint(x:window.frame.midX,y:window.frame.midY))
     }
     @objc private func revealSelection() { if !actionURLs.isEmpty { NSWorkspace.shared.activateFileViewerSelecting(actionURLs) } }
     @objc private func copyFiles() { NSPasteboard.general.clearContents();NSPasteboard.general.writeObjects(actionURLs.map{$0 as NSURL}) }
@@ -433,6 +472,7 @@ private final class ShelfPanel:NSPanel {
 }
 @MainActor private final class ShelfDropSurface:NSView {
     var onHover:((Bool)->Void)?
+    var onTargeted:((Bool)->Void)?
     private var tracking:NSTrackingArea?
     override func updateTrackingAreas() {
         if let tracking { removeTrackingArea(tracking) };let area=NSTrackingArea(rect:.zero,options:[.mouseEnteredAndExited,.activeAlways,.inVisibleRect],owner:self,userInfo:nil);tracking=area;addTrackingArea(area);super.updateTrackingAreas()
@@ -443,8 +483,12 @@ private final class ShelfPanel:NSPanel {
     override init(frame frameRect:NSRect) { super.init(frame:frameRect);registerForDraggedTypes([.fileURL]) }
     required init?(coder:NSCoder) { super.init(coder:coder);registerForDraggedTypes([.fileURL]) }
     static func fileURLs(_ pasteboard:NSPasteboard)->[URL] { (pasteboard.readObjects(forClasses:[NSURL.self],options:[.urlReadingFileURLsOnly:true]) as? [URL]) ?? [] }
-    override func draggingEntered(_ sender:NSDraggingInfo)->NSDragOperation { Self.fileURLs(sender.draggingPasteboard).isEmpty ? []:.copy }
+    override func draggingEntered(_ sender:NSDraggingInfo)->NSDragOperation {
+        let accepted = !Self.fileURLs(sender.draggingPasteboard).isEmpty;onTargeted?(accepted);return accepted ? .copy:[]
+    }
     override func draggingUpdated(_ sender:NSDraggingInfo)->NSDragOperation { draggingEntered(sender) }
+    override func draggingExited(_ sender:NSDraggingInfo?) { onTargeted?(false) }
+    override func draggingEnded(_ sender:NSDraggingInfo) { onTargeted?(false) }
     override func prepareForDragOperation(_ sender:NSDraggingInfo)->Bool { !Self.fileURLs(sender.draggingPasteboard).isEmpty }
     override func performDragOperation(_ sender:NSDraggingInfo)->Bool { let urls=Self.fileURLs(sender.draggingPasteboard);guard !urls.isEmpty else { return false };onFilesDropped?(urls);return true }
 }
@@ -579,7 +623,10 @@ private final class ShelfPanel:NSPanel {
     override func draw(_ dirtyRect:NSRect) {
         let visible=Array(fileURLs.suffix(3))
         if visible.isEmpty {
-            NSImage(systemSymbolName:"tray.and.arrow.down",accessibilityDescription:nil)?.draw(in:NSRect(x:24,y:20,width:52,height:52))
+            if let tray=NSImage(systemSymbolName:"tray.and.arrow.down",accessibilityDescription:nil)?.withSymbolConfiguration(.init(pointSize:36,weight:.light).applying(.init(paletteColors:[.secondaryLabelColor]))) {
+                tray.draw(in:NSRect(x:bounds.midX-tray.size.width/2,y:bounds.midY-tray.size.height/2,width:tray.size.width,height:tray.size.height))
+            }
+            return
         }
         for (index,url) in visible.enumerated() {
             NSGraphicsContext.saveGraphicsState()
@@ -606,7 +653,7 @@ private final class ShelfPanel:NSPanel {
     override func mouseDragged(with event:NSEvent) {
         let point=convert(event.locationInWindow,from:nil),values=urls?() ?? []
         guard !sessionActive,hypot(point.x-origin.x,point.y-origin.y)>3 else { return };moved=true
-        if origin.x>62 && origin.y>40 {
+        if values.isEmpty || (origin.x>62 && origin.y>40) {
             window?.performDrag(with:event);onInteraction?(false);onMoveEnded?();return
         }
         guard !values.isEmpty else { return }

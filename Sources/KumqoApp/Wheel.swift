@@ -47,16 +47,18 @@ extension WheelItem {
     var inputs:[URL]=[]
     var keyMonitor:Any?
     private var keyboardMode=false
+    /// The Float shelf this wheel was opened from, if any.
+    private weak var origin:FloatShelfController?
     private var focusObserver:NSObjectProtocol?
     private var keyWindowObserver:NSObjectProtocol?
     init(state:AppState) {
         self.state=state
         focusObserver=NotificationCenter.default.addObserver(forName:NSApplication.didResignActiveNotification,object:NSApp,queue:.main) { [weak self] _ in Task { @MainActor in if self?.keyboardMode == true { self?.hide() } } }
     }
-    func show(inputs:[URL],mode:WheelMode,at point:NSPoint,keyboard:Bool=false) {
+    func show(inputs:[URL],mode:WheelMode,at point:NSPoint,keyboard:Bool=false,origin:FloatShelfController?=nil) {
         guard !inputs.isEmpty,!state.working else { return }
         WheelFeedback.shared.prepare()
-        self.inputs=inputs;self.mode=mode;keyboardMode=keyboard
+        self.inputs=inputs;self.mode=mode;keyboardMode=keyboard;self.origin=origin
         var items:[WheelItem]=[]
         if inputs.first?.isFileURL == false {
             let media=WebMediaDragPayload.parse(urls:inputs.map(\.absoluteString))
@@ -100,8 +102,8 @@ extension WheelItem {
         if keyMonitor == nil {
             keyMonitor=NSEvent.addLocalMonitorForEvents(matching:[.keyDown,.flagsChanged]) { [weak self] event in
                 guard let self,self.panel?.isVisible == true else { return event }
-                if self.inputs.first?.isFileURL != false,event.type == .flagsChanged,let next=DragMonitor.mode(for:event.modifierFlags),next != self.mode { self.show(inputs:self.inputs,mode:next,at:NSEvent.mouseLocation,keyboard:keyboard);return nil }
-                if self.inputs.first?.isFileURL != false,event.type == .keyDown,let next=DragMonitor.mode(for:event.modifierFlags),next != self.mode { self.show(inputs:self.inputs,mode:next,at:NSEvent.mouseLocation,keyboard:keyboard);return nil }
+                if self.inputs.first?.isFileURL != false,event.type == .flagsChanged,let next=DragMonitor.mode(for:event.modifierFlags),next != self.mode { self.show(inputs:self.inputs,mode:next,at:NSEvent.mouseLocation,keyboard:keyboard,origin:self.origin);return nil }
+                if self.inputs.first?.isFileURL != false,event.type == .keyDown,let next=DragMonitor.mode(for:event.modifierFlags),next != self.mode { self.show(inputs:self.inputs,mode:next,at:NSEvent.mouseLocation,keyboard:keyboard,origin:self.origin);return nil }
                 if event.type == .keyDown { self.wheel?.keyDown(with:event);return nil };return event
             }
         }
@@ -119,6 +121,7 @@ extension WheelItem {
         }
         // A job may have started while the wheel was open; keep its selection.
         guard !state.working else { return }
+        state.floatOrigin=origin.map{AppState.FloatOrigin(shelf:$0,files:Set(inputs))}
         state.inputs=inputs;if let action=item.action { state.perform(action) };if let recipe=item.recipe { state.run(recipe) };if let op=item.operation { state.select(op) }
     }
     func hide() { keyboardMode=false;panel?.orderOut(nil);if let monitor=keyMonitor { NSEvent.removeMonitor(monitor);keyMonitor=nil } }
@@ -261,6 +264,12 @@ final class WheelAccessibilityItem:NSAccessibilityElement {
     private var downOrigin=NSPoint.zero
     private var session=DragPasteboardSession()
     private var traceState=""
+    private var shake=ShakeDetector()
+    private var shaken=false
+    /// Called once per file drag when the pointer is shaken without a wheel key held.
+    var onShake:((NSPoint)->Void)?
+    /// Called when the button is released after a shake.
+    var onShakeEnd:(()->Void)?
     let onActivate:([URL],WheelMode,NSPoint)->Void
     let onEnd:()->Void
     init(onEnd:@escaping()->Void,onActivate:@escaping([URL],WheelMode,NSPoint)->Void) {
@@ -295,10 +304,14 @@ final class WheelAccessibilityItem:NSAccessibilityElement {
         #endif
         guard down,UserDefaults.standard.bool(forKey:"enabled") else {
             if shown { onEnd() }
+            if shaken { shaken=false;onShakeEnd?() }
+            shake=ShakeDetector()
             shown=false;lastMode=nil;downOrigin=NSEvent.mouseLocation;return
         }
         let point=NSEvent.mouseLocation
         guard hypot(point.x-downOrigin.x,point.y-downOrigin.y)>4,fresh else { return }
+        if !shown,!shaken,flags.isEmpty,shake.add(x:point.x,at:ProcessInfo.processInfo.systemUptime),
+           UserDefaults.standard.bool(forKey:"shakeForFloat"),WebLinkPayload.urls(from:board).first?.isFileURL == true { shaken=true;onShake?(point) }
         guard let mode=Self.mode(for:flags),!shown || mode != lastMode else { return }
         let urls=WebLinkPayload.urls(from:board)
         guard !urls.isEmpty else { return }
