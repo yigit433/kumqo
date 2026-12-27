@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
 	<key>FeedURL</key>
-	<string>https://github.com/yigit433/kumqo-releases/releases/latest/download/appcast.xml</string>
+	<string>https://github.com/yigit433/kumqo/releases/latest/download/appcast.xml</string>
 	<key>PublicEDKey</key>
 	<string>G+HUk7epB2whyqRlIa298ukjkASyETsjaZt/ew/wG/0=</string>
 	<key>PublicRepository</key>
-	<string>yigit433/kumqo-releases</string>
+	<string>yigit433/kumqo</string>
 </dict>
 </plist>

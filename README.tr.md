@@ -21,6 +21,10 @@ Kendi tarifini **Ayarlar › Tarifler** bölümünde oluştur: hazır bir tarifi
 
 **Ayarlar › Sihirli klasörler** bölümünde bir klasöre tarif ata; Kumqo oraya koyduğun her yeni dosyaya tarifi kendiliğinden uygular. Sonuçlar klasörün içindeki `Kumqo` klasörüne kaydedilir; orijinallere ve önceden orada olan dosyalara dokunulmaz. Kumqo'nun açık olması gerekir: kapalıyken gelen dosyalar, uygulamayı bir sonraki açışında işlenir.
 
+## İndir
+
+[Mac için Kumqo'yu indir](https://github.com/yigit433/kumqo/releases/latest/download/Kumqo-macOS-arm64.zip) (Apple Silicon, macOS 13 veya üzeri). Kumqo, Apple tarafından onaylanmış (notarized) değil: ilk açılışta Sistem Ayarları › Gizlilik ve Güvenlik bölümünden **Yine de Aç**'ı seç. Yeni sürümler arka planda indirilir, Kumqo'yu yeniden başlattığında veya kapattığında kurulur.
+
 ## Derleme
 
 Apple Silicon işlemcili, macOS 13 veya üzeri bir Mac gerekir.
@@ -35,7 +39,7 @@ WebP çıktısı ve medya dosyaları FFmpeg, görsel meta verilerini silmek Exif
 
 ## Geliştiriciler için
 
-- Otomatik güncelleme kapalı: Kumqo'nun henüz kendi sürüm kanalı yok.
+- Sürümler ve güncelleme kanalı bu depoda. Sürüm çıkarma adımları [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında.
 - `windows/` klasöründe devralınan Windows uygulaması var. Kumqo adını taşıyor, ama ad değişikliğinden sonra derlenip denenmedi.
 
 ## Lisans

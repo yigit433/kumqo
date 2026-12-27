@@ -21,6 +21,10 @@ Make your own in **Settings › Recipes**: duplicate a built-in recipe or start 
 
 Give a folder a recipe in **Settings › Magic folders** and Kumqo runs it on every new file you put there. Results go to a `Kumqo` folder inside it; originals and files that were already there are left alone. Kumqo has to be running: files that arrive while it is closed are handled the next time you open it.
 
+## Download
+
+[Download Kumqo for Mac](https://github.com/yigit433/kumqo/releases/latest/download/Kumqo-macOS-arm64.zip) (Apple silicon, macOS 13 or later). Kumqo is not notarized by Apple: on first launch, open System Settings › Privacy & Security and choose **Open Anyway**. New versions download in the background and install when you restart or quit Kumqo.
+
 ## Build
 
 Needs an Apple Silicon Mac with macOS 13 or later.
@@ -35,7 +39,7 @@ WebP output and media files need FFmpeg, and removing image metadata needs ExifT
 
 ## Notes for contributors
 
-- Automatic updates are off: Kumqo has no release feed of its own yet.
+- Releases and the update feed live in this repository. Releasing is described in [CONTRIBUTING.md](CONTRIBUTING.md).
 - `windows/` holds the inherited Windows app. It carries the Kumqo name but has not been built or tested since the rename.
 
 ## License

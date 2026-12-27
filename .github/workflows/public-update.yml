@@ -1,8 +1,7 @@
 name: Public Windows update verification
 on:
   workflow_dispatch:
-  release:
-    types: [published]
+  # Not on release: published: Kumqo releases carry no Windows build yet.
 permissions:
   contents: read
 jobs:
