@@ -94,6 +94,16 @@ public struct WebMediaDragPayload:Equatable,Sendable {
         return URL(string:"https://www.instagram.com/\(kind)/\(id)/")
     }
     private static func attributes(_ html:String,tag:String,attribute:String)->[String] {
+        tags(html,tag:tag,limit:32) { $0[attribute] }
+    }
+    /// The named values in a page's meta tags, in page order.
+    static func metaProperties(_ html:String)->[(name:String,content:String)] {
+        tags(html,tag:"meta",limit:400) { values in
+            guard let name=values["property"] ?? values["name"],let content=values["content"].map(decode)?.trimmingCharacters(in:.whitespacesAndNewlines),!content.isEmpty else { return nil }
+            return (name.lowercased(),content)
+        }
+    }
+    private static func tags<Value>(_ html:String,tag:String,limit:Int,_ value:([String:String])->Value?)->[Value] {
         // Only extract text attributes; never instantiate an HTML view or fetch
         // subresources from the untrusted drag fragment.
         // One pass that consumes every tag whole, quoted values included, so text
@@ -101,13 +111,13 @@ public struct WebMediaDragPayload:Equatable,Sendable {
         let bytes=Array(html.utf8),end=bytes.count
         func space(_ byte:UInt8)->Bool { byte==32 || (9...13).contains(byte) }
         func text(_ range:Range<Int>)->String { String(decoding:bytes[range],as:UTF8.self) }
-        var values:[String]=[],index=0
-        while index<end,values.count<32 {
+        var values:[Value]=[],index=0
+        while index<end,values.count<limit {
             guard bytes[index]==60,index+1<end,(97...122).contains(bytes[index+1] | 32) else { index += 1;continue }
             var cursor=index+1
             while cursor<end,!space(bytes[cursor]),bytes[cursor] != 47,bytes[cursor] != 62 { cursor += 1 }
             let wanted=text(index+1..<cursor).lowercased()==tag
-            var found=false
+            var found:[String:String]=[:]
             while cursor<end,bytes[cursor] != 62 {
                 if space(bytes[cursor]) || bytes[cursor]==47 { cursor += 1;continue }
                 let nameStart=cursor
@@ -130,8 +140,9 @@ public struct WebMediaDragPayload:Equatable,Sendable {
                     while cursor<end,!space(bytes[cursor]),bytes[cursor] != 62 { cursor += 1 }
                     valueEnd=cursor
                 }
-                if wanted,!found,name==attribute { found=true;values.append(text(valueStart..<valueEnd)) }
+                if wanted,found[name]==nil { found[name]=text(valueStart..<valueEnd) }
             }
+            if wanted,let made=value(found) { values.append(made) }
             index=cursor+1
         }
         return values

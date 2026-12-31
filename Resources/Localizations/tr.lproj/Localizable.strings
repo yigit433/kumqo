@@ -832,6 +832,8 @@
 "Convert · while dragging" = "Dönüştür · sürüklerken";
 "Convert, fine-tune, and send them on their way." = "Dönüştür, ince ayar yap ve paylaş.";
 "Converting downloaded audio…" = "İndirilen ses dönüştürülüyor…";
+"Converting to %@…" = "%@ biçimine dönüştürülüyor…";
+"Converting to %lld…" = "%lld biçimine dönüştürülüyor…";
 "Converting video for QuickTime…" = "Video QuickTime için dönüştürülüyor…";
 "Converts, edits and organizes files on this Mac. Nothing is uploaded." = "Dosyaları bu Mac'te dönüştürür, düzenler ve taşır. Hiçbir dosya yüklenmez.";
 "Copied all" = "Tümü kopyalandı";
@@ -1016,7 +1018,9 @@
 "Done. %lld files are ready." = "Tamam. %lld dosya hazır.";
 "Done. 1 file is ready." = "Tamam. 1 dosya hazır.";
 "Download" = "İndir";
+"Download %@" = "%@ indir";
 "Download %@ photos" = "%@ fotoğraf indir";
+"Download %lld" = "%lld indir";
 "Download %lld photos" = "%lld fotoğraf indir";
 "Download 0 photos" = "0 fotoğraf indir";
 "Download 1 photo" = "1 fotoğraf indir";
@@ -1245,6 +1249,7 @@
 "FOLDERS" = "KLASÖRLER";
 "FONT" = "YAZI TİPİ";
 "FONT SIZE" = "YAZI BOYUTU";
+"FORMAT" = "BİÇİM";
 "FORMAT COMPATIBILITY" = "BİÇİM UYUMLULUĞU";
 "FORMAT PREFERENCES" = "BİÇİM TERCİHLERİ";
 "FORMATS" = "BİÇİMLER";
@@ -1333,6 +1338,7 @@
 "Folders" = "Klasörler";
 "Font" = "Yazı tipi";
 "Font size" = "Yazı boyutu";
+"Format" = "Biçim";
 "Format Compatibility" = "Biçim Uyumluluğu";
 "Format preferences" = "Biçim tercihleri";
 "Formats" = "Biçimler";
@@ -1919,6 +1925,7 @@
 "PAGES INPUT EXCEEDS 200 MB." = "PAGES DOSYASI 200 MB'I AŞIYOR.";
 "PAGES PER FILE" = "DOSYA BAŞINA SAYFA";
 "PASTE" = "YAPIŞTIR";
+"PASTE A LINK FROM A SITE OR SOCIAL APP, THEN CHOOSE HOW TO SAVE IT." = "BİR SİTEDEN VEYA SOSYAL MEDYADAN LİNK YAPIŞTIR, NASIL KAYDEDİLECEĞİNİ SEÇ.";
 "PASTE A LINK TO A VIDEO, AUDIO OR IMAGE." = "BİR VİDEO, SES VEYA GÖRSEL BAĞLANTISI YAPIŞTIR.";
 "PASTE A PUBLIC HTTP(S) MEDIA OR PAGE LINK." = "HERKESE AÇIK BİR HTTP(S) MEDYA VEYA SAYFA BAĞLANTISI YAPIŞTIR.";
 "PASTE A PUBLIC MEDIA LINK TO BEGIN." = "BAŞLAMAK İÇİN HERKESE AÇIK BİR MEDYA BAĞLANTISI YAPIŞTIR.";
@@ -1954,6 +1961,7 @@
 "PDF → OFFICE LAYOUT" = "PDF → OFFICE DÜZENİ";
 "PDF → Office layout" = "PDF → Office düzeni";
 "PHOTOS" = "FOTOĞRAFLAR";
+"PHOTOS OPEN FROM PUBLIC INSTAGRAM, BLUESKY AND PINTEREST POSTS AND FROM PAGES THAT SHARE ONE. FOR X, REDDIT AND OTHERS, DRAG THE IMAGE OR USE COPY IMAGE ADDRESS. PUBLIC MEDIA ONLY; LOGIN-REQUIRED AND PROTECTED ITEMS MAY BE UNAVAILABLE." = "FOTOĞRAFLAR HERKESE AÇIK INSTAGRAM, BLUESKY VE PİNTEREST GÖNDERİLERİNDEN VE FOTOĞRAF PAYLAŞAN SAYFALARDAN AÇILIR. X, REDDİT VE DİĞERLERİ İÇİN GÖRSELİ SÜRÜKLE VEYA GÖRSEL ADRESİNİ KOPYALA'YI KULLAN. YALNIZCA HERKESE AÇIK İÇERİK; GİRİŞ İSTEYEN VEYA KORUMALI İÇERİKLER ALINAMAYABİLİR.";
 "PICK A FOLDER AND A RECIPE. KUMQO RUNS THE RECIPE ON EVERY NEW FILE YOU PUT THERE." = "BİR KLASÖR VE BİR TARİF SEÇ. KUMQO, KLASÖRE KOYDUĞUN HER YENİ DOSYAYA BU TARİFİ UYGULAR.";
 "PICK A FOLDER YOU WORK IN. FRESH COPIES ARE SAVED BESIDE THE ORIGINALS BY DEFAULT." = "ÇALIŞTIĞIN BİR KLASÖRÜ SEÇ. YENİ KOPYALAR VARSAYILAN OLARAK ORİJİNALLERİN YANINA KAYDEDİLİR.";
 "PIN" = "SABİTLE";
@@ -2022,6 +2030,7 @@
 "Pages per file: %@" = "Dosya başına sayfa: %@";
 "Pages per file: %lld" = "Dosya başına sayfa: %lld";
 "Paste" = "Yapıştır";
+"Paste a link from a site or social app, then choose how to save it." = "Bir siteden veya sosyal medyadan link yapıştır, nasıl kaydedileceğini seç.";
 "Paste a link to a video, audio or image." = "Bir video, ses veya görsel bağlantısı yapıştır.";
 "Paste a public http(s) media or page link." = "Herkese açık bir http(s) medya veya sayfa bağlantısı yapıştır.";
 "Paste a public media link to begin." = "Başlamak için herkese açık bir medya bağlantısı yapıştır.";
@@ -2043,6 +2052,7 @@
 "Photo %lld of %@…" = "Fotoğraf %lld/%@…";
 "Photo %lld of %lld…" = "Fotoğraf %lld/%lld…";
 "Photos" = "Fotoğraflar";
+"Photos open from public Instagram, Bluesky and Pinterest posts and from pages that share one. For X, Reddit and others, drag the image or use Copy Image Address. Public media only; login-required and protected items may be unavailable." = "Fotoğraflar herkese açık Instagram, Bluesky ve Pinterest gönderilerinden ve fotoğraf paylaşan sayfalardan açılır. X, Reddit ve diğerleri için görseli sürükle veya Görsel Adresini Kopyala'yı kullan. Yalnızca herkese açık içerik; giriş isteyen veya korumalı içerikler alınamayabilir.";
 "Pick a folder and a recipe. Kumqo runs the recipe on every new file you put there." = "Bir klasör ve bir tarif seç. Kumqo, klasöre koyduğun her yeni dosyaya bu tarifi uygular.";
 "Pick a folder you work in. Fresh copies are saved beside the originals by default." = "Çalıştığın bir klasörü seç. Yeni kopyalar varsayılan olarak orijinallerin yanına kaydedilir.";
 "Pin" = "Sabitle";
@@ -2338,6 +2348,7 @@
 "SAVE TRIMMED COPY" = "KIRPILMIŞ KOPYAYI KAYDET";
 "SAVE WITH BACKGROUND" = "ARKA PLANLA KAYDET";
 "SAVED 1 NEW FILE. ORIGINALS KEPT." = "1 YENİ DOSYA KAYDEDİLDİ. ORİJİNAL KORUNDU.";
+"SAVED IN POST ORDER IN A NEW FOLDER." = "GÖNDERİDEKİ SIRAYLA YENİ BİR KLASÖRE KAYDEDİLİR.";
 "SAVED IN POST ORDER IN A NEW INSTAGRAM FOLDER." = "GÖNDERİ SIRASIYLA YENİ BİR INSTAGRAM KLASÖRÜNE KAYDEDİLİR.";
 "SAVED TOKEN · LEAVE BLANK TO KEEP IT" = "KAYITLI TOKEN · KORUMAK İÇİN BOŞ BIRAK";
 "SAVING COLLAGE…" = "KOLAJ KAYDEDİLİYOR…";
@@ -2510,6 +2521,7 @@
 "Saved %lld of %lld pages" = "%lld/%lld sayfa kaydedildi";
 "Saved 1 new file. Originals kept." = "1 yeni dosya kaydedildi. Orijinal korundu.";
 "Saved in post order in a new Instagram folder." = "Gönderi sırasıyla yeni bir Instagram klasörüne kaydedilir.";
+"Saved in post order in a new folder." = "Gönderideki sırayla yeni bir klasöre kaydedilir.";
 "Saved size: %@" = "Kaydedilen boyut: %@";
 "Saved size: %lld" = "Kaydedilen boyut: %lld";
 "Saved to %@" = "%@ klasörüne kaydedildi";
@@ -2688,6 +2700,7 @@
 "THE DOCUMENT PACKAGE IS TOO LARGE OR CONTAINS DUPLICATE ENTRIES." = "BELGE PAKETİ ÇOK BÜYÜK VEYA YİNELENEN ÖĞELER İÇERİYOR.";
 "THE DOCUMENT XML IS NOT SUPPORTED." = "BELGENİN XML İÇERİĞİ DESTEKLENMİYOR.";
 "THE DOWNLOAD CONNECTION WAS INTERRUPTED." = "İNDİRME BAĞLANTISI KESİLDİ.";
+"THE DOWNLOAD COULD NOT BE SAVED IN THIS FORMAT. CHOOSE ANOTHER ONE." = "İNDİRİLEN DOSYA BU BİÇİMDE KAYDEDİLEMEDİ. BAŞKA BİR BİÇİM SEÇ.";
 "THE DOWNLOAD STOPPED RESPONDING. PLEASE TRY AGAIN." = "İNDİRME YANIT VERMİYOR. LÜTFEN TEKRAR DENE.";
 "THE DOWNLOADED FILE CONTAINS NO VIDEO." = "İNDİRİLEN DOSYADA VİDEO YOK.";
 "THE DOWNLOADED FILE HAS NO READABLE VIDEO." = "İNDİRİLEN DOSYADA OKUNABİLİR VİDEO YOK.";
@@ -2882,6 +2895,7 @@
 "The download component could not start (%@)." = "İndirme bileşeni başlatılamadı (%@).";
 "The download component could not start (%lld)." = "İndirme bileşeni başlatılamadı (%lld).";
 "The download connection was interrupted." = "İndirme bağlantısı kesildi.";
+"The download could not be saved in this format. Choose another one." = "İndirilen dosya bu biçimde kaydedilemedi. Başka bir biçim seç.";
 "The download stopped responding. Please try again." = "İndirme yanıt vermiyor. Lütfen tekrar dene.";
 "The downloaded file contains no video." = "İndirilen dosyada video yok.";
 "The downloaded file has no readable video." = "İndirilen dosyada okunabilir video yok.";

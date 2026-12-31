@@ -51,14 +51,16 @@ enum InstagramPhotos {
         guard !selection.isEmpty,selection.isSubset(of:ids) else { throw KumqoError.invalidInput("Select at least one photo from this post.") }
         let photos=info.photos.filter{selection.contains($0.id)}
         let shortcode=info.url.path.split(separator:"/").last.map(String.init) ?? "photos"
-        let album=directory.appendingPathComponent("Instagram \(shortcode)",isDirectory:true)
+        // Site and post names come from the page, so they must stay one plain folder name.
+        let name=String("\(info.site) \(shortcode)".map { $0.isLetter || $0.isNumber || "-_ ".contains($0) ? $0:"-" }.prefix(80))
+        let album=directory.appendingPathComponent(name,isDirectory:true)
         try FileManager.default.createDirectory(at:album,withIntermediateDirectories:false)
         var outputs:[URL]=[]
         for (index,photo) in photos.enumerated() {
             try token.check();try Task.checkCancellation()
             let itemDirectory=directory.appendingPathComponent("item-\(photo.id)",isDirectory:true)
             try FileManager.default.createDirectory(at:itemDirectory,withIntermediateDirectories:false)
-            let item=WebMediaInfo(url:photo.url,title:"Photo \(photo.id)",kind:.image,site:"Instagram",duration:nil,heights:[],direct:true,filename:nil,byteCount:nil)
+            let item=WebMediaInfo(url:photo.url,title:"Photo \(photo.id)",kind:.image,site:info.site,duration:nil,heights:[],direct:true,filename:nil,byteCount:nil)
             let raw=try await WebDownloadEngine.downloadDirect(item,mode:.original,directory:itemDirectory,token:token) { fraction,_ in
                 progress(fraction.isFinite && fraction>=0 ? (Double(index)+min(1,fraction))/Double(photos.count):OperationProgress.indeterminate,"Photo \(index+1) of \(photos.count)…")
             }

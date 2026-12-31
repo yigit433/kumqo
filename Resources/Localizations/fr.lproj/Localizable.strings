@@ -832,6 +832,8 @@
 "Convert · while dragging" = "Convertir · pendant le glissement";
 "Convert, fine-tune, and send them on their way." = "Convertissez, peaufinez et envoyez-les sur leur chemin.";
 "Converting downloaded audio…" = "Conversion de l’audio téléchargé…";
+"Converting to %@…" = "Conversion en %@…";
+"Converting to %lld…" = "Conversion en %lld…";
 "Converting video for QuickTime…" = "Conversion de la vidéo pour QuickTime…";
 "Converts, edits and organizes files on this Mac. Nothing is uploaded." = "Convertit, modifie et range les fichiers sur ce Mac. Rien n’est envoyé.";
 "Copied all" = "Tout copié";
@@ -1016,7 +1018,9 @@
 "Done. %lld files are ready." = "Terminé. %lld fichiers sont prêts.";
 "Done. 1 file is ready." = "Terminé. 1 fichier est prêt.";
 "Download" = "Télécharger";
+"Download %@" = "Télécharger en %@";
 "Download %@ photos" = "Télécharger %@ photos";
+"Download %lld" = "Télécharger en %lld";
 "Download %lld photos" = "Télécharger %lld photos";
 "Download 0 photos" = "Télécharger 0 photo";
 "Download 1 photo" = "Télécharger 1 photo";
@@ -1245,6 +1249,7 @@
 "FOLDERS" = "DOSSIERS";
 "FONT" = "POLICE";
 "FONT SIZE" = "TAILLE DE LA POLICE";
+"FORMAT" = "FORMAT";
 "FORMAT COMPATIBILITY" = "COMPATIBILITÉ DES FORMATS";
 "FORMAT PREFERENCES" = "PRÉFÉRENCES DE FORMAT";
 "FORMATS" = "FORMATS";
@@ -1333,6 +1338,7 @@
 "Folders" = "Dossiers";
 "Font" = "Police";
 "Font size" = "Taille de la police";
+"Format" = "Format";
 "Format Compatibility" = "Compatibilité des formats";
 "Format preferences" = "Préférences de format";
 "Formats" = "Formats";
@@ -1919,6 +1925,7 @@
 "PAGES INPUT EXCEEDS 200 MB." = "LES PAGES EN ENTRÉE DÉPASSENT 200 MO.";
 "PAGES PER FILE" = "PAGES PAR FICHIER";
 "PASTE" = "COLLER";
+"PASTE A LINK FROM A SITE OR SOCIAL APP, THEN CHOOSE HOW TO SAVE IT." = "COLLEZ UN LIEN D’UN SITE OU D’UN RÉSEAU SOCIAL, PUIS CHOISISSEZ LE FORMAT.";
 "PASTE A LINK TO A VIDEO, AUDIO OR IMAGE." = "COLLEZ UN LIEN VERS UNE VIDÉO, UN SON OU UNE IMAGE.";
 "PASTE A PUBLIC HTTP(S) MEDIA OR PAGE LINK." = "COLLEZ UN LIEN HTTP(S) PUBLIC VERS UN MÉDIA OU UNE PAGE.";
 "PASTE A PUBLIC MEDIA LINK TO BEGIN." = "COLLEZ UN LIEN MÉDIA PUBLIC POUR COMMENCER.";
@@ -1954,6 +1961,7 @@
 "PDF → OFFICE LAYOUT" = "MISE EN PAGE PDF → OFFICE";
 "PDF → Office layout" = "Mise en page PDF → Office";
 "PHOTOS" = "PHOTOS";
+"PHOTOS OPEN FROM PUBLIC INSTAGRAM, BLUESKY AND PINTEREST POSTS AND FROM PAGES THAT SHARE ONE. FOR X, REDDIT AND OTHERS, DRAG THE IMAGE OR USE COPY IMAGE ADDRESS. PUBLIC MEDIA ONLY; LOGIN-REQUIRED AND PROTECTED ITEMS MAY BE UNAVAILABLE." = "LES PHOTOS S’OUVRENT DEPUIS LES PUBLICATIONS PUBLIQUES INSTAGRAM, BLUESKY ET PINTEREST ET DEPUIS LES PAGES QUI EN PARTAGENT UNE. POUR X, REDDIT ET LES AUTRES, FAITES GLISSER L’IMAGE OU COPIEZ SON ADRESSE. CONTENUS PUBLICS UNIQUEMENT ; CEUX QUI SONT PROTÉGÉS OU EXIGENT UNE CONNEXION PEUVENT ÊTRE INDISPONIBLES.";
 "PICK A FOLDER AND A RECIPE. KUMQO RUNS THE RECIPE ON EVERY NEW FILE YOU PUT THERE." = "CHOISISSEZ UN DOSSIER ET UNE RECETTE. KUMQO APPLIQUE LA RECETTE À CHAQUE NOUVEAU FICHIER QUE VOUS Y PLACEZ.";
 "PICK A FOLDER YOU WORK IN. FRESH COPIES ARE SAVED BESIDE THE ORIGINALS BY DEFAULT." = "CHOISISSEZ UN DOSSIER DANS LEQUEL VOUS TRAVAILLEZ. PAR DÉFAUT, LES NOUVELLES COPIES SONT ENREGISTRÉES À CÔTÉ DES ORIGINAUX.";
 "PIN" = "ÉPINGLER";
@@ -2022,6 +2030,7 @@
 "Pages per file: %@" = "Pages par fichier : %@";
 "Pages per file: %lld" = "Pages par fichier : %lld";
 "Paste" = "Coller";
+"Paste a link from a site or social app, then choose how to save it." = "Collez un lien d’un site ou d’un réseau social, puis choisissez le format.";
 "Paste a link to a video, audio or image." = "Collez un lien vers une vidéo, un son ou une image.";
 "Paste a public http(s) media or page link." = "Collez un lien http(s) public vers un média ou une page.";
 "Paste a public media link to begin." = "Collez un lien média public pour commencer.";
@@ -2043,6 +2052,7 @@
 "Photo %lld of %@…" = "Photo %lld sur %@…";
 "Photo %lld of %lld…" = "Photo %lld sur %lld…";
 "Photos" = "Photos";
+"Photos open from public Instagram, Bluesky and Pinterest posts and from pages that share one. For X, Reddit and others, drag the image or use Copy Image Address. Public media only; login-required and protected items may be unavailable." = "Les photos s’ouvrent depuis les publications publiques Instagram, Bluesky et Pinterest et depuis les pages qui en partagent une. Pour X, Reddit et les autres, faites glisser l’image ou copiez son adresse. Contenus publics uniquement ; ceux qui sont protégés ou exigent une connexion peuvent être indisponibles.";
 "Pick a folder and a recipe. Kumqo runs the recipe on every new file you put there." = "Choisissez un dossier et une recette. Kumqo applique la recette à chaque nouveau fichier que vous y placez.";
 "Pick a folder you work in. Fresh copies are saved beside the originals by default." = "Choisissez un dossier dans lequel vous travaillez. Par défaut, les nouvelles copies sont enregistrées à côté des originaux.";
 "Pin" = "Épingler";
@@ -2338,6 +2348,7 @@
 "SAVE TRIMMED COPY" = "ENREGISTRER LA COPIE ÉLAGUÉE";
 "SAVE WITH BACKGROUND" = "ENREGISTRER AVEC L’ARRIÈRE-PLAN";
 "SAVED 1 NEW FILE. ORIGINALS KEPT." = "1 NOUVEAU FICHIER ENREGISTRÉ. ORIGINAUX CONSERVÉS.";
+"SAVED IN POST ORDER IN A NEW FOLDER." = "ENREGISTRÉES DANS L’ORDRE DE LA PUBLICATION, DANS UN NOUVEAU DOSSIER.";
 "SAVED IN POST ORDER IN A NEW INSTAGRAM FOLDER." = "ENREGISTRÉES DANS L’ORDRE DE LA PUBLICATION, DANS UN NOUVEAU DOSSIER INSTAGRAM.";
 "SAVED TOKEN · LEAVE BLANK TO KEEP IT" = "JETON ENREGISTRÉ · LAISSEZ VIDE POUR LE CONSERVER";
 "SAVING COLLAGE…" = "ENREGISTREMENT DU COLLAGE…";
@@ -2510,6 +2521,7 @@
 "Saved %lld of %lld pages" = "Pages enregistrées : %lld sur %lld";
 "Saved 1 new file. Originals kept." = "1 nouveau fichier enregistré. Originaux conservés.";
 "Saved in post order in a new Instagram folder." = "Enregistrées dans l’ordre de la publication, dans un nouveau dossier Instagram.";
+"Saved in post order in a new folder." = "Enregistrées dans l’ordre de la publication, dans un nouveau dossier.";
 "Saved size: %@" = "Taille enregistrée : %@";
 "Saved size: %lld" = "Taille enregistrée : %lld";
 "Saved to %@" = "Enregistré dans %@";
@@ -2688,6 +2700,7 @@
 "THE DOCUMENT PACKAGE IS TOO LARGE OR CONTAINS DUPLICATE ENTRIES." = "LE PAQUET DU DOCUMENT EST TROP VOLUMINEUX OU CONTIENT DES ENTRÉES EN DOUBLE.";
 "THE DOCUMENT XML IS NOT SUPPORTED." = "LE XML DU DOCUMENT N’EST PAS PRIS EN CHARGE.";
 "THE DOWNLOAD CONNECTION WAS INTERRUPTED." = "LA CONNEXION DE TÉLÉCHARGEMENT A ÉTÉ INTERROMPUE.";
+"THE DOWNLOAD COULD NOT BE SAVED IN THIS FORMAT. CHOOSE ANOTHER ONE." = "LE FICHIER N’A PAS PU ÊTRE ENREGISTRÉ DANS CE FORMAT. CHOISISSEZ-EN UN AUTRE.";
 "THE DOWNLOAD STOPPED RESPONDING. PLEASE TRY AGAIN." = "LE TÉLÉCHARGEMENT NE RÉPOND PLUS. VEUILLEZ RÉESSAYER.";
 "THE DOWNLOADED FILE CONTAINS NO VIDEO." = "LE FICHIER TÉLÉCHARGÉ NE CONTIENT PAS DE VIDÉO.";
 "THE DOWNLOADED FILE HAS NO READABLE VIDEO." = "LE FICHIER TÉLÉCHARGÉ NE CONTIENT AUCUNE VIDÉO LISIBLE.";
@@ -2882,6 +2895,7 @@
 "The download component could not start (%@)." = "Le composant de téléchargement n’a pas pu démarrer (%@).";
 "The download component could not start (%lld)." = "Le composant de téléchargement n’a pas pu démarrer (%lld).";
 "The download connection was interrupted." = "La connexion de téléchargement a été interrompue.";
+"The download could not be saved in this format. Choose another one." = "Le fichier n’a pas pu être enregistré dans ce format. Choisissez-en un autre.";
 "The download stopped responding. Please try again." = "Le téléchargement ne répond plus. Veuillez réessayer.";
 "The downloaded file contains no video." = "Le fichier téléchargé ne contient pas de vidéo.";
 "The downloaded file has no readable video." = "Le fichier téléchargé ne contient aucune vidéo lisible.";

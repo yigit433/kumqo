@@ -2,8 +2,8 @@ import Foundation
 import UniformTypeIdentifiers
 
 public enum WebMediaKind:String,Codable,Sendable { case image,video,audio }
-public enum WebDownloadMode:String,CaseIterable,Sendable { case original,video,audioMP3
-    public var title:String { switch self { case .original:return "Original file";case .video:return "Video";case .audioMP3:return "Audio · MP3" } }
+public enum WebDownloadMode:String,CaseIterable,Sendable { case original,video,audio
+    public var title:String { switch self { case .original:return "Original file";case .video:return "Video";case .audio:return "Audio" } }
 }
 public struct WebMediaInfo:Sendable {
     public let url:URL
@@ -19,7 +19,19 @@ public struct WebMediaInfo:Sendable {
     public var imageHeight:Int? = nil
     public var photos:[WebPhoto] = []
     public var skippedVideoCount:Int = 0
-    public var modes:[WebDownloadMode] { kind == .image ? [.original]:direct || kind == .audio ? [.original,.audioMP3]:[.video,.audioMP3] }
+    /// Taller than wide, like a reel. Sites name such a video by its shorter side, and so do `heights` and the size limit.
+    public var portrait=false
+    public var modes:[WebDownloadMode] { kind == .image ? [.original]:direct || kind == .audio ? [.original,.audio]:[.video,.audio] }
+    /// Formats the file can be saved in instead of the mode's own: the original, MP4 or MP3.
+    public func formats(_ mode:WebDownloadMode)->[String] {
+        switch mode {
+        case .audio:return ["m4a","wav","flac"]
+        case .original where kind == .image:return ["jpg","png","webp","heic"]
+        case .original where kind == .audio:return []
+        // A long GIF grows to gigabytes.
+        case .original,.video:return ["mov","mkv","webm"]+(mode == .original ? ["mp4"]:[])+((duration ?? .infinity)<=60 ? ["gif"]:[])
+        }
+    }
 }
 
 public enum WebDownloadEngine {
@@ -54,6 +66,11 @@ public enum WebDownloadEngine {
             return WebMediaInfo(url:cover.url,title:"YouTube thumbnail",kind:.image,site:"YouTube",duration:nil,heights:[],direct:true,
                                 filename:cover.url.lastPathComponent,byteCount:Int64(cover.byteCount),imageWidth:cover.width,imageHeight:cover.height)
         }
+        for source in WebPhotoSources.posts where source.handles(url) {
+            // Posts without photos, and API failures, continue to yt-dlp.
+            if let photos=try? await source.find(url,fetch:WebPhotoSources.fetcher(session)) { return photos }
+        }
+        try token.check();try Task.checkCancellation()
         var request=URLRequest(url:url);request.httpMethod="HEAD";request.timeoutInterval=15
         var head=try? await session.data(for:request).1
         // Signed storage links (S3, R2, GCS) are only valid for GET, and some servers refuse HEAD.
@@ -69,9 +86,20 @@ public enum WebDownloadEngine {
         }
         try Task.checkCancellation();try token.check()
         let args=try inspectArguments(url)
-        let data=try await Task.detached { try WebDownloadProcess.run(Dependencies.executable("yt-dlp"),args,token:token,timeout:100) }.value
-        try Task.checkCancellation();try token.check()
-        return try parseMetadata(data,url:url)
+        do {
+            let data=try await Task.detached { try WebDownloadProcess.run(Dependencies.executable("yt-dlp"),args,token:token,timeout:100) }.value
+            try Task.checkCancellation();try token.check()
+            return try parseMetadata(data,url:url)
+        } catch let failure as WebDownloadFailure where holdsNoVideo(failure.details ?? "") {
+            try token.check();try Task.checkCancellation()
+            if let photos=try? await WebPhotoSources.page.find(url,fetch:WebPhotoSources.fetcher(session)) { return photos }
+            throw failure
+        }
+    }
+
+    /// Private, removed and blocked media stay errors; only a page without any video is read for photos.
+    static func holdsNoVideo(_ diagnostic:String)->Bool {
+        let lower=diagnostic.lowercased();return ["unsupported url","no video","no media"].contains(where:lower.contains)
     }
 
     public static func parseMetadata(_ data:Data,url:URL) throws -> WebMediaInfo {
@@ -81,30 +109,32 @@ public enum WebDownloadEngine {
         let rawFormats=item["formats"] as? [[String:Any]] ?? []
         let formats=rawFormats.filter{$0["has_drm"] as? Bool != true}
         guard item["has_drm"] as? Bool != true,(rawFormats.isEmpty || !formats.isEmpty),!formats.isEmpty || item["url"] as? String != nil else { throw KumqoError.unsupported("No downloadable public media was found. Login-required and protected media are not supported.") }
-        let heights=Array(Set(formats.compactMap{$0["height"] as? Int}.filter{$0>0 && $0<=16_384})).sorted()
+        let sizes=formats.compactMap { format in (format["height"] as? Int).map { (width:format["width"] as? Int ?? $0,height:$0) } }.filter { (1...16_384).contains($0.height) && $0.width>0 }
+        let portrait=sizes.last.map { $0.width<$0.height } ?? false
+        let heights=Array(Set(sizes.map { min($0.width,$0.height) })).sorted()
         let audioExtensions=["mp3","m4a","wav","flac","ogg","opus","aac","aiff"]
         let audioOnly=item["vcodec"] as? String == "none" || (!formats.isEmpty && formats.allSatisfy { $0["vcodec"] as? String == "none" || audioExtensions.contains($0["ext"] as? String ?? "") })
         // Generic HTML5 videos often omit both height and codec metadata.
         let video = !heights.isEmpty || !audioOnly
         let duration=(item["duration"] as? Double).flatMap{$0.isFinite && $0>0 && $0<31_536_000 ? $0:nil}
-        return WebMediaInfo(url:url,title:String((item["title"] as? String ?? "Web media").prefix(300)),kind:video ? .video:.audio,site:item["extractor_key"] as? String ?? url.host ?? "Web",duration:duration,heights:heights,direct:false,filename:nil,byteCount:nil)
+        return WebMediaInfo(url:url,title:String((item["title"] as? String ?? "Web media").prefix(300)),kind:video ? .video:.audio,site:item["extractor_key"] as? String ?? url.host ?? "Web",duration:duration,heights:heights,direct:false,filename:nil,byteCount:nil,portrait:portrait)
     }
 
-    public static func download(_ info:WebMediaInfo,mode:WebDownloadMode,maximumHeight:Int?,destination:URL,selectedPhotos:Set<Int>? = nil,
+    public static func download(_ info:WebMediaInfo,mode:WebDownloadMode,format:String?=nil,maximumHeight:Int?,destination:URL,selectedPhotos:Set<Int>? = nil,
                                 token:CancellationToken = .init(),progress:@escaping ProgressHandler) async throws -> [URL] {
         _=try link(info.url.absoluteString)
-        guard destination.isFileURL,info.modes.contains(mode) else { throw KumqoError.invalidInput("Choose an available media type and a local destination folder.") }
+        guard destination.isFileURL,info.modes.contains(mode),format.map(info.formats(mode).contains) ?? true else { throw KumqoError.invalidInput("Choose an available media type and a local destination folder.") }
         if let maximumHeight { guard (2...16_384).contains(maximumHeight) else { throw KumqoError.invalidInput("Choose a valid video quality.") } }
         try token.check();try Task.checkCancellation()
         let transaction=ExportTransaction();let area=try transaction.makeArea(destination:destination)
         defer { transaction.cleanUp() }
-        let results:[URL]
+        var results:[URL]
         if !info.photos.isEmpty {
             results=try await InstagramPhotos.download(info,selected:selectedPhotos,directory:area.directory,token:token,progress:progress)
         } else if info.direct {
-            results=try await downloadDirect(info,mode:mode,directory:area.directory,token:token,progress:progress)
+            results=try await downloadDirect(info,mode:mode,format:format,directory:area.directory,token:token,progress:progress)
         } else {
-            let arguments=try downloadArguments(info,mode:mode,maximumHeight:maximumHeight,directory:area.directory)
+            let arguments=try downloadArguments(info,mode:mode,format:format,maximumHeight:maximumHeight,directory:area.directory)
             let data=try await Task.detached { try WebDownloadProcess.run(Dependencies.executable("yt-dlp"),arguments,token:token,timeout:21_600,progress:progress) }.value
             results=String(decoding:data,as:UTF8.self).split(separator:"\n").compactMap { line in
                 guard line.hasPrefix("KUMQO_FILE:"),let encoded=String(line.dropFirst("KUMQO_FILE:".count)).data(using:.utf8),
@@ -119,12 +149,33 @@ public enum WebDownloadEngine {
             let prepared=try await Task.detached {
                 try prepareVideoOutputs(results,maximumHeight:maximumHeight,directory:area.directory,token:token,progress:progress)
             }.value
-            if prepared != results { try transaction.record(prepared,in:area) }
+            if prepared != results { try transaction.record(prepared,in:area);results=prepared }
+        }
+        if let format,mode != .audio {
+            let files=results
+            let converted=try await Task.detached { try convertOutputs(files,to:format,token:token,progress:progress) }.value
+            if converted != results { try transaction.record(converted,in:area) }
         }
         progress(OperationProgress.indeterminate,"Finishing your file…")
         let output=try transaction.publish(token:token)
         progress(1,"Saved to \(destination.lastPathComponent)")
         return output
+    }
+
+    /// Saves the downloaded files in the chosen format, in their own folder and order.
+    static func convertOutputs(_ files:[URL],to format:String,token:CancellationToken,progress:@escaping ProgressHandler) throws -> [URL] {
+        try files.enumerated().map { index,file in
+            try token.check()
+            guard FeatureCatalog.normalizedExtension(file) != format else { return file }
+            var options=OperationOptions();options.outputDirectory=file.deletingLastPathComponent()
+            let status="Converting to \(format.uppercased())…"
+            let made=try ConversionEngine.run(.init(inputs:[file],operation:.convert(format),options:options),token:token,progress:{ value,_ in
+                progress(value.isFinite && value>=0 ? (Double(index)+min(1,value))/Double(files.count):OperationProgress.indeterminate,status)
+            })
+            guard made.count==1,let output=made.first else { throw KumqoError.failed("The download could not be saved in this format. Choose another one.") }
+            try FileManager.default.removeItem(at:file)
+            return output
+        }
     }
 
     private static let quickTimeVideoCodecs:Set<String> = ["h264","mpeg4","prores"]
@@ -139,6 +190,8 @@ public enum WebDownloadEngine {
             try token.check()
             let media=try MediaEngine.inspect(file,token:token)
             guard let video=media.video,let height=video.height else { throw KumqoError.failed("The downloaded file has no readable video.") }
+            // The limit is for the shorter side, so a portrait video may be taller.
+            let maximumHeight = maximumHeight.map { limit in video.width.map { $0>0 && $0<height ? max(2,height*limit/$0):limit } ?? limit }
             let needsResize = maximumHeight.map { height > $0 } ?? false
             let needsVideoTranscode = !quickTimeVideoCodecs.contains(video.codec.lowercased())
             let needsAudioTranscode = media.audio.map { !quickTimeAudioCodecs.contains($0.codec.lowercased()) } ?? false
@@ -195,7 +248,7 @@ public enum WebDownloadEngine {
         // --dump-single-json's entries. Missing fields are left out rather than null.
         try baseArguments()+["--skip-download","--no-progress","--print","%(.{\(metadataFields.joined(separator:","))})j","--",url.absoluteString]
     }
-    static func downloadArguments(_ info:WebMediaInfo,mode:WebDownloadMode,maximumHeight:Int?,directory:URL) throws -> [String] {
+    static func downloadArguments(_ info:WebMediaInfo,mode:WebDownloadMode,format:String?=nil,maximumHeight:Int?,directory:URL) throws -> [String] {
         // A /p/ post can hold several videos; download each of them instead of silently keeping the first.
         let post=WebMediaDragPayload.isInstagramPhotoPost(info.url)
         var args=try baseArguments(photoPost:post)+["--no-simulate","--no-overwrites","--windows-filenames","--trim-filenames","180",
@@ -207,16 +260,17 @@ public enum WebDownloadEngine {
              "--output",directory.appendingPathComponent("%(title).120B [%(id).40B].%(ext)s").path,
              "--print","after_move:KUMQO_FILE:%(filepath)j"]
         switch mode {
-        case .audioMP3:args += ["--format","bestaudio/best","--extract-audio","--audio-format","mp3","--audio-quality","0"]
+        case .audio:args += ["--format","bestaudio/best","--extract-audio","--audio-format",format ?? "mp3","--audio-quality","0"]
         case .video:
-            let limit=maximumHeight.map{"[height<=?\($0)]"} ?? ""
-            args += ["--format","bestvideo[ext=mp4]\(limit)+bestaudio[ext=m4a]/best[ext=mp4]\(limit)/bestvideo\(limit)+bestaudio/best\(limit)","--format-sort","res,vcodec:h264,acodec:m4a","--merge-output-format","mp4","--remux-video","mp4"]
+            let limit=maximumHeight.map{"[\(info.portrait ? "width":"height")<=?\($0)]"} ?? ""
+            // Without a sized version that has sound, take the best one; it is fitted to the limit afterwards.
+            args += ["--format","bestvideo[ext=mp4]\(limit)+bestaudio[ext=m4a]/best[ext=mp4]\(limit)/bestvideo\(limit)+bestaudio/best\(limit)/best/bestvideo","--format-sort","res,vcodec:h264,acodec:m4a","--merge-output-format","mp4","--remux-video","mp4"]
         case .original:args += ["--format","bestaudio/best"]
         }
         return args+["--",info.url.absoluteString]
     }
 
-    static func downloadDirect(_ info:WebMediaInfo,mode:WebDownloadMode,directory:URL,token:CancellationToken,
+    static func downloadDirect(_ info:WebMediaInfo,mode:WebDownloadMode,format:String?=nil,directory:URL,token:CancellationToken,
                                        progress:@escaping ProgressHandler) async throws -> [URL] {
         let delegate=TransferDelegate(token:token,maximumBytes:20*1024*1024*1024,progress:progress)
         let configuration=URLSessionConfiguration.ephemeral;configuration.timeoutIntervalForRequest=45;configuration.timeoutIntervalForResource=21_600
@@ -244,9 +298,10 @@ public enum WebDownloadEngine {
         try OutputFiles.validate([raw])
         if info.kind == .image { _=try ImageEngine.load(raw) }
         else { _=try await Task.detached { try MediaEngine.inspect(raw,token:token) }.value }
-        if mode == .audioMP3,raw.pathExtension.lowercased() != "mp3" {
+        let audio=format ?? "mp3"
+        if mode == .audio,raw.pathExtension.lowercased() != audio {
             var options=OperationOptions();options.outputDirectory=directory
-            return try await Task.detached { try ConversionEngine.run(.init(inputs:[raw],operation:.convert("mp3"),options:options),token:token,progress:{ value,_ in progress(value,"Converting downloaded audio…") }) }.value
+            return try await Task.detached { try ConversionEngine.run(.init(inputs:[raw],operation:.convert(audio),options:options),token:token,progress:{ value,_ in progress(value,"Converting downloaded audio…") }) }.value
         }
         return [raw]
     }

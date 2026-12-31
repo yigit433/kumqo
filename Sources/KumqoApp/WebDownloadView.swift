@@ -6,6 +6,8 @@ import KumqoCore
     @Published var linkText=""
     @Published var info:WebMediaInfo?
     @Published var mode:WebDownloadMode = .video
+    /// nil keeps the mode's own format: the original, MP4 or MP3.
+    @Published var format:String?
     @Published var maximumHeight=0
     @Published var inspecting=false
     @Published var downloading=false
@@ -50,7 +52,7 @@ import KumqoCore
             do {
                 let found=try await WebDownloadEngine.inspect(url,token:token)
                 guard let self,self.revision==current,!Task.isCancelled else { return }
-                self.info=found;self.maximumHeight=0;self.selectedPhotos=Set(found.photos.map(\.id))
+                self.info=found;self.maximumHeight=0;self.format=nil;self.selectedPhotos=Set(found.photos.map(\.id))
                 if found.kind == .image { self.linkText=found.url.absoluteString }
                 self.mode=found.modes.contains(self.pendingMode ?? .video) ? (self.pendingMode ?? .video):(found.modes.first ?? .original)
                 self.pendingMode=nil;self.error=nil;self.inspecting=false
@@ -70,7 +72,7 @@ import KumqoCore
     }
     func download() {
         guard let info,!downloading,!state.working,state.termination.allowsNewWork,info.photos.isEmpty || !selectedPhotos.isEmpty else { return }
-        let mode=mode,maximum=maximumHeight>0 ? maximumHeight:nil,folder=destination
+        let mode=mode,format=format,maximum=maximumHeight>0 ? maximumHeight:nil,folder=destination
         let selection=info.photos.isEmpty ? nil:selectedPhotos
         downloading=true;error=nil;completed=[]
         state.beginJob("Starting download…")
@@ -78,7 +80,7 @@ import KumqoCore
         Task { [state] in
             defer { downloading=false;state.finishJob() }
             do {
-                let files=try await WebDownloadEngine.download(info,mode:mode,maximumHeight:maximum,destination:folder,selectedPhotos:selection,token:token) { [weak state] fraction,label in
+                let files=try await WebDownloadEngine.download(info,mode:mode,format:format,maximumHeight:maximum,destination:folder,selectedPhotos:selection,token:token) { [weak state] fraction,label in
                     Task { @MainActor in state?.receiveProgress(fraction,label:label,token:token) }
                 }
                 state.stopProgressUpdates();state.outputs=files;state.inputs=files;state.progress=1;completed=files
@@ -104,7 +106,7 @@ struct WebDownloadView:View {
                     WindowDragRegion()
                     HStack(spacing:12) {
                         Image(systemName:"arrow.down.circle.fill").font(.system(size:26)).foregroundStyle(Color.kumqo)
-                        VStack(alignment:.leading,spacing:4) { Text("Download from the web").font(.system(size:21,weight:.bold));Text("Paste a link to a video, audio or image.").font(.caption).foregroundStyle(.secondary) }
+                        VStack(alignment:.leading,spacing:4) { Text("Download from the web").font(.system(size:21,weight:.bold));Text("Paste a link from a site or social app, then choose how to save it.").font(.caption).foregroundStyle(.secondary) }
                         Spacer()
                     }.allowsHitTesting(false)
                 }.frame(height:50)
@@ -135,7 +137,7 @@ struct WebDownloadView:View {
                                     Button("None") { model.selectPhotos([]) }
                                 }
                                 if info.skippedVideoCount>0 { LText("\(info.skippedVideoCount) video items are not included. Only photos will be saved.").font(.caption).foregroundStyle(.secondary) }
-                                Text("Saved in post order in a new Instagram folder.").font(.caption).foregroundStyle(.secondary)
+                                Text("Saved in post order in a new folder.").font(.caption).foregroundStyle(.secondary)
                                 ForEach(info.photos) { photo in
                                     Toggle(isOn:Binding(get:{model.selectedPhotos.contains(photo.id)},set:{ selected in
                                         var ids=model.selectedPhotos;if selected { ids.insert(photo.id) } else { ids.remove(photo.id) };model.selectPhotos(ids)
@@ -154,6 +156,12 @@ struct WebDownloadView:View {
                         }
                         if info.modes.count>1 {
                             Picker("Save as",selection:$model.mode) { ForEach(info.modes,id:\.self) { LText($0.title).tag($0) } }.pickerStyle(.segmented).disabled(model.downloading)
+                        }
+                        if !info.formats(model.mode).isEmpty {
+                            Picker("Format",selection:$model.format) {
+                                if model.mode == .original { Text("Original").tag(String?.none) } else { Text(verbatim:model.mode == .audio ? "MP3":"MP4").tag(String?.none) }
+                                ForEach(info.formats(model.mode),id:\.self) { Text(verbatim:$0.uppercased()).tag(String?.some($0)) }
+                            }.disabled(model.downloading)
                         }
                         if model.mode == .video,(info.heights.max() ?? 0)>720 {
                             Picker("Video quality",selection:$model.maximumHeight) {
@@ -184,7 +192,7 @@ struct WebDownloadView:View {
                     if state.working,!model.downloading { Text("Another task is running. Your link is ready when it finishes.").font(.caption).foregroundStyle(.secondary) }
                     VStack(alignment:.leading,spacing:7) {
                         LText(model.shortcutAvailable ? "Copy a link → ⌃⇧D, or drag it with ⌘.":"Copy a link, then choose Download Link from the Kumqo menu.").font(.caption)
-                        Text("Instagram posts open a photo selection, or video when the post is a reel. For other photos, drag the image or use Copy Image Address. Public media only; login-required and protected items may be unavailable.").font(.caption).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+                        Text("Photos open from public Instagram, Bluesky and Pinterest posts and from pages that share one. For X, Reddit and others, drag the image or use Copy Image Address. Public media only; login-required and protected items may be unavailable.").font(.caption).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
                     }
                 }.padding(24)
             }
@@ -194,13 +202,18 @@ struct WebDownloadView:View {
                 else if !model.completed.isEmpty { Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting(model.completed) } }
                 Spacer()
                 if !model.completed.isEmpty { Button("Use in Kumqo") { model.onUseFiles?() }.buttonStyle(KumqoButtonStyle(.primary)).disabled(state.working) }
-                else if let info=model.info { Button(!info.photos.isEmpty ? photoDownloadTitle:model.mode == .audioMP3 ? "Download MP3":info.kind == .image ? "Download image":"Download") { model.download() }.buttonStyle(KumqoButtonStyle(.primary)).disabled(model.downloading || state.working || (!info.photos.isEmpty && model.selectedPhotos.isEmpty)) }
+                else if let info=model.info { Button(downloadTitle(info)) { model.download() }.buttonStyle(KumqoButtonStyle(.primary)).disabled(model.downloading || state.working || (!info.photos.isEmpty && model.selectedPhotos.isEmpty)) }
                 else { Button("Check link") { model.inspect() }.buttonStyle(KumqoButtonStyle(.primary)).disabled(model.linkText.isEmpty || model.inspecting) }
             }.padding(20)
-        }.onChange(of:model.mode) { _ in model.configurationChanged() }.onChange(of:model.maximumHeight) { _ in model.configurationChanged() }.frame(minWidth:620,minHeight:520).background(KumqoPalette.canvas).tint(.kumqo).buttonStyle(KumqoButtonStyle(.secondary,compact:true))
+        }.onChange(of:model.mode) { _ in model.format=nil;model.configurationChanged() }.onChange(of:model.format) { _ in model.configurationChanged() }.onChange(of:model.maximumHeight) { _ in model.configurationChanged() }.frame(minWidth:620,minHeight:520).background(KumqoPalette.canvas).tint(.kumqo).buttonStyle(KumqoButtonStyle(.secondary,compact:true))
     }
     /// One key per count form: French uses the singular for 0 and 1 ("Télécharger 1 photo").
     var photoDownloadTitle:LocalizedStringKey { model.selectedPhotos.count==0 ? "Download 0 photos":model.selectedPhotos.count==1 ? "Download 1 photo":"Download \(model.selectedPhotos.count) photos" }
+    func downloadTitle(_ info:WebMediaInfo)->LocalizedStringKey {
+        if !info.photos.isEmpty { return photoDownloadTitle }
+        if let format=model.format ?? (model.mode == .audio ? "mp3":nil) { return "Download \(format.uppercased())" }
+        return info.kind == .image ? "Download image":"Download"
+    }
     @AppStorage("appLanguage") private var language="en"
     func details(_ info:WebMediaInfo)->String {
         var details=[info.site,AppLocalization.text(info.kind.rawValue.capitalized,language:language)]

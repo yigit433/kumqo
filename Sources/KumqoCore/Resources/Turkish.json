@@ -1616,5 +1616,12 @@
   "Version {0} is downloaded. Restart Kumqo to use it.": "{0} sürümü indirildi. Kullanmak için Kumqo'yu yeniden başlat.",
   "Version {0} is ready": "{0} sürümü hazır",
   "Restart Kumqo": "Kumqo'yu yeniden başlat",
-  "Checking for a new version…": "Yeni sürüm aranıyor…"
+  "Checking for a new version…": "Yeni sürüm aranıyor…",
+  "Format": "Biçim",
+  "Download {0}": "{0} indir",
+  "Converting to {0}…": "{0} biçimine dönüştürülüyor…",
+  "The download could not be saved in this format. Choose another one.": "İndirilen dosya bu biçimde kaydedilemedi. Başka bir biçim seç.",
+  "Paste a link from a site or social app, then choose how to save it.": "Bir siteden veya sosyal medyadan link yapıştır, nasıl kaydedileceğini seç.",
+  "Saved in post order in a new folder.": "Gönderideki sırayla yeni bir klasöre kaydedilir.",
+  "Photos open from public Instagram, Bluesky and Pinterest posts and from pages that share one. For X, Reddit and others, drag the image or use Copy Image Address. Public media only; login-required and protected items may be unavailable.": "Fotoğraflar herkese açık Instagram, Bluesky ve Pinterest gönderilerinden ve fotoğraf paylaşan sayfalardan açılır. X, Reddit ve diğerleri için görseli sürükle veya Görsel Adresini Kopyala'yı kullan. Yalnızca herkese açık içerik; giriş isteyen veya korumalı içerikler alınamayabilir."
 }

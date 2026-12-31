@@ -114,7 +114,7 @@ extension WheelItem {
             switch action {
             case .download:state.onWebDownload?(media.primaryURL,media.isInstagramPhotoPost || (media.videoURL == nil && media.imageURL != nil) ? .original:.video)
             case .thumbnail:if let image=media.imageURL { state.onWebDownload?(image,.original) }
-            case .audio:state.onWebDownload?(media.videoURL ?? media.primaryURL,.audioMP3)
+            case .audio:state.onWebDownload?(media.videoURL ?? media.primaryURL,.audio)
             case .copy:NSPasteboard.general.clearContents();NSPasteboard.general.writeObjects([media.primaryURL as NSURL])
             case .open:NSWorkspace.shared.open(media.primaryURL)
             };return

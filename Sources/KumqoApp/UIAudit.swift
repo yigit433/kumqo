@@ -7,7 +7,7 @@ import KumqoUpdates
 struct UIAuditOptions {
     static let scenes=["home.empty","home.selected","library","settings.general","settings.wheels","settings.recipes","settings.magic","settings.formats","settings.updates","wheel.pdf-multiple","wheel.recipes","editor.crop-image","editor.annotate-image","editor.frame-image"]
     var output:URL
-    static let supportedScenes=scenes+["pdf.password","settings.magic-empty","home.recent","settings.about","welcome"]
+    static let supportedScenes=scenes+["pdf.password","settings.magic-empty","home.recent","settings.about","welcome","download.video"]
     var scenes=Self.scenes
     var appearances=["light","dark"]
     var languages=["en","tr"]
@@ -148,6 +148,11 @@ struct UIAuditError:LocalizedError { let message:String;init(_ message:String){s
             let model=PDFUnlockModel();_ = try? model.open(fixtures["protected"]!)
             view=AnyView(PDFUnlockView(model:model,busy:false,onUnlock:{}).padding(24).frame(maxWidth:.infinity,maxHeight:.infinity).background(KumqoPalette.canvas).tint(.kumqo).buttonStyle(KumqoButtonStyle(.secondary,compact:true)));size=NSSize(width:480,height:220)
         case "welcome":view=AnyView(WelcomeView(onDone:{},onClose:{},onMinimize:{}));size=NSSize(width:760,height:520)
+        case "download.video":
+            let model=WebDownloadModel(state:state);model.linkText="https://example.com/watch/1";model.destination=URL(fileURLWithPath:"/tmp/Kumqo",isDirectory:true)
+            let sample=#"{"title":"A walk by the sea","duration":42.0,"extractor_key":"Example","formats":[{"height":1080},{"height":2160}]}"#
+            model.info=try WebDownloadEngine.parseMetadata(Data(sample.utf8),url:URL(string:model.linkText)!);model.format="mov"
+            view=AnyView(WebDownloadView(model:model,state:state));size=NSSize(width:660,height:680)
         case "home.empty","home.selected","home.recent","library":view=AnyView(HomeView(state:state,updater:updater));size=NSSize(width:700,height:580)
         case "settings.general","settings.wheels","settings.recipes","settings.magic","settings.magic-empty","settings.formats","settings.updates","settings.about":
             let section:SettingsSection=scene=="settings.wheels" ? .wheels:scene=="settings.recipes" ? .recipes:scene.hasPrefix("settings.magic") ? .magic:scene=="settings.formats" ? .formats:scene=="settings.updates" ? .updates:scene=="settings.about" ? .about:.general

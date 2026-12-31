@@ -1611,5 +1611,12 @@
   "Version {0} is downloaded. Restart Kumqo to use it.": "La version {0} est téléchargée. Relancez Kumqo pour l’utiliser.",
   "Version {0} is ready": "La version {0} est prête",
   "Restart Kumqo": "Relancer Kumqo",
-  "Checking for a new version…": "Recherche d’une nouvelle version…"
+  "Checking for a new version…": "Recherche d’une nouvelle version…",
+  "Format": "Format",
+  "Download {0}": "Télécharger en {0}",
+  "Converting to {0}…": "Conversion en {0}…",
+  "The download could not be saved in this format. Choose another one.": "Le fichier n’a pas pu être enregistré dans ce format. Choisissez-en un autre.",
+  "Paste a link from a site or social app, then choose how to save it.": "Collez un lien d’un site ou d’un réseau social, puis choisissez le format.",
+  "Saved in post order in a new folder.": "Enregistrées dans l’ordre de la publication, dans un nouveau dossier.",
+  "Photos open from public Instagram, Bluesky and Pinterest posts and from pages that share one. For X, Reddit and others, drag the image or use Copy Image Address. Public media only; login-required and protected items may be unavailable.": "Les photos s’ouvrent depuis les publications publiques Instagram, Bluesky et Pinterest et depuis les pages qui en partagent une. Pour X, Reddit et les autres, faites glisser l’image ou copiez son adresse. Contenus publics uniquement ; ceux qui sont protégés ou exigent une connexion peuvent être indisponibles."
 }

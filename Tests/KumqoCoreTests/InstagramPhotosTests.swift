@@ -45,7 +45,7 @@ final class InstagramPhotosTests:XCTestCase {
     func testVideoOnlyPostMetadataIsReadAsVideo() throws {
         let entry:[String:Any]=["title":"Reel","duration":5.0,"formats":[["url":"https://scontent.cdninstagram.com/video.mp4","height":1920]]]
         let info=try WebDownloadEngine.parseMetadata(JSONSerialization.data(withJSONObject:["entries":[entry,entry]]),url:post)
-        XCTAssertEqual(info.kind,.video);XCTAssertEqual(info.modes,[.video,.audioMP3]);XCTAssertTrue(info.photos.isEmpty);XCTAssertEqual(info.heights,[1920])
+        XCTAssertEqual(info.kind,.video);XCTAssertEqual(info.modes,[.video,.audio]);XCTAssertTrue(info.photos.isEmpty);XCTAssertEqual(info.heights,[1920])
     }
     func testMissingOrUnsafePhotoDoesNotSilentlyReturnPartialGallery() throws {
         for url in ["file:///etc/passwd","https://fbcdn.net.evil.example/a.jpg","https://user:secret@scontent.cdninstagram.com/a.jpg"] {
@@ -70,8 +70,8 @@ final class InstagramPhotosTests:XCTestCase {
     func testOptInSavedReelPostInspectsAndDownloadsAsVideo() async throws {
         guard let text=ProcessInfo.processInfo.environment["KUMQO_TEST_INSTAGRAM_REEL_POST"] else { throw XCTSkip("Live public Instagram check is opt-in") }
         let info=try await WebDownloadEngine.inspect(try WebDownloadEngine.link(text))
-        XCTAssertTrue(info.photos.isEmpty);XCTAssertEqual(info.kind,.video);XCTAssertEqual(info.modes,[.video,.audioMP3])
-        for mode:WebDownloadMode in [.video,.audioMP3] {
+        XCTAssertTrue(info.photos.isEmpty);XCTAssertEqual(info.kind,.video);XCTAssertEqual(info.modes,[.video,.audio])
+        for mode:WebDownloadMode in [.video,.audio] {
             let destination=FileManager.default.temporaryDirectory.appendingPathComponent("Kumqo-Instagram-Reel-\(UUID().uuidString)")
             defer{try? FileManager.default.removeItem(at:destination)}
             let files=try await WebDownloadEngine.download(info,mode:mode,maximumHeight:nil,destination:destination,progress:{_,_ in})

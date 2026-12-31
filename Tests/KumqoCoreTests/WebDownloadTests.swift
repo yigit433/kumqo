@@ -43,13 +43,13 @@ final class WebDownloadTests:XCTestCase {
     func testMetadataModesQualityAndDuration() throws {
         let json=Data(#"{"title":"A test","duration":12.5,"extractor_key":"YouTube","formats":[{"height":1080,"vcodec":"avc1"},{"height":720},{"height":1080},{"height":-1},{"height":999999}]}"#.utf8)
         let info=try WebDownloadEngine.parseMetadata(json,url:URL(string:"https://example.org/watch")!)
-        XCTAssertEqual(info.kind,.video);XCTAssertEqual(info.heights,[720,1080]);XCTAssertEqual(info.duration,12.5);XCTAssertEqual(info.modes,[.video,.audioMP3])
+        XCTAssertEqual(info.kind,.video);XCTAssertEqual(info.heights,[720,1080]);XCTAssertEqual(info.duration,12.5);XCTAssertEqual(info.modes,[.video,.audio])
         let audio=try WebDownloadEngine.parseMetadata(Data(#"{"title":"Sound","url":"https://example.org/a","vcodec":"none","formats":[{"acodec":"aac"}]}"#.utf8),url:info.url)
-        XCTAssertEqual(audio.kind,.audio);XCTAssertEqual(audio.modes,[.original,.audioMP3])
+        XCTAssertEqual(audio.kind,.audio);XCTAssertEqual(audio.modes,[.original,.audio])
     }
     func testGenericHTML5VideoWithoutCodecStillOffersVideo() throws {
         let info=try WebDownloadEngine.parseMetadata(Data(#"{"formats":[{"ext":"mp4","url":"https://example.org/a.mp4"}]}"#.utf8),url:URL(string:"https://example.org/page")!)
-        XCTAssertEqual(info.kind,.video);XCTAssertEqual(info.modes,[.video,.audioMP3])
+        XCTAssertEqual(info.kind,.video);XCTAssertEqual(info.modes,[.video,.audio])
     }
     func testLiveAndProtectedMediaRejected() {
         for json in [#"{"is_live":true,"url":"https://a.org/a"}"#,#"{"live_status":"is_upcoming","url":"https://a.org/a"}"#,#"{"has_drm":true,"url":"https://a.org/a"}"#,#"{"url":"https://a.org/a","formats":[{"height":1080,"has_drm":true}]}"#,#"{"formats":[]}"#] {
@@ -173,7 +173,7 @@ final class WebDownloadTests:XCTestCase {
         addTeardownBlock { try? fm.removeItem(at:root) }
         let plan=root.appendingPathComponent("plan.sh")
         let tools=["yt-dlp":"out=\"\";prev=\"\"\nfor a in \"$@\"; do [ \"$prev\" = --output ] && out=\"$a\";prev=\"$a\"; done\nstage=$(dirname \"$out\")\n. '\(plan.path)'\n",
-                   "ffprobe":"for f; do :; done\nif grep -q H1080 \"$f\"; then h=1080; else h=480; fi\nprintf '{\"format\":{\"duration\":\"1\"},\"streams\":[{\"index\":0,\"codec_type\":\"video\",\"codec_name\":\"h264\",\"width\":640,\"height\":%s}]}' $h\n",
+                   "ffprobe":"for f; do :; done\nif grep -q H1080 \"$f\"; then h=1080; else h=480; fi\nprintf '{\"format\":{\"duration\":\"1\"},\"streams\":[{\"index\":0,\"codec_type\":\"video\",\"codec_name\":\"h264\",\"width\":1920,\"height\":%s}]}' $h\n",
                    "ffmpeg":"for o; do :; done\nprintf H480 > \"$o\"\n","deno":"exit 0\n"]
         for (name,body) in tools {
             let tool=root.appendingPathComponent(name);try Data(("#!/bin/sh\n"+body).utf8).write(to:tool)

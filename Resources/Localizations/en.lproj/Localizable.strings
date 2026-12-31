@@ -832,6 +832,8 @@
 "Convert · while dragging" = "Convert · while dragging";
 "Convert, fine-tune, and send them on their way." = "Convert, fine-tune, and send them on their way.";
 "Converting downloaded audio…" = "Converting downloaded audio…";
+"Converting to %@…" = "Converting to %@…";
+"Converting to %lld…" = "Converting to %lld…";
 "Converting video for QuickTime…" = "Converting video for QuickTime…";
 "Converts, edits and organizes files on this Mac. Nothing is uploaded." = "Converts, edits and organizes files on this Mac. Nothing is uploaded.";
 "Copied all" = "Copied all";
@@ -1016,7 +1018,9 @@
 "Done. %lld files are ready." = "Done. %lld files are ready.";
 "Done. 1 file is ready." = "Done. 1 file is ready.";
 "Download" = "Download";
+"Download %@" = "Download %@";
 "Download %@ photos" = "Download %@ photos";
+"Download %lld" = "Download %lld";
 "Download %lld photos" = "Download %lld photos";
 "Download 0 photos" = "Download 0 photos";
 "Download 1 photo" = "Download 1 photo";
@@ -1245,6 +1249,7 @@
 "FOLDERS" = "FOLDERS";
 "FONT" = "FONT";
 "FONT SIZE" = "FONT SIZE";
+"FORMAT" = "FORMAT";
 "FORMAT COMPATIBILITY" = "FORMAT COMPATIBILITY";
 "FORMAT PREFERENCES" = "FORMAT PREFERENCES";
 "FORMATS" = "FORMATS";
@@ -1333,6 +1338,7 @@
 "Folders" = "Folders";
 "Font" = "Font";
 "Font size" = "Font size";
+"Format" = "Format";
 "Format Compatibility" = "Format Compatibility";
 "Format preferences" = "Format preferences";
 "Formats" = "Formats";
@@ -1919,6 +1925,7 @@
 "PAGES INPUT EXCEEDS 200 MB." = "PAGES INPUT EXCEEDS 200 MB.";
 "PAGES PER FILE" = "PAGES PER FILE";
 "PASTE" = "PASTE";
+"PASTE A LINK FROM A SITE OR SOCIAL APP, THEN CHOOSE HOW TO SAVE IT." = "PASTE A LINK FROM A SITE OR SOCIAL APP, THEN CHOOSE HOW TO SAVE IT.";
 "PASTE A LINK TO A VIDEO, AUDIO OR IMAGE." = "PASTE A LINK TO A VIDEO, AUDIO OR IMAGE.";
 "PASTE A PUBLIC HTTP(S) MEDIA OR PAGE LINK." = "PASTE A PUBLIC HTTP(S) MEDIA OR PAGE LINK.";
 "PASTE A PUBLIC MEDIA LINK TO BEGIN." = "PASTE A PUBLIC MEDIA LINK TO BEGIN.";
@@ -1954,6 +1961,7 @@
 "PDF → OFFICE LAYOUT" = "PDF → OFFICE LAYOUT";
 "PDF → Office layout" = "PDF → Office layout";
 "PHOTOS" = "PHOTOS";
+"PHOTOS OPEN FROM PUBLIC INSTAGRAM, BLUESKY AND PINTEREST POSTS AND FROM PAGES THAT SHARE ONE. FOR X, REDDIT AND OTHERS, DRAG THE IMAGE OR USE COPY IMAGE ADDRESS. PUBLIC MEDIA ONLY; LOGIN-REQUIRED AND PROTECTED ITEMS MAY BE UNAVAILABLE." = "PHOTOS OPEN FROM PUBLIC INSTAGRAM, BLUESKY AND PINTEREST POSTS AND FROM PAGES THAT SHARE ONE. FOR X, REDDIT AND OTHERS, DRAG THE IMAGE OR USE COPY IMAGE ADDRESS. PUBLIC MEDIA ONLY; LOGIN-REQUIRED AND PROTECTED ITEMS MAY BE UNAVAILABLE.";
 "PICK A FOLDER AND A RECIPE. KUMQO RUNS THE RECIPE ON EVERY NEW FILE YOU PUT THERE." = "PICK A FOLDER AND A RECIPE. KUMQO RUNS THE RECIPE ON EVERY NEW FILE YOU PUT THERE.";
 "PICK A FOLDER YOU WORK IN. FRESH COPIES ARE SAVED BESIDE THE ORIGINALS BY DEFAULT." = "PICK A FOLDER YOU WORK IN. FRESH COPIES ARE SAVED BESIDE THE ORIGINALS BY DEFAULT.";
 "PIN" = "PIN";
@@ -2022,6 +2030,7 @@
 "Pages per file: %@" = "Pages per file: %@";
 "Pages per file: %lld" = "Pages per file: %lld";
 "Paste" = "Paste";
+"Paste a link from a site or social app, then choose how to save it." = "Paste a link from a site or social app, then choose how to save it.";
 "Paste a link to a video, audio or image." = "Paste a link to a video, audio or image.";
 "Paste a public http(s) media or page link." = "Paste a public http(s) media or page link.";
 "Paste a public media link to begin." = "Paste a public media link to begin.";
@@ -2043,6 +2052,7 @@
 "Photo %lld of %@…" = "Photo %lld of %@…";
 "Photo %lld of %lld…" = "Photo %lld of %lld…";
 "Photos" = "Photos";
+"Photos open from public Instagram, Bluesky and Pinterest posts and from pages that share one. For X, Reddit and others, drag the image or use Copy Image Address. Public media only; login-required and protected items may be unavailable." = "Photos open from public Instagram, Bluesky and Pinterest posts and from pages that share one. For X, Reddit and others, drag the image or use Copy Image Address. Public media only; login-required and protected items may be unavailable.";
 "Pick a folder and a recipe. Kumqo runs the recipe on every new file you put there." = "Pick a folder and a recipe. Kumqo runs the recipe on every new file you put there.";
 "Pick a folder you work in. Fresh copies are saved beside the originals by default." = "Pick a folder you work in. Fresh copies are saved beside the originals by default.";
 "Pin" = "Pin";
@@ -2338,6 +2348,7 @@
 "SAVE TRIMMED COPY" = "SAVE TRIMMED COPY";
 "SAVE WITH BACKGROUND" = "SAVE WITH BACKGROUND";
 "SAVED 1 NEW FILE. ORIGINALS KEPT." = "SAVED 1 NEW FILE. ORIGINALS KEPT.";
+"SAVED IN POST ORDER IN A NEW FOLDER." = "SAVED IN POST ORDER IN A NEW FOLDER.";
 "SAVED IN POST ORDER IN A NEW INSTAGRAM FOLDER." = "SAVED IN POST ORDER IN A NEW INSTAGRAM FOLDER.";
 "SAVED TOKEN · LEAVE BLANK TO KEEP IT" = "SAVED TOKEN · LEAVE BLANK TO KEEP IT";
 "SAVING COLLAGE…" = "SAVING COLLAGE…";
@@ -2510,6 +2521,7 @@
 "Saved %lld of %lld pages" = "Saved %lld of %lld pages";
 "Saved 1 new file. Originals kept." = "Saved 1 new file. Originals kept.";
 "Saved in post order in a new Instagram folder." = "Saved in post order in a new Instagram folder.";
+"Saved in post order in a new folder." = "Saved in post order in a new folder.";
 "Saved size: %@" = "Saved size: %@";
 "Saved size: %lld" = "Saved size: %lld";
 "Saved to %@" = "Saved to %@";
@@ -2688,6 +2700,7 @@
 "THE DOCUMENT PACKAGE IS TOO LARGE OR CONTAINS DUPLICATE ENTRIES." = "THE DOCUMENT PACKAGE IS TOO LARGE OR CONTAINS DUPLICATE ENTRIES.";
 "THE DOCUMENT XML IS NOT SUPPORTED." = "THE DOCUMENT XML IS NOT SUPPORTED.";
 "THE DOWNLOAD CONNECTION WAS INTERRUPTED." = "THE DOWNLOAD CONNECTION WAS INTERRUPTED.";
+"THE DOWNLOAD COULD NOT BE SAVED IN THIS FORMAT. CHOOSE ANOTHER ONE." = "THE DOWNLOAD COULD NOT BE SAVED IN THIS FORMAT. CHOOSE ANOTHER ONE.";
 "THE DOWNLOAD STOPPED RESPONDING. PLEASE TRY AGAIN." = "THE DOWNLOAD STOPPED RESPONDING. PLEASE TRY AGAIN.";
 "THE DOWNLOADED FILE CONTAINS NO VIDEO." = "THE DOWNLOADED FILE CONTAINS NO VIDEO.";
 "THE DOWNLOADED FILE HAS NO READABLE VIDEO." = "THE DOWNLOADED FILE HAS NO READABLE VIDEO.";
@@ -2882,6 +2895,7 @@
 "The download component could not start (%@)." = "The download component could not start (%@).";
 "The download component could not start (%lld)." = "The download component could not start (%lld).";
 "The download connection was interrupted." = "The download connection was interrupted.";
+"The download could not be saved in this format. Choose another one." = "The download could not be saved in this format. Choose another one.";
 "The download stopped responding. Please try again." = "The download stopped responding. Please try again.";
 "The downloaded file contains no video." = "The downloaded file contains no video.";
 "The downloaded file has no readable video." = "The downloaded file has no readable video.";
